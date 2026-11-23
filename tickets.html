@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Tickets</title>
+  <!-- External Stylesheet when it's ready-->
+  <!--<link rel="stylesheet" href="css/style.css">-->
+</head>
+<body>
+
+    <!-- nav / header will go here later -->
+
+    <main>
+        <h1>Book Your Cinema Tickets</h1>
+        <p>Select your film, showtime, tickets, and extras below.</p>
+
+        <!-- booking form - totals update as you change the numbers -->
+        <form id="booking-form">
+
+            <!-- pick film, date and time -->
+            <div>
+                <h2>1. Choose Film & Showtime</h2>
+
+                <div>
+                    <label for="movie">Select Film:</label>
+                    <select id="movie" name="movie" required>
+                        <option value="">-- Please choose a film --</option>
+                        <option value="last-lightkeeper">The Last Lightkeeper (12A)</option>
+                        <option value="ballymore">The Great Ballymore Mix-Up (12A)</option>
+                        <option value="seventh-moon">Beyond the Seventh Moon (12A)</option>
+                        <option value="hollow-house">The Hollow House (16)</option>
+                        <option value="finn-forest">Finn and the Floating Forest (G)</option>
+                        <option value="midnight-pursuit">Midnight Pursuit (15A)</option>
+                        <option value="letters-paris">Letters from Paris (PG)</option>
+                        <option value="13th-passenger">The Thirteenth Passenger (15A)</option>
+                        <option value="ash-gold">The Kingdom of Ash and Gold (12A)</option>
+                        <option value="harbour-secrets">Harbour of Secrets (12A)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="date">Select Date:</label>
+                    <!-- date picker built into the browser -->
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div>
+                    <label>Select Showtime:</label>
+                    <!-- radio buttons - only one time can be chosen -->
+                    <div>
+                        <label><input type="radio" name="showtime" value="14:00" required> 14:00</label>
+                        <label><input type="radio" name="showtime" value="17:15"> 17:15</label>
+                        <label><input type="radio" name="showtime" value="20:30"> 20:30</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ticket + food deals -->
+            <div>
+                <h2>2. Best Value Deals</h2>
+
+                <div>
+                    <label for="deal-adult-med">Adult Medium Meal Deal + Ticket (&euro;18.00)</label>
+                    <!-- class="quantity" is used by tickets.js to update the total -->
+                    <input type="number" class="quantity" id="deal-adult-med" name="deal-adult-med" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="deal-adult-midweek">Adult (Mon-Wed) Meal Deal + Ticket (&euro;15.00)</label>
+                    <input type="number" class="quantity" id="deal-adult-midweek" name="deal-adult-midweek" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="deal-student">Student Meal Deal + Ticket (&euro;16.00)</label>
+                    <input type="number" class="quantity" id="deal-student" name="deal-student" value="0" min="0" max="10">
+                </div>
+            </div>
+
+            <!-- tickets with no meal deal -->
+            <div>
+                <h2>3. Ticket Only</h2>
+
+                <div>
+                    <label for="adult">Adult (&euro;10.00)</label>
+                    <input type="number" class="quantity" id="adult" name="adult" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="child">Child (&euro;5.00)</label>
+                    <input type="number" class="quantity" id="child" name="child" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="student">Student - 10% Discount (&euro;9.00)</label>
+                    <input type="number" class="quantity" id="student" name="student" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="oap">OAP - 10% Discount (&euro;9.00)</label>
+                    <input type="number" class="quantity" id="oap" name="oap" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="family">Family Booking (2 Adults, 2 Children) (&euro;28.00)</label>
+                    <input type="number" class="quantity" id="family" name="family" value="0" min="0" max="5">
+                </div>
+            </div>
+
+            <!-- extras including food and 3D glasses -->
+            <div>
+                <h2>4. Additional Purchases</h2>
+
+                <div>
+                    <label for="glasses-3d">3D Glasses (&euro;4.00)</label>
+                    <input type="number" class="quantity" id="glasses-3d" name="glasses-3d" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="large-popcorn">Large Popcorn Combo (&euro;12.00)</label>
+                    <input type="number" class="quantity" id="large-popcorn" name="large-popcorn" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="medium-popcorn">Medium Popcorn Combo (&euro;10.00)</label>
+                    <input type="number" class="quantity" id="medium-popcorn" name="medium-popcorn" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="nacho-meal">Nacho Meal (&euro;12.00)</label>
+                    <input type="number" class="quantity" id="nacho-meal" name="nacho-meal" value="0" min="0" max="10">
+                </div>
+
+                <div>
+                    <label for="sweet-pack">Large Sweet Pack (&euro;5.00)</label>
+                    <input type="number" class="quantity" id="sweet-pack" name="sweet-pack" value="0" min="0" max="10">
+                </div>
+            </div>
+
+            <!-- name and email -->
+            <div>
+                <h2>5. Your Details</h2>
+
+                <div>
+                    <label for="full-name">Full Name:</label>
+                    <!-- required means the browser asks for this before submit -->
+                    <input type="text" id="full-name" name="full-name" required>
+                </div>
+
+                <div>
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <!-- these numbers get updated by javascript -->
+            <div>
+                <h3>Total Tickets: <span id="total-tickets">0</span></h3>
+                <h3>Total Price: &euro;<span id="total-price">00.00</span></h3>
+            </div>
+
+            <div>
+                <button type="submit">Confirm Booking</button>
+                <button type="reset">Clear Form</button>
+            </div>
+        </form>
+
+        <!-- filled in by javascript after a successful booking -->
+        <div id="confirmation-message" hidden></div>
+    </main>
+
+    <!-- footer will go here later -->
+
+    <!-- calculator / booking script -->
+    <script src="tickets.js"></script>
+
+</body>
+</html>
