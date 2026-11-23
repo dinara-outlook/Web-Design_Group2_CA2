@@ -62,6 +62,60 @@
 
     <!-- Page content will be added here when I have time! -- Nuno -->
     <main id="main-content" tabindex="-1"></main>
+
+    <!-- Copy this block for the footer. -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="row footer-grid">
+                <!-- On mobile, visit details and page links share the first row. -->
+                <section class="col-6 col-md-5 footer-brand" aria-labelledby="footer-visit-heading">
+                    <a href="index.html" aria-label="Reelhouse Cinema home">
+                        <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
+                            height="56">
+                        <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
+                            height="56">
+                    </a>
+                    <h2 class="footer-heading" id="footer-visit-heading">Visit Reelhouse</h2>
+                    <address>Main Street<br>Dublin 1</address>
+                    <a class="footer-accessibility" href="contact.html">Accessibility enquiries</a>
+                </section>
+
+                <!-- Move aria-current to the matching link when copying to another page. -->
+                <nav class="col-6 col-md-3 footer-explore" aria-labelledby="footer-explore-heading">
+                    <h2 class="footer-heading" id="footer-explore-heading">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html" aria-current="page">Home</a></li>
+                        <li><a href="movies.html">What’s on</a></li>
+                        <li><a href="tickets.html">Tickets</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Bootstrap gives opening hours their own row on small screens. -->
+                <section class="col-12 col-md-4 footer-hours" aria-labelledby="footer-hours-heading">
+                    <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
+                    <dl class="opening-hours">
+                        <div>
+                            <dt>Mon–Fri</dt>
+                            <dd>10:00–22:00</dd>
+                        </div>
+                        <div>
+                            <dt>Sat</dt>
+                            <dd>09:00–23:00</dd>
+                        </div>
+                        <div>
+                            <dt>Sun</dt>
+                            <dd>09:00–22:00</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Reelhouse Cinema · Student project</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
