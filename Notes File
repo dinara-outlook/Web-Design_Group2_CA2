@@ -1,23 +1,23 @@
-Notes File 
+Notes File
 
-Agreed on responsibilities 
+Agreed on responsibilities
 
-Dinara 
+Dinara
 HTML/CSS Page: tickets.html (The Booking Page).
 JavaScript 1: The dynamic ticket booking calculator.
 JavaScript 2: The movie filtering script for the "What's On" page.
 Admin/Report Tasks: Lead the deployment of the website to a live server (GitHub), and write the "Technical implementation" section of the project report.
 
-Austin 
+Austin
 HTML/CSS Page: movies.html (The What's On Page).
 Design Assets: The movie posters, cinema logos, and overall visual identity/CSS colour scheme.
 JavaScript: The interactive Bootstrap Modals to show movie details when a poster is clicked.
 Admin/Report Tasks: Ensure basic SEO is applied (like adding alternative text to all posters), and write the "Design" section of the report.
 
-Nuno 
+Nuno
 HTML/CSS Pages: contact.html (Contact Us) and setting up the basic index.html (Home).
 Framework: Customising the Bootstrap framework and creating the shared responsive Navigation Bar and Footer used across all pages.
 JavaScript: Building the form with HTML5 and custom JavaScript validation, including error/success messages.
 Admin/Report Tasks: Creating the wireframes, and writing the "Requirements and planning" section of the report.
 
-Recording - all 3 members give a run through of areas worked on. 
+Recording - all 3 members give a run through of areas worked on.

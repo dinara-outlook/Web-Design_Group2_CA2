@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reelhouse Cinema</title>
+
+    <!-- Apply the saved theme before loading styles. -->
+    <script src="assets/js/theme.js"></script>
+
+    <!-- Loads Bootstrap first, then our header customisations. -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Bootstrap handles the collapsible mobile navigation. -->
+    <script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <!-- navbar-expand-md shows the full navigation from 768px upwards. -->
+        <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+            <div class="header-container">
+
+                <!-- CSS displays the logo that matches the selected theme. -->
+                <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
+                    <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
+                        height="56">
+                    <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
+                        height="56">
+                </a>
+
+                <div class="header-controls">
+                    <button class="theme-toggle header-button" type="button" aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                        <img class="theme-moon" src="assets/icons/moon.svg" alt="" width="22" height="22">
+                        <img class="theme-sun" src="assets/icons/sun.svg" alt="" width="22" height="22">
+                    </button>
+
+                    <!-- The target ID must match the navigation container below. -->
+                    <button class="navbar-toggler header-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="main-navigation">
+                    <!-- Don't forget when adding this to the other pages to set the correct active link in the navbar with 'active' class -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="movies.html">What’s on</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tickets.html">Tickets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page content will be added here when I have time! -- Nuno -->
+    <main id="main-content" tabindex="-1"></main>
+</body>
+
+</html>
