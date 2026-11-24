@@ -88,7 +88,7 @@
   outline-offset: 3px;
 }
 
-/* Posters use a consistent crop while Bootstrap controls the number per row. */
+/* Bootstrap controls the number of films per row. */
 .now-showing {
   margin-top: 2.5rem;
 }
@@ -115,8 +115,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 300 / 408;
-  object-fit: cover;
   border-radius: .75rem;
 }
 
