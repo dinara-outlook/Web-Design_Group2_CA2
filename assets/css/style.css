@@ -1,3 +1,5 @@
+/* Shared styles CSS */
+
 /*Font Setup
   Inter regular is used for footer text;
   medium for navigation; bold for headings. */
@@ -95,14 +97,18 @@
   background: var(--header-bg);
 }
 
-/* Limit the content width while keeping space at both edges. */
+/* Shared content width keeps the header, page and footer aligned. */
+.site-container {
+  width: calc(100% - 2.5rem);
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+/* The navigation container also arranges the logo, links and controls. */
 .header-container {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  width: calc(100% - 2.5rem);
-  max-width: 78rem;
-  margin-inline: auto;
 }
 
 .site-header .navbar {
@@ -110,7 +116,7 @@
   padding-block: .5rem;
 }
 
-/* The automatic right margin pushes navigation and controls to the right. */
+/* The auto right margin pushes navigation and controls to the right. */
 .site-header .navbar-brand {
   margin: 0 auto 0 0;
   padding: 0;
@@ -188,7 +194,7 @@
   height: 1.375rem;
 }
 
-/* Add spacing to the Bootstrap navigation links. */
+/* Add spacing to the navigation links. */
 
 .site-header .navbar-nav {
   gap: .375rem;
@@ -227,56 +233,6 @@ html:not(.js) .site-header .navbar-toggler {
 
 
 
-/* Show navigation on the header row. */
-@media (min-width: 768px) {
-  .header-container {
-    width: calc(100% - 4.5rem);
-  }
-
-  .site-header .navbar-expand-md .navbar-toggler {
-    display: none;
-  }
-
-  .site-header .navbar-collapse {
-    flex-grow: 0;
-  }
-
-  .site-header .navbar-nav {
-    gap: .5rem;
-    padding: 0;
-  }
-
-  .site-header .navbar-nav .nav-link {
-    padding: .625rem .75rem;
-  }
-
-  .header-controls {
-    order: 3;
-    margin-left: 2rem;
-  }
-}
-
-/* Increase spacing on larger desktop screens. */
-@media (min-width: 1200px) {
-  .site-header .navbar-nav {
-    gap: 1.25rem;
-  }
-
-  .header-controls {
-    margin-left: 4rem;
-  }
-}
-
-/* Reduce the logo size so both buttons fit on narrow mobile screens. */
-@media (max-width: 359.98px) {
-  .site-header .logo {
-    width: 9.375rem;
-  }
-
-  .header-controls {
-    gap: .375rem;
-  }
-}
 
 /* Remove the menu animation for visitors who request reduced motion. */
 @media (prefers-reduced-motion: reduce) {
@@ -308,13 +264,6 @@ html:not(.js) .site-header .navbar-toggler {
   --footer-text: var(--rh-white);
   --footer-muted: var(--rh-cream);
   --footer-accent: var(--rh-orange);
-}
-
-/* Match the header's content width and horizontal margins. */
-.footer-container {
-  width: calc(100% - 2.5rem);
-  max-width: 78rem;
-  margin-inline: auto;
 }
 
 .footer-grid {
@@ -428,8 +377,57 @@ html:not(.js) .site-header .navbar-toggler {
   font-size: .75rem;
 }
 
+/*
+ *      MEDIA QUERIES
+ */
+
+/* Show navigation on the header row. */
 @media (min-width: 768px) {
-  .footer-container {
+  .site-container {
     width: calc(100% - 4.5rem);
+  }
+
+  .site-header .navbar-expand-md .navbar-toggler {
+    display: none;
+  }
+
+  .site-header .navbar-collapse {
+    flex-grow: 0;
+  }
+
+  .site-header .navbar-nav {
+    gap: .5rem;
+    padding: 0;
+  }
+
+  .site-header .navbar-nav .nav-link {
+    padding: .625rem .75rem;
+  }
+
+  .header-controls {
+    order: 3;
+    margin-left: 2rem;
+  }
+}
+
+/* Increase spacing on larger desktop screens. */
+@media (min-width: 1200px) {
+  .site-header .navbar-nav {
+    gap: 1.25rem;
+  }
+
+  .header-controls {
+    margin-left: 4rem;
+  }
+}
+
+/* Reduce the logo size so both buttons fit on narrow mobile screens. */
+@media (max-width: 359.98px) {
+  .site-header .logo {
+    width: 9.375rem;
+  }
+
+  .header-controls {
+    gap: .375rem;
   }
 }

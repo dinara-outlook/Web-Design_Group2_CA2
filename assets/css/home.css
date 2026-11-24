@@ -1,0 +1,196 @@
+/* Home page styles. Bootstrap handles the responsive rows and columns. */
+.home-main {
+  --home-panel: var(--rh-white);
+  --home-text: var(--rh-navy);
+  --home-muted: var(--rh-slate);
+  --home-link: var(--rh-navy);
+  padding-block: 1.625rem 3rem;
+  font-family: Inter, Arial, sans-serif;
+}
+
+[data-bs-theme='dark'] .home-main {
+  --home-panel: #102c4c;
+  --home-text: var(--rh-white);
+  --home-muted: var(--rh-cream);
+  --home-link: var(--rh-orange);
+}
+
+/* The banner is a white surface in light mode and a raised panel in dark. */
+.home-hero {
+  padding: .75rem;
+  border-radius: 1.25rem;
+  background: var(--home-panel);
+}
+
+.hero-copy {
+  padding: 1.5rem .5rem .5rem;
+}
+
+.hero-label {
+  color: var(--home-text);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+[data-bs-theme='dark'] .hero-label {
+  color: var(--rh-orange);
+}
+
+.hero-copy h1 {
+  color: var(--home-text);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.hero-description {
+  color: var(--home-muted);
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+  border-radius: .875rem;
+}
+
+/* Customise Bootstrap buttons with the cinema's orange and navy palette. */
+.home-main .btn {
+  padding: .7rem 1rem;
+  border-radius: .75rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.home-btn-primary {
+  --bs-btn-color: var(--rh-navy);
+  --bs-btn-bg: var(--rh-orange);
+  --bs-btn-border-color: var(--rh-orange);
+  --bs-btn-hover-color: var(--rh-navy);
+  --bs-btn-hover-bg: var(--rh-orange);
+  --bs-btn-hover-border-color: var(--rh-navy);
+}
+
+.home-btn-outline {
+  --bs-btn-color: var(--home-text);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--home-muted);
+  --bs-btn-hover-color: var(--home-text);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--home-text);
+}
+
+.home-main .btn:focus-visible, .home-main a:focus-visible {
+  outline: 3px solid var(--rh-orange);
+  outline-offset: 3px;
+}
+
+/* Bootstrap controls the number of films per row. */
+.now-showing {
+  margin-top: 2.5rem;
+}
+
+.section-title {
+  color: var(--home-text);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.film-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.poster-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.poster-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+}
+
+.film-rating {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  min-width: 2.5rem;
+  padding: .2rem .4rem;
+  border-radius: .4rem;
+  background: var(--rh-white);
+  color: var(--rh-navy);
+  text-align: center;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.film-card h3 {
+  margin: .75rem 0 .4rem;
+  color: var(--home-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.film-card p {
+  margin: auto 0 .35rem;
+  padding-top: .35rem;
+  color: var(--home-muted);
+  font-size: .875rem;
+}
+
+.film-link {
+  color: var(--home-link);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.film-link:hover {
+  color: var(--home-link);
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .hero-copy {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-image {
+    height: 100%;
+    min-height: 19.875rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-copy h1 {
+    font-size: 4.125rem;
+  }
+}
+
+/* Keep the existing theme fade for Home's colours too. */
+@media (prefers-reduced-motion: no-preference) {
+
+  html.theme-transition .home-hero,
+  html.theme-transition .hero-label,
+  html.theme-transition .hero-copy h1,
+  html.theme-transition .hero-description,
+  html.theme-transition .section-title,
+  html.theme-transition .film-card h3,
+  html.theme-transition .film-card p,
+  html.theme-transition .film-link,
+  html.theme-transition .home-main .btn {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+}
