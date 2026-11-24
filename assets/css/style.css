@@ -1,12 +1,13 @@
-/* Reelhouse header and footer. Load this stylesheet after Bootstrap. */
+/*Font Setup
+  Inter regular is used for footer text;
+  medium for navigation; bold for headings. */
 
-/* Inter regular is used for footer text; medium for navigation; bold for headings. */
 @font-face {
   font-family: Inter;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/inter-400.ttf') format('truetype');
+  src: url('../fonts/inter-400.ttf') format('truetype');
 }
 
 @font-face {
@@ -14,7 +15,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('assets/fonts/inter-500.ttf') format('truetype');
+  src: url('../fonts/inter-500.ttf') format('truetype');
 }
 
 @font-face {
@@ -22,28 +23,71 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('assets/fonts/inter-700.ttf') format('truetype');
+  src: url('../fonts/inter-700.ttf') format('truetype');
 }
 
-/* Theme colours are scoped to the header and its keyboard skip link. */
+/* Dark and Light Themes colors */
+:root,
+[data-bs-theme='light'] {
+  --rh-navy: #0b2545;
+  --rh-orange: #ff7a00;
+  --rh-cream: #faf7f2;
+  --rh-white: #ffffff;
+  --rh-slate: #4e6a86;
+  --bs-body-bg: var(--rh-cream);
+  --bs-body-color: var(--rh-navy);
+  --bs-secondary-color: var(--rh-slate);
+  --bs-border-color: var(--rh-slate);
+}
+
+[data-bs-theme='dark'] {
+  --bs-body-bg: var(--rh-navy);
+  --bs-body-color: var(--rh-white);
+  --bs-secondary-color: var(--rh-cream);
+  --bs-border-color: var(--rh-slate);
+}
+
+/* Gentle fading effect when swapping themes */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html.theme-transition body,
+  html.theme-transition .site-header,
+  html.theme-transition .site-footer,
+  html.theme-transition .header-button,
+  html.theme-transition .site-header .nav-link,
+  html.theme-transition .site-footer a,
+  html.theme-transition .site-footer address,
+  html.theme-transition .opening-hours,
+  html.theme-transition .footer-bottom,
+  html.theme-transition .footer-bottom p {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+}
+
+/* Light mode uses a white header, navy text and cream controls. */
 .site-header,
 .skip-link {
-  --header-bg: #fff;
-  --header-text: #08263c;
-  --header-control: #e7eef4;
-  --header-border: #c9d5df;
-  --header-accent: #a33d2a;
+  --header-bg: var(--rh-white);
+  --header-text: var(--rh-navy);
+  --header-control: var(--rh-cream);
+  --header-control-text: var(--rh-navy);
+  --header-border: var(--rh-slate);
+  --header-accent: var(--rh-navy);
+  --header-hover: var(--rh-cream);
   font-family: Inter, Arial, sans-serif;
   font-weight: 500;
 }
 
+/* Dark mode uses the navy header and raised controls shown in the wireframe. */
 [data-bs-theme='dark'] .site-header,
 [data-bs-theme='dark'] .skip-link {
-  --header-bg: #0b1722;
-  --header-text: #f4f7fa;
-  --header-control: #203a4d;
-  --header-border: #3c566b;
-  --header-accent: #ffac94;
+  --header-bg: var(--rh-navy);
+  --header-text: var(--rh-white);
+  --header-control: #193756;
+  --header-control-text: var(--rh-white);
+  --header-accent: var(--rh-orange);
+  --header-hover: var(--rh-navy);
 }
 
 .site-header {
@@ -79,15 +123,22 @@
   object-fit: contain;
 }
 
-/* Only one logo is visible at a time. */
-.site-header .logo-dark { display: none; }
-[data-bs-theme='dark'] .site-header .logo-light { display: none; }
-[data-bs-theme='dark'] .site-header .logo-dark { display: block; }
+/* Each theme uses the matching logo for its background. */
+.site-header .logo-dark {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-header .logo-light {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-header .logo-dark {
+  display: block;
+}
+
 
 /* Theme and menu controls share a 44px square button style. */
 .header-controls {
-  display: flex;
-  align-items: center;
   gap: .625rem;
 }
 
@@ -98,40 +149,51 @@
   width: 2.75rem;
   height: 2.75rem;
   padding: .625rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--header-border);
   border-radius: .75rem;
-  color: var(--header-text);
+  color: var(--header-control-text);
   background: var(--header-control);
   box-shadow: none;
 }
 
 .site-header .header-button:hover {
-  border-color: var(--header-border);
+  border-color: var(--header-accent);
+  background: var(--header-hover);
 }
 
 /* Hide the theme button until JavaScript is available. */
-.site-header .theme-toggle { display: none; }
-.js .site-header .theme-toggle { display: inline-flex; }
-.site-header .theme-sun { display: none; }
-[data-bs-theme='dark'] .site-header .theme-moon { display: none; }
-[data-bs-theme='dark'] .site-header .theme-sun { display: block; }
-
-/* Draw the menu icon with three short lines. */
-.menu-icon {
-  display: grid;
-  gap: 4px;
-  width: 1.125rem;
+.site-header .theme-toggle {
+  display: none;
 }
 
-.menu-icon span {
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
+.js .site-header .theme-toggle {
+  display: inline-flex;
 }
 
-/* Mobile navigation opens below the logo and buttons. */
-.site-header .navbar-collapse { flex-basis: 100%; }
-.site-header .navbar-nav { gap: .375rem; padding-block: 1rem .5rem; }
+.site-header .theme-sun {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-header .theme-moon {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-header .theme-sun {
+  display: block;
+}
+
+/* Nav mobile toggler icon size */
+.site-header .navbar-toggler-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* Add spacing to the Bootstrap navigation links. */
+
+.site-header .navbar-nav {
+  gap: .375rem;
+  padding-block: 1rem .5rem;
+}
 
 .site-header .navbar-nav .nav-link {
   padding: .625rem .875rem;
@@ -141,80 +203,98 @@
   font-weight: 500;
 }
 
-.site-header .nav-link.active {
-  background: var(--header-control);
+.site-header .navbar-nav .nav-link.active {
+  /* Rounded orange selection with navy text */
+  color: var(--rh-navy);
+  background: var(--rh-orange);
+  border-radius: .75rem;
   font-weight: 700;
 }
 
-.site-header .nav-link:hover {
+.site-header .nav-link:not(.active):hover {
   color: var(--header-accent);
-  background: var(--header-control);
+  background: var(--header-hover);
 }
 
 /* Keep navigation accessible when JavaScript is disabled. */
-html:not(.js) .site-header .navbar-collapse { display: block; }
-html:not(.js) .site-header .navbar-toggler { display: none; }
-
-/* Visible focus indicators help people navigating with a keyboard. */
-.site-header :focus-visible,
-.skip-link:focus-visible {
-  outline: 3px solid var(--header-accent);
-  outline-offset: 4px;
+html:not(.js) .site-header .navbar-collapse {
+  display: block;
 }
 
-.skip-link {
-  position: absolute;
-  z-index: 1100;
-  top: .5rem;
-  left: 1rem;
-  padding: .75rem 1rem;
-  border-radius: .5rem;
-  color: var(--header-text);
-  background: var(--header-control);
-  transform: translateY(-160%);
+html:not(.js) .site-header .navbar-toggler {
+  display: none;
 }
 
-.skip-link:focus { transform: translateY(0); }
 
-/* Match Bootstrap's md breakpoint: show navigation on the header row. */
+
+/* Show navigation on the header row. */
 @media (min-width: 768px) {
-  .header-container { width: calc(100% - 4.5rem); }
-  .site-header .navbar-expand-md .navbar-toggler { display: none; }
-  .site-header .navbar-collapse { flex-basis: auto; flex-grow: 0; }
-  .site-header .navbar-nav { gap: .5rem; padding: 0; }
-  .site-header .navbar-nav .nav-link { padding: .625rem .75rem; }
-  .header-controls { order: 3; margin-left: 2rem; }
+  .header-container {
+    width: calc(100% - 4.5rem);
+  }
+
+  .site-header .navbar-expand-md .navbar-toggler {
+    display: none;
+  }
+
+  .site-header .navbar-collapse {
+    flex-grow: 0;
+  }
+
+  .site-header .navbar-nav {
+    gap: .5rem;
+    padding: 0;
+  }
+
+  .site-header .navbar-nav .nav-link {
+    padding: .625rem .75rem;
+  }
+
+  .header-controls {
+    order: 3;
+    margin-left: 2rem;
+  }
 }
 
 /* Increase spacing on larger desktop screens. */
 @media (min-width: 1200px) {
-  .site-header .navbar-nav { gap: 1.25rem; }
-  .header-controls { margin-left: 4rem; }
+  .site-header .navbar-nav {
+    gap: 1.25rem;
+  }
+
+  .header-controls {
+    margin-left: 4rem;
+  }
 }
 
 /* Reduce the logo size so both buttons fit on narrow mobile screens. */
 @media (max-width: 359.98px) {
-  .site-header .logo { width: 9.375rem; }
-  .header-controls { gap: .375rem; }
+  .site-header .logo {
+    width: 9.375rem;
+  }
+
+  .header-controls {
+    gap: .375rem;
+  }
 }
 
 /* Remove the menu animation for visitors who request reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .site-header .collapsing { transition: none; }
+  .site-header .collapsing {
+    transition: none;
+  }
+
 }
 
-/* FOOTER COLOURS
- * These variables are separate from the header so its existing styles stay
- * unchanged. The same theme switch controls both components.
- */
+/* Footer Setup */
 .site-footer {
-  --footer-bg: #fff;
-  --footer-text: #08263c;
-  --footer-muted: #526678;
-  --footer-border: #c9d5df;
-  --footer-accent: #a33d2a;
+  --footer-bg: var(--rh-white);
+  --footer-text: var(--rh-navy);
+  --footer-muted: var(--rh-slate);
+  --footer-border: var(--rh-slate);
+  --footer-accent: var(--rh-navy);
   padding-top: 1.5rem;
-  border-top: 2px solid #f36f4c;
+  border-top: 2px solid var(--rh-orange);
   color: var(--footer-text);
   background: var(--footer-bg);
   font-family: Inter, Arial, sans-serif;
@@ -224,11 +304,10 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
 }
 
 [data-bs-theme='dark'] .site-footer {
-  --footer-bg: #0b1722;
-  --footer-text: #f4f7fa;
-  --footer-muted: #bacbd8;
-  --footer-border: #3c566b;
-  --footer-accent: #ffac94;
+  --footer-bg: var(--rh-navy);
+  --footer-text: var(--rh-white);
+  --footer-muted: var(--rh-cream);
+  --footer-accent: var(--rh-orange);
 }
 
 /* Match the header's content width and horizontal margins. */
@@ -243,7 +322,7 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   --bs-gutter-y: 1.75rem;
 }
 
-/* Reuse the existing logo assets and switch between them with the theme. */
+/* Show the appropriate logo for the footer background. */
 .site-footer .logo {
   display: block;
   width: 11.25rem;
@@ -253,9 +332,17 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   object-fit: contain;
 }
 
-.site-footer .logo-dark { display: none; }
-[data-bs-theme='dark'] .site-footer .logo-light { display: none; }
-[data-bs-theme='dark'] .site-footer .logo-dark { display: block; }
+.site-footer .logo-dark {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-footer .logo-light {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-footer .logo-dark {
+  display: block;
+}
 
 .footer-heading {
   margin: .5rem 0 1rem;
@@ -263,7 +350,9 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   font-weight: 700;
 }
 
-.footer-brand .footer-heading { margin-bottom: .5rem; }
+.footer-brand .footer-heading {
+  margin-bottom: .5rem;
+}
 
 .site-footer address {
   margin-bottom: 1rem;
@@ -271,13 +360,9 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   font-style: normal;
 }
 
-/* Remove default list bullets and give each navigation link breathing room. */
 .footer-links {
   display: grid;
   gap: .625rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .site-footer a {
@@ -291,14 +376,24 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   text-underline-offset: .2em;
 }
 
+.site-footer a[aria-current='page'] {
+  color: var(--footer-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rh-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+
 .site-footer a:focus-visible {
   outline: 3px solid var(--footer-accent);
   outline-offset: 4px;
 }
 
-.footer-accessibility { font-weight: 700; }
+.footer-accessibility {
+  font-weight: 700;
+}
 
-/* A definition list pairs each day with its opening times. */
 .opening-hours {
   max-width: 17rem;
   margin: 0;
@@ -311,8 +406,14 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   gap: 1rem;
 }
 
-.opening-hours dt { font-weight: 400; }
-.opening-hours dd { margin: 0; white-space: nowrap; }
+.opening-hours dt {
+  font-weight: 400;
+}
+
+.opening-hours dd {
+  margin: 0;
+  white-space: nowrap;
+}
 
 /* Separate the copyright line from the main footer content. */
 .footer-bottom {
@@ -327,12 +428,8 @@ html:not(.js) .site-header .navbar-toggler { display: none; }
   font-size: .75rem;
 }
 
-/* At Bootstrap's md breakpoint, arrange all three footer columns in one row.
- * Their desktop order is visit details, opening hours, then page links.
- */
 @media (min-width: 768px) {
-  .footer-container { width: calc(100% - 4.5rem); }
-  .footer-brand { order: 1; }
-  .footer-hours { order: 2; }
-  .footer-explore { order: 3; }
+  .footer-container {
+    width: calc(100% - 4.5rem);
+  }
 }

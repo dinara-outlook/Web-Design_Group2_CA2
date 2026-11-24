@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
 
     <!-- Bootstrap handles the collapsible mobile navigation. -->
-    <script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 
 <body>
@@ -31,7 +31,7 @@
                         height="56">
                 </a>
 
-                <div class="header-controls">
+                <div class="header-controls d-flex align-items-center">
                     <button class="theme-toggle header-button" type="button" aria-label="Switch to dark mode"
                         title="Switch to dark mode">
                         <img class="theme-moon" src="assets/icons/moon.svg" alt="" width="22" height="22">
@@ -42,7 +42,7 @@
                     <button class="navbar-toggler header-button" type="button" data-bs-toggle="collapse"
                         data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
                         aria-label="Toggle navigation">
-                        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
                 </div>
 
@@ -68,7 +68,7 @@
         <div class="footer-container">
             <div class="row footer-grid">
                 <!-- On mobile, visit details and page links share the first row. -->
-                <section class="col-6 col-md-5 footer-brand" aria-labelledby="footer-visit-heading">
+                <section class="col-6 col-md-5 order-md-1 footer-brand" aria-labelledby="footer-visit-heading">
                     <a href="index.html" aria-label="Reelhouse Cinema home">
                         <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
                             height="56">
@@ -81,9 +81,9 @@
                 </section>
 
                 <!-- Move aria-current to the matching link when copying to another page. -->
-                <nav class="col-6 col-md-3 footer-explore" aria-labelledby="footer-explore-heading">
+                <nav class="col-6 col-md-3 order-md-3 footer-explore" aria-labelledby="footer-explore-heading">
                     <h2 class="footer-heading" id="footer-explore-heading">Explore</h2>
-                    <ul class="footer-links">
+                    <ul class="footer-links list-unstyled mb-0">
                         <li><a href="index.html" aria-current="page">Home</a></li>
                         <li><a href="movies.html">What’s on</a></li>
                         <li><a href="tickets.html">Tickets</a></li>
@@ -92,27 +92,27 @@
                 </nav>
 
                 <!-- Bootstrap gives opening hours their own row on small screens. -->
-                <section class="col-12 col-md-4 footer-hours" aria-labelledby="footer-hours-heading">
+                <section class="col-12 col-md-4 order-md-2 footer-hours" aria-labelledby="footer-hours-heading">
                     <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
                     <dl class="opening-hours">
                         <div>
-                            <dt>Mon–Fri</dt>
-                            <dd>10:00–22:00</dd>
+                            <dt>Mon – Fri</dt>
+                            <dd>10:00 – 22:00</dd>
                         </div>
                         <div>
                             <dt>Sat</dt>
-                            <dd>09:00–23:00</dd>
+                            <dd>09:00 – 23:00</dd>
                         </div>
                         <div>
                             <dt>Sun</dt>
-                            <dd>09:00–22:00</dd>
+                            <dd>09:00 – 22:00</dd>
                         </div>
                     </dl>
                 </section>
             </div>
 
             <div class="footer-bottom">
-                <p>© 2026 Reelhouse Cinema · Student project</p>
+                <p>© 2026 Reelhouse Cinema</p>
             </div>
         </div>
     </footer>
