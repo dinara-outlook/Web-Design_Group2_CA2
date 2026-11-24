@@ -1,0 +1,846 @@
+/*
+    Author: Austin Flynn
+    Project: CA2 - Reelhouse Cinema
+    Page: Movies
+    Module: Web Design and Client-Side Scripting
+*/
+
+/* BASIC PAGE STYLING */
+body {
+    margin: 0;
+    background-color: #FAF7F2;
+    color: #0B2545;
+    font-family: Arial, sans-serif;
+}
+
+/* MOVIES: PAGE HEADING */
+.movies-heading {
+    text-align: center;
+    padding: 35px 6% 20px;
+}
+
+.movies-heading h1 {
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+}
+
+.movies-heading p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* MOVIES: MAIN SECTION */
+.movies {
+    padding: 20px 6% 50px;
+}
+
+/* MOVIES: FLEXBOX CARD LAYOUT */
+.movie-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* MOVIES: INDIVIDUAL CARD */
+.movie-card {
+    flex: 0 0 calc((100% - 120px) / 5);
+    min-width: 0;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1px solid #4E6A86;
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+/* MOVIES: POSTER IMAGES */
+.movie-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* MOVIES: CARD HEADINGS */
+.movie-card h2 {
+    color: #0B2545;
+    font-size: 18px;
+    margin: 15px 10px 10px;
+}
+
+/* MOVIES: FILM INFORMATION */
+.movie-card p {
+    color: #0B2545;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 10px 15px;
+}
+
+/* MOVIES: FILM DETAILS BUTTON */
+.movie-button {
+    background-color: #0B2545;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+}
+
+.movie-button:hover {
+    background-color: #FF7A00;
+    color: #0B2545;
+}
+
+/* MOVIES: TABLET LAYOUT */
+@media (max-width: 991px) {
+
+    .movie-card {
+        flex-basis: calc((100% - 60px) / 3);
+    }
+
+}
+
+/* MOVIES: MOBILE LAYOUT */
+@media (max-width: 767px) {
+
+    .movies {
+        padding: 20px;
+    }
+
+    .movies-heading {
+        padding: 30px 20px 15px;
+    }
+
+    .movies-heading h1 {
+        font-size: 24px;
+    }
+
+    .movie-card {
+        flex-basis: calc((100% - 30px) / 2);
+    }
+
+    .movie-card h2 {
+        font-size: 15px;
+    }
+
+    .movie-card p {
+        font-size: 12px;
+    }
+
+    .movie-button {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+}
+
+/* MOVIES: MODAL STYLING */
+.movie-modal {
+    background-color: #FAF7F2;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* MOVIES: MODAL HEADER */
+.movie-modal .modal-header {
+    border-bottom: none;
+    padding: 25px 30px 10px;
+}
+
+.modal-heading {
+    color: #4E6A86;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* MOVIES: MODAL BODY */
+.movie-modal .modal-body {
+    padding: 20px 30px 30px;
+}
+
+/* MOVIES: MODAL FLEXBOX LAYOUT */
+.modal-film-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* MOVIES: MODAL POSTER AND VIDEO COLUMN */
+.modal-film-poster {
+    flex: 0 0 35%;
+    width: 35%;
+    min-width: 0;
+    max-width: 35%;
+}
+
+/* MOVIES: KEEP POSTERS AND VIDEOS INSIDE COLUMN */
+.modal-film-poster img,
+.modal-film-poster video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* MOVIES: TRAILERS INSIDE FILM MODALS */
+.modal-film-poster video {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+/* MOVIES: MODAL FILM INFORMATION */
+.modal-film-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* MOVIES: FILM TITLE */
+.modal-film-info h3 {
+    color: #0B2545;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+/* MOVIES: SHORT ORANGE LINE BELOW FILM TITLE */
+.modal-film-info h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background-color: #FF7A00;
+    margin-top: 15px;
+}
+
+/* MOVIES: GENRE, CLASSIFICATION AND RUNTIME */
+.modal-film-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* MOVIES: INDIVIDUAL FILM DETAIL LABELS */
+.modal-film-details span {
+    display: inline-block;
+    background-color: #FAF7F2;
+    color: #0B2545;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border: 1px solid #4E6A86;
+    border-radius: 5px;
+}
+
+/* MOVIES: FILM SYNOPSIS */
+.modal-film-synopsis {
+    color: #0B2545;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* MOVIES: SCREENING INFORMATION PANEL */
+.modal-screenings {
+    background-color: #FAF7F2;
+    border: 1px solid #4E6A86;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* MOVIES: SCREENINGS HEADING */
+.modal-screenings h4 {
+    color: #0B2545;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* MOVIES: SCREEN NUMBER */
+.modal-screenings p {
+    color: #4E6A86;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* MOVIES: SCREENING TIMES LAYOUT */
+.screening-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* MOVIES: SCREENING TIME LABELS */
+.screening-times span {
+    display: inline-block;
+    background-color: #FFFFFF;
+    color: #0B2545;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: 1px solid #4E6A86;
+    border-radius: 8px;
+}
+
+/* MOVIES: SCREENING TIME ROLLOVER */
+.screening-times span:hover {
+    background-color: #FF7A00;
+    color: #0B2545;
+    border-color: #FF7A00;
+}
+
+/* MOVIES: BOOK TICKETS BUTTON */
+.modal-book-button {
+    display: block;
+    width: 100%;
+    background-color: #FF7A00;
+    color: #0B2545;
+    text-align: center;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* MOVIES: BOOK TICKETS ROLLOVER */
+.modal-book-button:hover {
+    background-color: #4E6A86;
+    color: #FFFFFF;
+}
+
+/* MOVIES: MOBILE MODAL LAYOUT */
+@media (max-width: 768px) {
+
+    .modal-film-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .modal-film-poster {
+        width: 65%;
+        max-width: 65%;
+        margin: 0 auto;
+        flex: none;
+    }
+
+    .modal-film-info {
+        width: 100%;
+    }
+
+    .modal-film-info h3 {
+        font-size: 24px;
+    }
+
+    .movie-modal .modal-body {
+        padding: 15px 20px 25px;
+    }
+
+    .modal-film-details span {
+        font-size: 13px;
+    }
+
+    .modal-film-synopsis {
+        font-size: 15px;
+    }
+
+    .modal-screenings {
+        padding: 15px;
+    }
+
+    .modal-book-button {
+        font-size: 16px;
+    }
+
+}
+
+/* REELHOUSE CINEMA: SCREENING DAY BADGES */
+.screening-days-label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.screening-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.screening-day {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* MOVIES: INDIVIDUAL SCREENING DAY COLOURS */
+.day-mon {
+    background-color: #2563A6;
+}
+
+.day-tue {
+    background-color: #B77916;
+}
+
+.day-wed {
+    background-color: #087F78;
+}
+
+.day-thu {
+    background-color: #7545A0;
+}
+
+.day-fri {
+    background-color: #D35D45;
+}
+
+.day-sat {
+    background-color: #267B48;
+}
+
+.day-sun {
+    background-color: #B33E73;
+}
+
+/* MOVIES: SCREENINGS HEADING AND DAYS */
+.screenings-heading-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.screenings-heading-row h4 {
+    margin-bottom: 0;
+}
+
+.screenings-heading-row .screening-days {
+    margin-bottom: 0;
+}
+
+/* MOVIES: REELHOUSE LOGO IN FILM MODAL HEADER */
+.modal-brand-logo {
+    content: url("../images/reelb-logo.png");
+    display: block;
+    width: 200px;
+    max-width: 75%;
+    height: auto;
+
+}
+
+/* MOVIES: MODAL LOGO AND FILM DETAILS HEADING */
+.modal-branding {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* MOVIES: FILM DETAILS HEADING WITH ORANGE DIVIDER */
+.modal-branding .modal-heading {
+    color: #0B2545;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+    padding-left: 20px;
+    border-left: 2px solid #FF7A00;
+}
+
+/* MOVIES: DARK MODE STYLING */
+[data-bs-theme="dark"] body {
+    background-color: #0b1722;
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .movies-heading,
+[data-bs-theme="dark"] .movies-heading h1,
+[data-bs-theme="dark"] .movies-heading p {
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .movie-card {
+    background-color: #0B2545;
+    border-color: #4E6A86;
+}
+
+[data-bs-theme="dark"] .movie-card h2,
+[data-bs-theme="dark"] .movie-card p {
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .movie-button {
+    background-color: #FF7A00;
+    color: #0B2545;
+}
+
+[data-bs-theme="dark"] .movie-button:hover {
+    background-color: #FFFFFF;
+    color: #0B2545;
+}
+
+[data-bs-theme="dark"] .movie-modal {
+    background-color: #0B2545;
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .movie-modal .modal-heading,
+[data-bs-theme="dark"] .movie-modal .modal-branding .modal-heading,
+[data-bs-theme="dark"] .movie-modal .modal-film-info h3,
+[data-bs-theme="dark"] .movie-modal .modal-film-synopsis,
+[data-bs-theme="dark"] .movie-modal .modal-screenings h4,
+[data-bs-theme="dark"] .movie-modal .modal-screenings p,
+[data-bs-theme="dark"] .movie-modal .screening-days-label {
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .movie-modal .modal-film-details span,
+[data-bs-theme="dark"] .movie-modal .modal-screenings {
+    background-color: #193653;
+    color: #FFFFFF;
+    border-color: #4E6A86;
+}
+
+[data-bs-theme="dark"] .movie-modal .screening-times span {
+    background-color: #0B2545;
+    color: #FFFFFF;
+    border-color: #4E6A86;
+}
+
+[data-bs-theme="dark"] .movie-modal .screening-times span:hover {
+    background-color: #FF7A00;
+    color: #0B2545;
+}
+
+/* MOVIES: DARK MODE MODAL LOGO */
+[data-bs-theme="dark"] .movie-modal .modal-brand-logo {
+    content: url("../images/reelw-logo.png");
+    filter: none;
+}
+
+/* MOVIES: DARK MODE BOOK TICKETS BUTTON */
+[data-bs-theme="dark"] .movie-modal .modal-book-button {
+    background-color: #FFFFFF;
+    color: #0B2545;
+}
+
+/* MOVIES: DARK MODE BOOK TICKETS ROLLOVER */
+[data-bs-theme="dark"] .movie-modal .modal-book-button:hover {
+    background-color: #FF7A00;
+    color: #0B2545;
+}
+
+/* MOVIES: HERO AND HEADER STYLING */
+/* REELHOUSE MOVIES HERO AND PAGE-SPECIFIC HEADER ALIGNMENT — AJ. */
+
+/* MATCH THE LEFT EDGE OF THE MOVIE POSTER GRID (6% ON DESKTOP). */
+.site-header .navbar {
+    width: 100%;
+}
+
+.site-header .header-container {
+    width: 88%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* KEEP THE BRAND AT THE LEFT, WITH NAVIGATION AND CONTROLS TO THE RIGHT. */
+.site-header .navbar-brand {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.movies-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 160px;
+    padding: 20px 6%;
+    background-color: #100809;
+    background-image: url("../images/hero.webp");
+    background-size: cover;
+    background-position: right center;
+    color: #FFFFFF;
+    border-bottom: 2px solid #FF7A00;
+}
+
+.movies-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.movies-hero h1 {
+    margin: 0 0 8px;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.movies-hero p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+    .site-header .header-container {
+        width: calc(100% - 40px);
+    }
+
+    .movies-hero {
+        height: 150px;
+        padding: 18px 20px;
+        background-image: linear-gradient(90deg, rgba(0, 0, 0, .80), rgba(0, 0, 0, .25)), url("../images/hero.webp");
+        background-position: 70% center;
+    }
+
+    .movies-hero-content {
+        max-width: 100%;
+    }
+
+    .movies-hero h1 {
+        font-size: 24px;
+    }
+
+    .movies-hero p {
+        font-size: 16px;
+    }
+}
+
+.site-footer {
+    --footer-bg: #FFFFFF;
+    --footer-text: #0B2545;
+    --footer-muted: #4E6A86;
+    --footer-accent: #0B2545;
+    --reel-orange: #FF7A00;
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    border-top: 2px solid var(--reel-orange);
+    padding: 2.2rem 0 0;
+}
+
+[data-bs-theme='dark'] .site-footer {
+    --footer-bg: #000000;
+    --footer-text: #FFFFFF;
+    --footer-muted: #FAF7F2;
+    --footer-accent: #FF7A00;
+}
+
+/* MATCH THE HEADER'S 88% WIDTH ON THIS MOVIES PAGE: SAME LEFT/RIGHT EDGE. */
+.site-footer .footer-container {
+    width: 88%;
+    max-width: none;
+    margin-inline: auto;
+}
+
+.site-footer .reelhouse-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.25fr);
+    gap: 0;
+    align-items: stretch;
+}
+
+.site-footer .reelhouse-footer-column {
+    min-width: 0;
+    padding: .2rem clamp(1.1rem, 2.5vw, 2.8rem) .75rem;
+    border-left: 2px solid var(--reel-orange);
+    order: initial;
+    /* OVERRIDE SHARED FOOTER-BRAND/EXPLORE/HOURS ORDER */
+}
+
+.site-footer .reelhouse-footer-column:first-child {
+    border-left: 0;
+    padding-left: 0;
+}
+
+.site-footer .reelhouse-footer-column:last-child {
+    padding-right: 0;
+}
+
+.site-footer .reelhouse-footer-logo {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.site-footer .reelhouse-footer-logo .logo {
+    display: block;
+    width: clamp(180px, 15vw, 230px);
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 1.1rem;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.site-footer .reelhouse-footer-logo .logo-dark {
+    display: none;
+}
+
+[data-bs-theme='dark'] .site-footer .reelhouse-footer-logo .logo-light {
+    display: none;
+}
+
+[data-bs-theme='dark'] .site-footer .reelhouse-footer-logo .logo-dark {
+    display: block;
+}
+
+/* LOGO IMAGE ALREADY INCLUDES GREAT FILMS • GOOD TIMES: DON'T REPEAT IT. */
+.site-footer .reelhouse-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    color: var(--footer-text);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.site-footer .footer-heading {
+    margin: 0 0 1.15rem;
+    color: var(--footer-accent);
+    font-size: 1.18rem;
+    font-weight: 700;
+}
+
+.site-footer .footer-links {
+    gap: .65rem;
+}
+
+.site-footer .footer-links a {
+    font-size: 1rem;
+}
+
+.site-footer .footer-contact address,
+.site-footer .footer-contact .footer-accessibility {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    margin: 0 0 1.1rem;
+    color: var(--footer-text);
+    font-size: .96rem;
+    font-style: normal;
+}
+
+.site-footer .footer-contact .footer-accessibility {
+    font-weight: 500;
+}
+
+.site-footer .footer-contact i,
+.site-footer .footer-hours .hours-icon {
+    flex: 0 0 auto;
+    color: var(--reel-orange);
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+.site-footer .hours-content {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+}
+
+.site-footer .opening-hours {
+    width: max-content;
+    max-width: 100%;
+    color: var(--footer-text);
+}
+
+.site-footer .opening-hours div {
+    display: grid;
+    grid-template-columns: 5.5rem max-content;
+    column-gap: .75rem;
+    align-items: baseline;
+    padding-bottom: .65rem;
+}
+
+.site-footer .opening-hours dt {
+    white-space: nowrap;
+}
+
+.site-footer .opening-hours dd {
+    white-space: nowrap;
+}
+
+.site-footer .footer-bottom {
+    margin-top: 1.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--footer-border);
+    text-align: center;
+}
+
+[data-bs-theme='dark'] .site-footer .footer-bottom {
+    border-color: #4E6A86;
+}
+
+@media (max-width: 1050px) {
+    .site-footer .reelhouse-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 2rem;
+    }
+
+    .site-footer .reelhouse-footer-column:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-footer .footer-container {
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 540px) {
+    .site-footer .reelhouse-footer-grid {
+        grid-template-columns: 1fr;
+        row-gap: 1.2rem;
+    }
+
+    .site-footer .reelhouse-footer-column,
+    .site-footer .reelhouse-footer-column:first-child,
+    .site-footer .reelhouse-footer-column:nth-child(3) {
+        border-left: 0;
+        border-top: 2px solid var(--reel-orange);
+        padding: 1.2rem 0 0;
+    }
+
+    .site-footer .reelhouse-footer-column:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .site-footer .footer-bottom {
+        text-align: left;
+    }
+}
+
+/* KEEP DAY/TIME PAIRS TOGETHER ON NARROW SCREENS. */
+@media (max-width: 380px) {
+    .site-footer .opening-hours div {
+        grid-template-columns: 4.5rem max-content;
+        column-gap: .4rem;
+    }
+}
