@@ -113,6 +113,7 @@
 }
 
 .contact-back {
+  margin-top: 2rem;
   --bs-btn-color: var(--contact-text);
   --bs-btn-bg: var(--contact-panel);
   --bs-btn-border-color: var(--contact-border);
