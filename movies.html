@@ -1,0 +1,1209 @@
+<!--
+    Author: Austin Flynn
+    Project: CA2 - Reelhouse Cinema
+    Page: Movies
+    Module: Web Design and Client-Side Scripting
+-->
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <!-- PAGE INFORMATION -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: PAGE TITLE -->
+    <title>Films Now Showing | Reelhouse Cinema</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+    <!-- SEO: PAGE DESCRIPTION -->
+    <meta name="description"
+        content="Discover the films now showing at Reelhouse Cinema. Browse movies, genres, age classifications, film details and screening times.">
+
+    <!-- SEO: SEARCH ENGINE INDEXING -->
+    <meta name="robots" content="index, follow">
+
+    <!-- SHARED THEME SCRIPT: Nuno -->
+    <script src="assets/js/theme.js"></script>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- SHARED HEADER AND FOOTER STYLESHEET: Nuno -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- REELHOUSE MOVIES STYLESHEET: AUSTIN -->
+    <link rel="stylesheet" href="movies-css/movies.css">
+</head>
+
+<body>
+
+    <!-- SHARED HEADER AND NAVIGATION: Original code by Nuno; logo paths and active link adapted by AJ -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+            <div class="header-container">
+                <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
+                    <img class="logo logo-light" src="images/reelb-logo.png" alt="" width="180" height="56">
+                    <img class="logo logo-dark" src="images/reelw-logo.png" alt="" width="180" height="56">
+                </a>
+                <div class="header-controls d-flex align-items-center">
+                    <button class="theme-toggle header-button" type="button" aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                        <img class="theme-moon" src="assets/icons/moon.svg" alt="" width="22" height="22">
+                        <img class="theme-sun" src="assets/icons/sun.svg" alt="" width="22" height="22">
+                    </button>
+                    <button class="navbar-toggler header-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse" id="main-navigation">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="movies.html" aria-current="page">What’s
+                                on</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tickets.html">Tickets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN PAGE CONTENT -->
+    <main>
+
+        <!-- MOVIES HERO BANNER: AUSTIN -->
+        <section class="movies-hero" aria-labelledby="movies-title">
+            <div class="movies-hero-content">
+                <h1 id="movies-title">What's On</h1>
+                <p>Discover the latest movies at Reelhouse Cinema.</p>
+            </div>
+        </section>
+
+        <!-- MOVIE FILTERS -->
+        <!-- Genre and classification filters to be added -->
+        <!-- JavaScript filtering to be developed by Dinara -->
+
+        <!-- MOVIE POSTER GRID -->
+        <section class="movies" aria-label="Films currently showing">
+
+            <div class="movie-grid">
+
+                <!-- THE LAST LIGHTKEEPER -->
+                <article class="movie-card" id="last-lightkeeper" data-genre="mystery" data-classification="12A">
+
+                    <!-- CLICKABLE MOVIE POSTER -->
+                    <a href="#modal-last-lightkeeper" data-bs-toggle="modal" data-bs-target="#modal-last-lightkeeper">
+
+                        <img src="images/posters/last-lightkeeper.webp" alt="The Last Lightkeeper film poster"
+                            class="movie-poster" data-poster="images/posters/last-lightkeeper.webp"
+                            data-scene="images/posters/lightkeeper-scene.webp">
+                    </a>
+
+                    <h2>The Last Lightkeeper</h2>
+                    <p>Mystery / Drama | 12A | 108 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-last-lightkeeper">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- THE GREAT BALLYMORE MIX-UP -->
+                <article class="movie-card" id="ballymore" data-genre="comedy" data-classification="12A">
+
+                    <a href="#modal-ballymore" data-bs-toggle="modal" data-bs-target="#modal-ballymore">
+
+                        <img src="images/posters/ballymore.webp" alt="The Great Ballymore Mix-Up film poster"
+                            class="movie-poster" data-poster="images/posters/ballymore.webp"
+                            data-scene="images/posters/ballymore-scene.webp">
+                    </a>
+
+                    <h2>The Great Ballymore Mix-Up</h2>
+                    <p>Comedy | 12A | 96 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-ballymore">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- BEYOND THE SEVENTH MOON -->
+                <article class="movie-card" id="seventh-moon" data-genre="sci-fi" data-classification="12A">
+
+                    <a href="#modal-seventh-moon" data-bs-toggle="modal" data-bs-target="#modal-seventh-moon">
+
+                        <img src="images/posters/seventh-moon.webp" alt="Beyond the Seventh Moon film poster"
+                            class="movie-poster" data-poster="images/posters/seventh-moon.webp"
+                            data-scene="images/posters/moon-scene.webp">
+                    </a>
+
+                    <h2>Beyond the Seventh Moon</h2>
+                    <p>Sci-Fi / Adventure | 12A | 128 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-seventh-moon">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- THE HOLLOW HOUSE -->
+                <article class="movie-card" id="hollow-house" data-genre="horror" data-classification="16">
+
+                    <a href="#modal-hollow-house" data-bs-toggle="modal" data-bs-target="#modal-hollow-house">
+
+                        <img src="images/posters/hollow-house.webp" alt="The Hollow House film poster"
+                            class="movie-poster" data-poster="images/posters/hollow-house.webp"
+                            data-scene="images/posters/hollow-scene.webp">
+                    </a>
+
+                    <h2>The Hollow House</h2>
+                    <p>Horror / Mystery | 16 | 102 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-hollow-house">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- FINN AND THE FLOATING FOREST -->
+                <article class="movie-card" id="finn-forest" data-genre="animation" data-classification="G">
+
+                    <a href="#modal-finn-forest" data-bs-toggle="modal" data-bs-target="#modal-finn-forest">
+
+                        <img src="images/posters/finn-forest.webp" alt="Finn and the Floating Forest film poster"
+                            class="movie-poster" data-poster="images/posters/finn-forest.webp"
+                            data-scene="images/posters/finn-scene.webp">
+                    </a>
+
+                    <h2>Finn and the Floating Forest</h2>
+                    <p>Animation / Family | G | 88 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-finn-forest">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- MIDNIGHT PURSUIT -->
+                <article class="movie-card" id="midnight-pursuit" data-genre="action" data-classification="15A">
+
+                    <a href="#modal-midnight-pursuit" data-bs-toggle="modal" data-bs-target="#modal-midnight-pursuit">
+
+                        <img src="images/posters/midnight-pursuit.webp" alt="Midnight Pursuit film poster"
+                            class="movie-poster" data-poster="images/posters/midnight-pursuit.webp"
+                            data-scene="images/posters/midnight-scene.webp">
+                    </a>
+
+                    <h2>Midnight Pursuit</h2>
+                    <p>Action / Thriller | 15A | 114 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-midnight-pursuit">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- LETTERS FROM PARIS -->
+                <article class="movie-card" id="letters-paris" data-genre="romance" data-classification="PG">
+
+                    <a href="#modal-letters-paris" data-bs-toggle="modal" data-bs-target="#modal-letters-paris">
+
+                        <img src="images/posters/letters-paris.webp" alt="Letters from Paris film poster"
+                            class="movie-poster" data-poster="images/posters/letters-paris.webp"
+                            data-scene="images/posters/paris-scene.webp">
+                    </a>
+
+                    <h2>Letters from Paris</h2>
+                    <p>Romance / Drama | PG | 106 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-letters-paris">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- THE THIRTEENTH PASSENGER -->
+                <article class="movie-card" id="13th-passenger" data-genre="thriller" data-classification="15A">
+
+                    <a href="#modal-13th-passenger" data-bs-toggle="modal" data-bs-target="#modal-13th-passenger">
+
+                        <img src="images/posters/13th-passenger.webp" alt="The Thirteenth Passenger film poster"
+                            class="movie-poster" data-poster="images/posters/13th-passenger.webp"
+                            data-scene="images/posters/passenger-scene.webp">
+                    </a>
+
+                    <h2>The Thirteenth Passenger</h2>
+                    <p>Thriller / Mystery | 15A | 104 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-13th-passenger">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- THE KINGDOM OF ASH AND GOLD -->
+                <article class="movie-card" id="ash-gold" data-genre="fantasy" data-classification="12A">
+
+                    <a href="#modal-ash-gold" data-bs-toggle="modal" data-bs-target="#modal-ash-gold">
+
+                        <img src="images/posters/ash-gold.webp" alt="The Kingdom of Ash and Gold film poster"
+                            class="movie-poster" data-poster="images/posters/ash-gold.webp"
+                            data-scene="images/posters/ash-gold-scene.webp">
+                    </a>
+
+                    <h2>The Kingdom of Ash and Gold</h2>
+                    <p>Fantasy / Adventure | 12A | 132 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-ash-gold">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+                <!-- HARBOUR OF SECRETS -->
+                <article class="movie-card" id="harbour-secrets" data-genre="mystery" data-classification="12A">
+
+                    <a href="#modal-harbour-secrets" data-bs-toggle="modal" data-bs-target="#modal-harbour-secrets">
+
+                        <img src="images/posters/harbour-secrets.webp" alt="Harbour of Secrets film poster"
+                            class="movie-poster" data-poster="images/posters/harbour-secrets.webp"
+                            data-scene="images/posters/harbour-scene.webp">
+                    </a>
+
+                    <h2>Harbour of Secrets</h2>
+                    <p>Period / Drama | 12A | 112 min</p>
+
+                    <button class="btn movie-button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modal-harbour-secrets">
+                        FILM DETAILS &#8599;
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- FILM DETAILS MODAL: THE LAST LIGHTKEEPER -->
+        <div class="modal fade" id="modal-last-lightkeeper" tabindex="-1" aria-labelledby="last-lightkeeper-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/last-lightkeeper.webp"
+                                    aria-label="The Last Lightkeeper film trailer">
+                                    <source src="videos/lighthouse.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="last-lightkeeper-modal-title">
+                                    The Last Lightkeeper
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Mystery / Drama</span>
+                                    <span>12A</span>
+                                    <span>108 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    On a remote stretch of the Irish coastline, a solitary
+                                    lighthouse keeper has spent years guarding a secret
+                                    buried in the past. When a series of mysterious events
+                                    threatens to expose the truth, he must confront the
+                                    memories he has tried desperately to forget. As a
+                                    powerful storm approaches, the lighthouse becomes the
+                                    centre of a mystery that refuses to remain hidden.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Friday, Saturday, Sunday and Tuesday">
+                                            <span class="screening-day day-fri">FRI</span>
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-sun">SUN</span>
+                                            <span class="screening-day day-tue">TUE</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 1</p>
+                                    <div class="screening-times">
+                                        <span>14:00</span>
+                                        <span>19:15</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: THE GREAT BALLYMORE MIX-UP -->
+        <div class="modal fade" id="modal-ballymore" tabindex="-1" aria-labelledby="ballymore-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/ballymore.webp"
+                                    aria-label="The Great Ballymore Mix-Up film trailer">
+                                    <source src="videos/ballymore.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="ballymore-modal-title">
+                                    The Great Ballymore Mix-Up
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Comedy</span>
+                                    <span>12A</span>
+                                    <span>96 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    Life in the peaceful Irish town of Ballymore is turned
+                                    upside down when a simple misunderstanding sets off a
+                                    chain of increasingly ridiculous events. As rumours
+                                    spread, neighbours take sides and the town's colourful
+                                    characters find themselves caught up in the confusion,
+                                    restoring order proves easier said than done. In
+                                    Ballymore, even the smallest mistake can lead to the
+                                    biggest chaos.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Friday, Saturday, Sunday and Wednesday">
+                                            <span class="screening-day day-fri">FRI</span>
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-sun">SUN</span>
+                                            <span class="screening-day day-wed">WED</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 2</p>
+                                    <div class="screening-times">
+                                        <span>12:30</span>
+                                        <span>17:15</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: BEYOND THE SEVENTH MOON -->
+        <div class="modal fade" id="modal-seventh-moon" tabindex="-1" aria-labelledby="seventh-moon-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/seventh-moon.webp"
+                                    aria-label="Beyond the Seventh Moon film trailer">
+                                    <source src="videos/moon.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="seventh-moon-modal-title">
+                                    Beyond the Seventh Moon
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Sci-Fi / Adventure</span>
+                                    <span>12A</span>
+                                    <span>128 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    When a daring female astronaut ventures beyond the
+                                    boundaries of known space, she discovers a mysterious
+                                    world unlike anything humanity has encountered before.
+                                    Far from home and facing the unknown, she must overcome
+                                    extraordinary challenges as she explores a place that
+                                    could transform our understanding of the universe.
+                                    Humanity looked to the stars, but she dared to go
+                                    further.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Friday, Saturday, Monday and Thursday">
+                                            <span class="screening-day day-fri">FRI</span>
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-mon">MON</span>
+                                            <span class="screening-day day-thu">THU</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 3</p>
+                                    <div class="screening-times">
+                                        <span>14:15</span>
+                                        <span>19:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: THE HOLLOW HOUSE -->
+        <div class="modal fade" id="modal-hollow-house" tabindex="-1" aria-labelledby="hollow-house-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/hollow-scene.webp"
+                                    aria-label="The Hollow House film trailer">
+                                    <source src="videos/hollow.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="hollow-house-modal-title">
+                                    The Hollow House
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Horror / Mystery</span>
+                                    <span>16</span>
+                                    <span>102 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    Four university students venture into an abandoned
+                                    country mansion to investigate its mysterious past
+                                    for a documentary project. Armed with cameras and
+                                    recording equipment, they hope to uncover the truth
+                                    behind decades of disturbing rumours and unexplained
+                                    disappearances. But as darkness falls, strange noises
+                                    echo through the corridors and unsettling discoveries
+                                    suggest they are not alone. Trapped inside the
+                                    sprawling house, the friends begin to realise that
+                                    some secrets were never meant to be uncovered.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days" aria-label="Showing on Friday, Saturday and Sunday">
+                                            <span class="screening-day day-fri">FRI</span>
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-sun">SUN</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 4</p>
+                                    <div class="screening-times">
+                                        <span>15:15</span>
+                                        <span>19:45</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: FINN AND THE FLOATING FOREST -->
+        <div class="modal fade" id="modal-finn-forest" tabindex="-1" aria-labelledby="finn-forest-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/finn-forest.webp"
+                                    aria-label="Finn and the Floating Forest film trailer">
+                                    <source src="videos/finn.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="finn-forest-modal-title">
+                                    Finn and the Floating Forest
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Animation / Family</span>
+                                    <span>G</span>
+                                    <span>88 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    When their enchanted forest is threatened, a curious young fox named Finn sets off
+                                    on an extraordinary adventure with his woodland friends. Travelling through magical
+                                    landscapes and floating islands, the unlikely heroes must overcome unexpected
+                                    challenges and work together to save their home. Along the way, Finn discovers that
+                                    courage, friendship and determination can make even the impossible possible.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Saturday, Sunday and Wednesday">
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-sun">SUN</span>
+                                            <span class="screening-day day-wed">WED</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 1</p>
+                                    <div class="screening-times">
+                                        <span>12:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: MIDNIGHT PURSUIT -->
+        <div class="modal fade" id="modal-midnight-pursuit" tabindex="-1" aria-labelledby="midnight-pursuit-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/midnight-pursuit.webp"
+                                    aria-label="Midnight Pursuit film trailer">
+                                    <source src="videos/pursuit.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="midnight-pursuit-modal-title">
+                                    Midnight Pursuit
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Action / Thriller</span>
+                                    <span>15A</span>
+                                    <span>114 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    When crucial evidence in a major criminal investigation is threatened, a determined
+                                    investigator must follow a dangerous trail of clues through the night. With powerful
+                                    enemies determined to stop him and time running out, he must uncover the truth
+                                    before dawn, when the evidence could disappear forever.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Friday, Saturday, Monday and Tuesday">
+                                            <span class="screening-day day-fri">FRI</span>
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-mon">MON</span>
+                                            <span class="screening-day day-tue">TUE</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 2</p>
+                                    <div class="screening-times">
+                                        <span>14:45</span>
+                                        <span>19:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: LETTERS FROM PARIS -->
+        <div class="modal fade" id="modal-letters-paris" tabindex="-1" aria-labelledby="letters-paris-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/letters-paris.webp"
+                                    aria-label="Letters from Paris film trailer">
+                                    <source src="videos/paris.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="letters-paris-modal-title">
+                                    Letters from Paris
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Romance / Drama</span>
+                                    <span>PG</span>
+                                    <span>106 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    In the romantic streets of Paris, a young woman discovers a collection of letters
+                                    that reveal a love story left unfinished. As she follows the clues hidden within
+                                    their pages, an unexpected encounter leads her towards a new beginning. Against the
+                                    beautiful backdrop of the French capital, she discovers that some connections are
+                                    worth waiting a lifetime for.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Sunday, Tuesday and Thursday">
+                                            <span class="screening-day day-sun">SUN</span>
+                                            <span class="screening-day day-tue">TUE</span>
+                                            <span class="screening-day day-thu">THU</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 3</p>
+                                    <div class="screening-times">
+                                        <span>12:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: THE THIRTEENTH PASSENGER -->
+        <div class="modal fade" id="modal-13th-passenger" tabindex="-1" aria-labelledby="13th-passenger-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/13th-passenger.webp"
+                                    aria-label="The Thirteenth Passenger film trailer">
+                                    <source src="videos/passenger.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="13th-passenger-modal-title">
+                                    The Thirteenth Passenger
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Thriller / Mystery</span>
+                                    <span>15A</span>
+                                    <span>104 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    During a late night journey, a passenger mysteriously disappears from a train. But
+                                    when the remaining travellers investigate, they discover something even more
+                                    disturbing: there is no record of the missing person ever boarding. As suspicion
+                                    grows and unsettling events unfold, the passengers begin to question what they
+                                    really saw. Someone is missing, but according to the records, that person was never
+                                    there.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Friday, Saturday, Sunday and Thursday">
+                                            <span class="screening-day day-fri">FRI</span>
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-sun">SUN</span>
+                                            <span class="screening-day day-thu">THU</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 4</p>
+                                    <div class="screening-times">
+                                        <span>13:00</span>
+                                        <span>17:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: THE KINGDOM OF ASH AND GOLD -->
+        <div class="modal fade" id="modal-ash-gold" tabindex="-1" aria-labelledby="ash-gold-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/ash-gold.webp"
+                                    aria-label="The Kingdom of Ash and Gold film trailer">
+                                    <source src="videos/ash.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="ash-gold-modal-title">
+                                    The Kingdom of Ash and Gold
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Fantasy / Adventure</span>
+                                    <span>12A</span>
+                                    <span>132 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    Guided by an ancient map, a young adventurer sets out in search of a legendary
+                                    kingdom believed to have vanished centuries ago. Her journey takes her through
+                                    dangerous landscapes, forgotten ruins and lands filled with mystery. But as she
+                                    approaches her destination, she discovers that the kingdom holds secrets far greater
+                                    than she imagined.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Saturday, Sunday, Monday and Wednesday">
+                                            <span class="screening-day day-sat">SAT</span>
+                                            <span class="screening-day day-sun">SUN</span>
+                                            <span class="screening-day day-mon">MON</span>
+                                            <span class="screening-day day-wed">WED</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 1</p>
+                                    <div class="screening-times">
+                                        <span>16:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FILM DETAILS MODAL: HARBOUR OF SECRETS -->
+        <div class="modal fade" id="modal-harbour-secrets" tabindex="-1" aria-labelledby="harbour-secrets-modal-title"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content movie-modal">
+
+                    <!-- MODAL HEADER -->
+                    <div class="modal-header">
+                        <div class="modal-branding">
+
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+
+                            <h2 class="modal-heading">FILM DETAILS</h2>
+
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- MODAL BODY -->
+                    <div class="modal-body">
+                        <div class="modal-film-layout">
+
+                            <!-- FILM TRAILER -->
+                            <div class="modal-film-poster">
+                                <video controls preload="none" playsinline poster="images/posters/harbour-secrets.webp"
+                                    aria-label="Harbour of Secrets film trailer">
+                                    <source src="videos/harbour.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+
+                            <!-- FILM INFORMATION -->
+                            <div class="modal-film-info">
+                                <h3 id="harbour-secrets-modal-title">
+                                    Harbour of Secrets
+                                </h3>
+
+                                <div class="modal-film-details">
+                                    <span>Mystery / Drama</span>
+                                    <span>12A</span>
+                                    <span>112 min</span>
+                                </div>
+
+                                <!-- FILM SYNOPSIS -->
+                                <p class="modal-film-synopsis">
+                                    In a bustling Irish harbour town during the 1920s, a young journalist begins
+                                    investigating a series of mysterious shipments arriving under the cover of darkness.
+                                    As she follows the trail, she uncovers a web of smuggling, corruption and long
+                                    buried secrets involving some of the town's most influential figures. But the closer
+                                    she gets to the truth, the more dangerous her investigation becomes. In this
+                                    harbour, the tide reveals what the town conceals.
+                                </p>
+
+                                <!-- SCREENING INFORMATION -->
+                                <div class="modal-screenings">
+                                    <div class="screenings-heading-row">
+                                        <h4>Screenings</h4>
+                                        <div class="screening-days"
+                                            aria-label="Showing on Monday, Tuesday, Wednesday and Thursday">
+                                            <span class="screening-day day-mon">MON</span>
+                                            <span class="screening-day day-tue">TUE</span>
+                                            <span class="screening-day day-wed">WED</span>
+                                            <span class="screening-day day-thu">THU</span>
+                                        </div>
+                                    </div>
+                                    <p>Screen 3</p>
+                                    <div class="screening-times">
+                                        <span>17:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOOK TICKETS BAR -->
+                        <a href="tickets.html" class="modal-book-button">
+                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i> BOOK TICKETS &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- REELHOUSE FOOTER: Four-column design based on AUSTIN's original mockup and Nuno's code. -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="reelhouse-footer-grid">
+                <section class="reelhouse-footer-column footer-brand" aria-label="Reelhouse Cinema">
+                    <a class="reelhouse-footer-logo" href="index.html" aria-label="Reelhouse Cinema home">
+                        <img class="logo logo-light" src="images/reelb-logo.png" alt="" width="180" height="56">
+                        <img class="logo logo-dark" src="images/reelw-logo.png" alt="" width="180" height="56">
+                    </a>
+                    <!-- NO SOCIAL ACCOUNTS ARE LIVE: ICONS ARE VISUAL ONLY, NOT DEAD LINKS. -->
+                    <div class="reelhouse-footer-social" role="img" aria-label="Facebook, Instagram and X">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                    </div>
+                </section>
+                <nav class="reelhouse-footer-column footer-explore" aria-labelledby="footer-explore-heading">
+                    <h2 class="footer-heading" id="footer-explore-heading">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies.html" aria-current="page">What's on</a></li>
+                        <li><a href="tickets.html">Tickets</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <section class="reelhouse-footer-column footer-contact" aria-labelledby="footer-contact-heading">
+                    <h2 class="footer-heading" id="footer-contact-heading">Contact</h2>
+                    <address><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Main Street<br>Dublin 1</span>
+                    </address>
+                    <a class="footer-accessibility" href="contact.html"><i class="bi bi-universal-access"
+                            aria-hidden="true"></i><span>Accessibility enquiries</span></a>
+                </section>
+                <section class="reelhouse-footer-column footer-hours" aria-labelledby="footer-hours-heading">
+                    <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
+                    <div class="hours-content">
+                        <i class="bi bi-clock hours-icon" aria-hidden="true"></i>
+                        <dl class="opening-hours">
+                            <div>
+                                <dt>Mon - Fri</dt>
+                                <dd>10:00 - 22:00</dd>
+                            </div>
+                            <div>
+                                <dt>Sat</dt>
+                                <dd>09:00 - 23:00</dd>
+                            </div>
+                            <div>
+                                <dt>Sun</dt>
+                                <dd>09:00 - 22:00</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Reelhouse Cinema · Student project</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOVIE POSTER ROLLOVER JAVASCRIPT -->
+    <script src="movies-js/movie-rollover.js"></script>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

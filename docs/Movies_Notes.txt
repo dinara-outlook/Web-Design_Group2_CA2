@@ -1,0 +1,11 @@
+Movies Page - A Few Notes
+
+I've used the Reelhouse logos with the tagline "Great Films • Good Times" included, with versions for both light and dark modes.
+
+I've also made a few changes to the footer, based on my original mockup and Nuno's code. I've included orange dividing lines between the four sections and added Facebook, Instagram and X icons beneath the logo. The social media icons are for display only.
+
+I've also updated the mobile navigation to work with Nuno's latest stylesheet.
+
+Have a look and see what you think. We can agree on which logo and footer design to use across all the pages.
+
+Austin.

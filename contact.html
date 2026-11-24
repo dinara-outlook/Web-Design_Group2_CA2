@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contact Reelhouse Cinema with questions about screenings or your visit.">
+    <title>Reelhouse Cinema | Contact</title>
+
+    <!-- Apply the saved theme before loading styles. -->
+    <script src="assets/js/theme.js"></script>
+
+    <!-- Loads Bootstrap first, then our customisations. -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+
+    <!-- Bootstrap mobile navigation. -->
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <!-- Custom JS Form validation-->
+    <script src="assets/js/contact.js" defer></script>
+</head>
+
+<body>
+    <!-- Copy Header to other pages-->
+    <header class="site-header">
+        <!-- navbar-expand-md shows the full navigation from 768px upwards. -->
+        <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+            <div class="site-container header-container">
+
+                <!-- CSS displays the logo that matches the selected theme. -->
+                <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
+                    <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
+                        height="56">
+                    <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
+                        height="56">
+                </a>
+
+                <div class="header-controls d-flex align-items-center">
+                    <button class="theme-toggle header-button" type="button" aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                        <img class="theme-moon" src="assets/icons/moon.svg" alt="" width="22" height="22">
+                        <img class="theme-sun" src="assets/icons/sun.svg" alt="" width="22" height="22">
+                    </button>
+
+                    <!-- The target ID must match the navigation container below. -->
+                    <button class="navbar-toggler header-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="main-navigation">
+                    <!-- Don't forget when adding this to the other pages to set the correct active link in the navbar with 'active' class -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="movies.html">What’s on</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tickets.html">Tickets</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contact.html"
+                                aria-current="page">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Form -->
+    <main class="contact-main" id="main-content" tabindex="-1">
+        <div class="site-container">
+            <h1 class="contact-title">Contact us</h1>
+            <p class="contact-intro">Ask us about screenings or your visit.</p>
+
+            <div class="row g-4">
+                <section class="col-md-7" aria-label="Contact form and confirmation">
+                    <div class="contact-panel h-100">
+                        <div id="contact-form-content">
+                            <h2 id="contact-form-heading">Send us a message</h2>
+                            <p class="contact-help">Fields marked <span aria-hidden="true">*</span> are required.</p>
+
+                            <!-- JavaScript uses these HTML5 constraints for custom feedback. -->
+                            <form id="contact-form">
+                                <div class="mb-3">
+                                    <label class="form-label" for="contact-name">Name <span
+                                            aria-hidden="true">*</span></label>
+                                    <input class="form-control" type="text" id="contact-name" name="name"
+                                        autocomplete="name" aria-describedby="name-error" required>
+                                    <div class="invalid-feedback" id="name-error"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="contact-email">Email <span
+                                            aria-hidden="true">*</span></label>
+                                    <input class="form-control" type="email" id="contact-email" name="email"
+                                        autocomplete="email" placeholder="you@example.com"
+                                        aria-describedby="email-error" required>
+                                    <div class="invalid-feedback" id="email-error"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="contact-message">Message <span
+                                            aria-hidden="true">*</span></label>
+                                    <textarea class="form-control" id="contact-message" name="message" rows="5"
+                                        aria-describedby="message-error" required></textarea>
+                                    <div class="invalid-feedback" id="message-error"></div>
+                                </div>
+                                <button class="btn contact-submit" type="submit" disabled>Send message <span
+                                        aria-hidden="true">→</span></button>
+                            </form>
+
+                        </div>
+
+                        <!-- Shown after a valid submission, in place of the form. -->
+                        <div id="contact-success" class="contact-success" hidden>
+                            <h2 id="contact-success-heading" tabindex="-1">Message received</h2>
+                            <p>Thanks for getting in touch.</p>
+                            <button class="btn contact-back" id="contact-back" type="button">Back to contact</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="col-md-5" aria-labelledby="contact-visit-heading">
+                    <div class="contact-panel">
+                        <h2 id="contact-visit-heading">Visit Reelhouse</h2>
+                        <address>Main Street, Dublin 1</address>
+                        <h3>Opening hours</h3>
+                        <p class="mb-0">Mon – Fri: 10:00 – 22:00<br>Sat: 09:00 – 23:00<br>Sun: 09:00 – 22:00</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Setup -->
+    <footer class="site-footer">
+        <div class="site-container">
+            <div class="row footer-grid">
+                <!-- On mobile, visit details and page links share the first row. -->
+                <section class="col-6 col-md-5 order-md-1 footer-brand" aria-labelledby="footer-visit-heading">
+                    <a href="index.html" aria-label="Reelhouse Cinema home">
+                        <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
+                            height="56">
+                        <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
+                            height="56">
+                    </a>
+                    <h2 class="footer-heading" id="footer-visit-heading">Visit Reelhouse</h2>
+                    <address>Main Street<br>Dublin 1</address>
+                    <a class="footer-accessibility" href="contact.html">Accessibility enquiries <span
+                            aria-hidden="true">↗</span></a>
+                </section>
+
+                <!-- Move aria-current to the matching link when copying to another page. -->
+                <nav class="col-6 col-md-3 order-md-3 footer-explore" aria-labelledby="footer-explore-heading">
+                    <h2 class="footer-heading" id="footer-explore-heading">Explore</h2>
+                    <ul class="footer-links list-unstyled mb-0">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies.html">What’s on</a></li>
+                        <li><a href="tickets.html">Tickets</a></li>
+                        <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <section class="col-12 col-md-4 order-md-2 footer-hours" aria-labelledby="footer-hours-heading">
+                    <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
+                    <dl class="opening-hours">
+                        <div>
+                            <dt>Mon – Fri</dt>
+                            <dd>10:00 – 22:00</dd>
+                        </div>
+                        <div>
+                            <dt>Sat</dt>
+                            <dd>09:00 – 23:00</dd>
+                        </div>
+                        <div>
+                            <dt>Sun</dt>
+                            <dd>09:00 – 22:00</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Reelhouse Cinema</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
