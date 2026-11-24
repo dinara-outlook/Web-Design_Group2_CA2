@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Reelhouse Cinema</title>
+    <meta name="description" content="Discover films and plan a visit to Reelhouse Cinema in Dublin.">
+    <title>Reelhouse Cinema | Home</title>
 
     <!-- Apply the saved theme before loading styles. -->
     <script src="assets/js/theme.js"></script>
@@ -12,8 +13,9 @@
     <!-- Loads Bootstrap first, then our header customisations. -->
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/home.css">
 
-    <!-- Bootstrap handles the collapsible mobile navigation. -->
+    <!-- Bootstrap mobile navigation. -->
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 
@@ -21,7 +23,7 @@
     <header class="site-header">
         <!-- navbar-expand-md shows the full navigation from 768px upwards. -->
         <nav class="navbar navbar-expand-md" aria-label="Main navigation">
-            <div class="header-container">
+            <div class="site-container header-container">
 
                 <!-- CSS displays the logo that matches the selected theme. -->
                 <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
@@ -60,12 +62,97 @@
         </nav>
     </header>
 
-    <!-- Page content will be added here when I have time! -- Nuno -->
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1" class="home-main">
+        <div class="site-container">
+            <!-- Hero Section-->
+            <section class="home-hero" aria-labelledby="hero-title">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-md-6 d-flex align-items-center">
+                        <div class="hero-copy">
+                            <p class="hero-label">REELHOUSE CINEMA</p>
+                            <h1 id="hero-title">See it on the<br>big screen.</h1>
+                            <p class="hero-description">Find your next film at our four-screen cinema in Dublin.</p>
+                            <div class="d-grid d-sm-flex gap-2">
+                                <a class="btn home-btn-primary" href="tickets.html">Book tickets <span
+                                        aria-hidden="true">→</span></a>
+                                <a class="btn home-btn-outline" href="movies.html">Explore what’s on <span
+                                        aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 order-first order-md-last">
+                        <img class="hero-image" src="assets/images/cinema-banner.jpg"
+                            alt="Popcorn and a film reel in front of a red cinema curtain" width="740" height="217"
+                            fetchpriority="high">
+                    </div>
+                </div>
+            </section>
 
-    <!-- Copy this block for the footer. -->
+            <!-- Featured films Section. -->
+            <section class="now-showing" aria-labelledby="now-showing-title">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <h2 class="section-title mb-0" id="now-showing-title">Now showing</h2>
+                    <a class="film-link" href="movies.html">All 10 films <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-md-4">
+                    <div class="col">
+                        <article class="film-card h-100">
+                            <div class="poster-wrap"><img src="assets/images/the-last-lightkeeper.jpg"
+                                    alt="Poster for The Last Lightkeeper" width="314" height="472" loading="lazy"><span
+                                    class="film-rating" aria-label="Classification 12A">12A</span></div>
+                            <h3>The Last Lightkeeper</h3>
+                            <p>Drama · 112 min</p>
+                            <a class="film-link" href="movies.html"
+                                aria-label="Film details for The Last Lightkeeper on What's On">Film details <span
+                                    aria-hidden="true">↗</span></a>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="film-card h-100">
+                            <div class="poster-wrap"><img src="assets/images/beyond-the-seventh-moon.jpg"
+                                    alt="Poster for Beyond the Seventh Moon" width="314" height="472"
+                                    loading="lazy"><span class="film-rating" aria-label="Classification 12A">12A</span>
+                            </div>
+                            <h3>Beyond the Seventh Moon</h3>
+                            <p>Sci-fi · 126 min</p>
+                            <a class="film-link" href="movies.html"
+                                aria-label="Film details for Beyond the Seventh Moon on What's On">Film details <span
+                                    aria-hidden="true">↗</span></a>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="film-card h-100">
+                            <div class="poster-wrap"><img src="assets/images/finn-and-the-floating-forest.jpg"
+                                    alt="Poster for Finn and the Floating Forest" width="314" height="472"
+                                    loading="lazy"><span class="film-rating" aria-label="Classification G">G</span>
+                            </div>
+                            <h3>Finn and the Floating Forest</h3>
+                            <p>Animation · 91 min</p>
+                            <a class="film-link" href="movies.html"
+                                aria-label="Film details for Finn and the Floating Forest on What's On">Film details
+                                <span aria-hidden="true">↗</span></a>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="film-card h-100">
+                            <div class="poster-wrap"><img src="assets/images/letters-from-paris.jpg"
+                                    alt="Poster for Letters from Paris" width="314" height="472" loading="lazy"><span
+                                    class="film-rating" aria-label="Classification PG">PG</span></div>
+                            <h3>Letters from Paris</h3>
+                            <p>Romance · 106 min</p>
+                            <a class="film-link" href="movies.html"
+                                aria-label="Film details for Letters from Paris on What's On">Film details <span
+                                    aria-hidden="true">↗</span></a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Setup -->
     <footer class="site-footer">
-        <div class="footer-container">
+        <div class="site-container">
             <div class="row footer-grid">
                 <!-- On mobile, visit details and page links share the first row. -->
                 <section class="col-6 col-md-5 order-md-1 footer-brand" aria-labelledby="footer-visit-heading">
@@ -77,7 +164,8 @@
                     </a>
                     <h2 class="footer-heading" id="footer-visit-heading">Visit Reelhouse</h2>
                     <address>Main Street<br>Dublin 1</address>
-                    <a class="footer-accessibility" href="contact.html">Accessibility enquiries</a>
+                    <a class="footer-accessibility" href="contact.html">Accessibility enquiries <span
+                            aria-hidden="true">↗</span></a>
                 </section>
 
                 <!-- Move aria-current to the matching link when copying to another page. -->
@@ -91,7 +179,6 @@
                     </ul>
                 </nav>
 
-                <!-- Bootstrap gives opening hours their own row on small screens. -->
                 <section class="col-12 col-md-4 order-md-2 footer-hours" aria-labelledby="footer-hours-heading">
                     <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
                     <dl class="opening-hours">
