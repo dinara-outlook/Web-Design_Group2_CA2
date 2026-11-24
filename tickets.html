@@ -1,17 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Tickets</title>
-  <!-- External Stylesheet when it's ready-->
-  <!--<link rel="stylesheet" href="css/style.css">-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reelhouse Cinema | Book Tickets</title>
+
+    <!-- Apply the saved theme before loading styles. -->
+    <script src="assets/js/theme.js"></script>
+
+    <!-- Loads Bootstrap first, then our header customisations. -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Bootstrap mobile navigation. -->
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
+
 <body>
+    <header class="site-header">
+        <!-- navbar-expand-md shows the full navigation from 768px upwards. -->
+        <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+            <div class="site-container header-container">
 
-    <!-- nav / header will go here later -->
+                <!-- CSS displays the logo that matches the selected theme. -->
+                <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
+                    <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
+                        height="56">
+                    <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
+                        height="56">
+                </a>
 
-    <main>
+                <div class="header-controls d-flex align-items-center">
+                    <button class="theme-toggle header-button" type="button" aria-label="Switch to dark mode"
+                        title="Switch to dark mode">
+                        <img class="theme-moon" src="assets/icons/moon.svg" alt="" width="22" height="22">
+                        <img class="theme-sun" src="assets/icons/sun.svg" alt="" width="22" height="22">
+                    </button>
+
+                    <!-- The target ID must match the navigation container below. -->
+                    <button class="navbar-toggler header-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="main-navigation">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="movies.html">What’s on</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="tickets.html" aria-current="page">Tickets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
         <h1>Book Your Cinema Tickets</h1>
         <p>Select your film, showtime, tickets, and extras below.</p>
 
@@ -169,10 +216,62 @@
         <div id="confirmation-message" hidden></div>
     </main>
 
-    <!-- footer will go here later -->
+    <!-- Footer Setup -->
+    <footer class="site-footer">
+        <div class="site-container">
+            <div class="row footer-grid">
+                <!-- On mobile, visit details and page links share the first row. -->
+                <section class="col-6 col-md-5 order-md-1 footer-brand" aria-labelledby="footer-visit-heading">
+                    <a href="index.html" aria-label="Reelhouse Cinema home">
+                        <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
+                            height="56">
+                        <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
+                            height="56">
+                    </a>
+                    <h2 class="footer-heading" id="footer-visit-heading">Visit Reelhouse</h2>
+                    <address>Main Street<br>Dublin 1</address>
+                    <a class="footer-accessibility" href="contact.html">Accessibility enquiries <span
+                            aria-hidden="true">↗</span></a>
+                </section>
+
+                <!-- Move aria-current to the matching link when copying to another page. -->
+                <nav class="col-6 col-md-3 order-md-3 footer-explore" aria-labelledby="footer-explore-heading">
+                    <h2 class="footer-heading" id="footer-explore-heading">Explore</h2>
+                    <ul class="footer-links list-unstyled mb-0">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies.html">What’s on</a></li>
+                        <li><a href="tickets.html" aria-current="page">Tickets</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <section class="col-12 col-md-4 order-md-2 footer-hours" aria-labelledby="footer-hours-heading">
+                    <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
+                    <dl class="opening-hours">
+                        <div>
+                            <dt>Mon – Fri</dt>
+                            <dd>10:00 – 22:00</dd>
+                        </div>
+                        <div>
+                            <dt>Sat</dt>
+                            <dd>09:00 – 23:00</dd>
+                        </div>
+                        <div>
+                            <dt>Sun</dt>
+                            <dd>09:00 – 22:00</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Reelhouse Cinema</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- calculator / booking script -->
     <script src="tickets.js"></script>
-
 </body>
+
 </html>

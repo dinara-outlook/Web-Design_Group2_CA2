@@ -1,0 +1,225 @@
+/* Reelhouse footer — isolated four-column design. Loaded after shared style.css. */
+.site-footer {
+  --footer-bg: #fff;
+  --footer-text: #08263c;
+  --footer-muted: #526678;
+  --footer-accent: #c44d00;
+  --reel-orange: #ff791a;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 3px solid var(--reel-orange);
+  padding: 2.2rem 0 0;
+}
+
+[data-bs-theme='dark'] .site-footer {
+  --footer-bg: #061b30;
+  --footer-text: #f4f7fa;
+  --footer-muted: #d5e0e9;
+  --footer-accent: #ff8b35;
+}
+
+/* Match the header's 88% width on this Movies page: same left/right edge. */
+.site-footer .footer-container {
+  width: 88%;
+  max-width: none;
+  margin-inline: auto;
+}
+
+.site-footer .reelhouse-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.25fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.site-footer .reelhouse-footer-column {
+  min-width: 0;
+  padding: .2rem clamp(1.1rem, 2.5vw, 2.8rem) .75rem;
+  border-left: 3px solid var(--reel-orange);
+  order: initial;
+  /* override shared footer-brand/explore/hours order */
+}
+
+.site-footer .reelhouse-footer-column:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.site-footer .reelhouse-footer-column:last-child {
+  padding-right: 0;
+}
+
+.site-footer .reelhouse-footer-logo {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.site-footer .reelhouse-footer-logo .logo {
+  display: block;
+  width: clamp(180px, 15vw, 230px);
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 1.1rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.site-footer .reelhouse-footer-logo .logo-dark {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-footer .reelhouse-footer-logo .logo-light {
+  display: none;
+}
+
+[data-bs-theme='dark'] .site-footer .reelhouse-footer-logo .logo-dark {
+  display: block;
+}
+
+/* Logo image already includes GREAT FILMS • GOOD TIMES: don't repeat it. */
+.site-footer .reelhouse-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  color: var(--footer-text);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.site-footer .footer-heading {
+  margin: 0 0 1.15rem;
+  color: var(--footer-accent);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.site-footer .footer-links {
+  gap: .65rem;
+}
+
+.site-footer .footer-links a {
+  font-size: 1rem;
+}
+
+.site-footer .footer-contact address,
+.site-footer .footer-contact .footer-accessibility {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  margin: 0 0 1.1rem;
+  color: var(--footer-text);
+  font-size: .96rem;
+  font-style: normal;
+}
+
+.site-footer .footer-contact .footer-accessibility {
+  font-weight: 500;
+}
+
+.site-footer .footer-contact i,
+.site-footer .footer-hours .hours-icon {
+  flex: 0 0 auto;
+  color: var(--footer-accent);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.site-footer .hours-content {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+}
+
+.site-footer .opening-hours {
+  width: max-content;
+  max-width: 100%;
+  color: var(--footer-text);
+}
+
+.site-footer .opening-hours div {
+  display: grid;
+  grid-template-columns: 5.5rem max-content;
+  column-gap: .75rem;
+  align-items: baseline;
+  padding-bottom: .65rem;
+}
+
+.site-footer .opening-hours dt {
+  white-space: nowrap;
+}
+
+.site-footer .opening-hours dd {
+  white-space: nowrap;
+}
+
+.site-footer .footer-bottom {
+  margin-top: 1.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--footer-border);
+  text-align: center;
+}
+
+[data-bs-theme='dark'] .site-footer .footer-bottom {
+  border-color: #365067;
+}
+
+@media (max-width: 1050px) {
+  .site-footer .reelhouse-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .site-footer .reelhouse-footer-column:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer .footer-container {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 540px) {
+  .site-footer .reelhouse-footer-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.2rem;
+  }
+
+  .site-footer .reelhouse-footer-column,
+  .site-footer .reelhouse-footer-column:first-child,
+  .site-footer .reelhouse-footer-column:nth-child(3) {
+    border-left: 0;
+    border-top: 3px solid var(--reel-orange);
+    padding: 1.2rem 0 0;
+  }
+
+  .site-footer .reelhouse-footer-column:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .site-footer .footer-bottom {
+    text-align: left;
+  }
+}
+
+/* Keep day/time pairs together on narrow screens. */
+@media (max-width: 380px) {
+  .site-footer .opening-hours div {
+    grid-template-columns: 4.5rem max-content;
+    column-gap: .4rem;
+  }
+}
+
+
+/* FOOTER: DARK MODE BLACK BACKGROUND */
+[data-bs-theme="dark"] .site-footer {
+  --footer-bg: #000000;
+}
+
+/* FOOTER: THIN VERTICAL DIVIDERS */
+.site-footer .reelhouse-footer-column {
+  border-left-width: 1px;
+}
