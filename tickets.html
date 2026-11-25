@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <!-- Dinara: My own custom styles for the tickets page. -->
     <link rel="stylesheet" href="assets/css/tickets.css">
+    <!-- Shared film filter styles (also used on movies.html). -->
+    <link rel="stylesheet" href="assets/css/movie-filters.css">
 
     <!-- Bootstrap mobile navigation. -->
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
@@ -114,46 +116,91 @@
                             <section class="booking-step" id="step-1">
                                 <h3 id="step-1-heading">1. Choose a film</h3>
                                 <p>Select the film you want to see.</p>
+
+                                <!-- Same filters as movies.html -->
+                                <div class="movie-filters" aria-label="Filter films">
+                                    <div class="movie-filters-controls">
+                                        <div class="movie-filter-field">
+                                            <label for="filter-genre">Genre</label>
+                                            <select id="filter-genre">
+                                                <option value="">All genres</option>
+                                                <option value="action">Action</option>
+                                                <option value="animation">Animation</option>
+                                                <option value="comedy">Comedy</option>
+                                                <option value="fantasy">Fantasy</option>
+                                                <option value="horror">Horror</option>
+                                                <option value="mystery">Mystery</option>
+                                                <option value="romance">Romance</option>
+                                                <option value="sci-fi">Sci-fi</option>
+                                                <option value="thriller">Thriller</option>
+                                            </select>
+                                        </div>
+                                        <div class="movie-filter-field">
+                                            <label for="filter-classification">Age rating</label>
+                                            <select id="filter-classification">
+                                                <option value="">All age ratings</option>
+                                                <option value="G">G</option>
+                                                <option value="PG">PG</option>
+                                                <option value="12A">12A</option>
+                                                <option value="15A">15A</option>
+                                                <option value="16">16</option>
+                                            </select>
+                                        </div>
+                                        <button type="button" class="btn clear-filters-btn" id="clear-filters">Clear filters</button>
+                                    </div>
+                                    <p id="no-results" hidden>No films match these filters.</p>
+                                </div>
+
                                 <div class="film-picker" id="film-picker">
-                                    <button type="button" class="film-option" data-film-id="last-lightkeeper">
+                                    <button type="button" class="movie-card" data-film-id="last-lightkeeper"
+                                        data-genre="mystery" data-classification="12A">
                                         <img src="images/posters/last-lightkeeper.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">The Last Lightkeeper (12A)</span>
+                                        <span class="movie-card-label">The Last Lightkeeper (12A)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="ballymore">
+                                    <button type="button" class="movie-card" data-film-id="ballymore"
+                                        data-genre="comedy" data-classification="12A">
                                         <img src="images/posters/ballymore.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">The Great Ballymore Mix-Up (12A)</span>
+                                        <span class="movie-card-label">The Great Ballymore Mix-Up (12A)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="seventh-moon">
+                                    <button type="button" class="movie-card" data-film-id="seventh-moon"
+                                        data-genre="sci-fi" data-classification="12A">
                                         <img src="images/posters/seventh-moon.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">Beyond the Seventh Moon (12A)</span>
+                                        <span class="movie-card-label">Beyond the Seventh Moon (12A)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="hollow-house">
+                                    <button type="button" class="movie-card" data-film-id="hollow-house"
+                                        data-genre="horror" data-classification="16">
                                         <img src="images/posters/hollow-house.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">The Hollow House (16)</span>
+                                        <span class="movie-card-label">The Hollow House (16)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="finn-forest">
+                                    <button type="button" class="movie-card" data-film-id="finn-forest"
+                                        data-genre="animation" data-classification="G">
                                         <img src="images/posters/finn-forest.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">Finn and the Floating Forest (G)</span>
+                                        <span class="movie-card-label">Finn and the Floating Forest (G)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="midnight-pursuit">
+                                    <button type="button" class="movie-card" data-film-id="midnight-pursuit"
+                                        data-genre="action" data-classification="15A">
                                         <img src="images/posters/midnight-pursuit.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">Midnight Pursuit (15A)</span>
+                                        <span class="movie-card-label">Midnight Pursuit (15A)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="letters-paris">
+                                    <button type="button" class="movie-card" data-film-id="letters-paris"
+                                        data-genre="romance" data-classification="PG">
                                         <img src="images/posters/letters-paris.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">Letters from Paris (PG)</span>
+                                        <span class="movie-card-label">Letters from Paris (PG)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="13th-passenger">
+                                    <button type="button" class="movie-card" data-film-id="13th-passenger"
+                                        data-genre="thriller" data-classification="15A">
                                         <img src="images/posters/13th-passenger.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">The Thirteenth Passenger (15A)</span>
+                                        <span class="movie-card-label">The Thirteenth Passenger (15A)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="ash-gold">
+                                    <button type="button" class="movie-card" data-film-id="ash-gold"
+                                        data-genre="fantasy" data-classification="12A">
                                         <img src="images/posters/ash-gold.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">The Kingdom of Ash and Gold (12A)</span>
+                                        <span class="movie-card-label">The Kingdom of Ash and Gold (12A)</span>
                                     </button>
-                                    <button type="button" class="film-option" data-film-id="harbour-secrets">
+                                    <button type="button" class="movie-card" data-film-id="harbour-secrets"
+                                        data-genre="mystery" data-classification="12A">
                                         <img src="images/posters/harbour-secrets.webp" alt="" width="140" height="210">
-                                        <span class="film-option-label">Harbour of Secrets (12A)</span>
+                                        <span class="movie-card-label">Harbour of Secrets (12A)</span>
                                     </button>
                                 </div>
                                 <!-- Hidden field stores the chosen film id -->
@@ -449,7 +496,9 @@
         </div>
     </footer>
 
-    <!-- Tickets specific javascript file-->
+    <!-- Shared film filtering (also used on movies.html) -->
+    <script src="assets/js/filtermovies.js"></script>
+    <!-- Tickets booking calculator -->
     <script src="assets/js/tickets.js"></script>
 </body>
 

@@ -224,7 +224,7 @@ function selectFilm(filmId) {
 
     filmField.value = filmId;
 
-    var filmButtons = document.getElementsByClassName("film-option");
+    var filmButtons = document.getElementsByClassName("movie-card");
     for (var i = 0; i < filmButtons.length; i++) {
         var button = filmButtons[i];
         if (button.getAttribute("data-film-id") === filmId) {
@@ -242,7 +242,7 @@ function selectFilm(filmId) {
     clearStepError();
 }
 
-var filmButtons = document.getElementsByClassName("film-option");
+var filmButtons = document.getElementsByClassName("movie-card");
 for (var i = 0; i < filmButtons.length; i++) {
     filmButtons[i].addEventListener("click", function () {
         selectFilm(this.getAttribute("data-film-id"));
@@ -442,7 +442,7 @@ function showConfirmation() {
         " on " + dateField.value + " at " + timeField.value + " are reserved.";
 
     confirmationTotal.textContent =
-        "Total paid: €" + totalPriceText.textContent + " (demo only — no real charge).";
+        "Total paid: €" + totalPriceText.textContent;
 
     bookingForm.hidden = true;
     bookingFooter.hidden = true;
@@ -486,21 +486,66 @@ function validateExtras() {
     return true;
 }
 
-// Payment fields are checked for empty values only (demo).
+// Basic email shape: text@text.text
+function isValidEmail(email) {
+    emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailPattern.test(email);
+}
+
+// Expiry must look like MM/YY (month 01-12)
+function isValidExpiry(expiry) {
+    expiryPattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+    return expiryPattern.test(expiry);
+}
+
 function validateEmailAndPayment() {
-    var email = document.getElementById("email").value;
+    var email = document.getElementById("email").value.trim();
+    var cardName = document.getElementById("card-name").value.trim();
+    var cardNumber = document.getElementById("card-number").value.trim();
+    var cardExpiry = document.getElementById("card-expiry").value.trim();
+    var cardSecurityCode = document.getElementById("card-cvv").value.trim();
+
     if (email === "") {
         showStepError("Please enter your email.");
         return false;
     }
+    if (isValidEmail(email) === false) {
+        showStepError("Please enter a valid email address (for example name@example.com).");
+        return false;
+    }
 
-    var cardName = document.getElementById("card-name").value;
-    var cardNumber = document.getElementById("card-number").value;
-    var cardExpiry = document.getElementById("card-expiry").value;
-    var cardSecurityCode = document.getElementById("card-cvv").value;
+    if (cardName === "") {
+        showStepError("Please enter the cardholder name.");
+        return false;
+    }
 
-    if (cardName === "" || cardNumber === "" || cardExpiry === "" || cardSecurityCode === "") {
-        showStepError("Please fill in all payment fields.");
+    // Allow optional spaces between digit groups
+    var cardDigits = cardNumber.replace(/\s/g, "");
+    if (cardDigits === "") {
+        showStepError("Please enter the card number.");
+        return false;
+    }
+    cardDigitsPattern = /^\d{16}$/;
+    if (cardDigitsPattern.test(cardDigits) === false) {
+        showStepError("Please enter a card number with 16 digits.");
+        return false;
+    }
+
+    if (cardExpiry === "") {
+        showStepError("Please enter the card expiry date.");
+        return false;
+    }
+    if (isValidExpiry(cardExpiry) === false) {
+        showStepError("Please enter expiry as MM/YY (for example 03/28).");
+        return false;
+    }
+
+    if (cardSecurityCode === "") {
+        showStepError("Please enter the CVV security code.");
+        return false;
+    }
+    if (/^\d{3}$/.test(cardSecurityCode) === false) {
+        showStepError("Please enter a CVV with 3 digits.");
         return false;
     }
 
@@ -532,10 +577,21 @@ function resetBooking() {
     dateField.value = "";
     timeField.value = "";
 
-    var filmButtons = document.getElementsByClassName("film-option");
+    var filmButtons = document.getElementsByClassName("movie-card");
     for (var i = 0; i < filmButtons.length; i++) {
         filmButtons[i].classList.remove("is-selected");
     }
+
+    // Clear genre and age rating filters
+    var genreSelect = document.getElementById("filter-genre");
+    var classificationSelect = document.getElementById("filter-classification");
+    if (genreSelect !== null) {
+        genreSelect.value = "";
+    }
+    if (classificationSelect !== null) {
+        classificationSelect.value = "";
+    }
+    filterMovies();
 
     hideTimeChoices();
     updateDateChoices();
@@ -583,6 +639,11 @@ nextButton.addEventListener("click", function (event) {
 });
 
 document.getElementById("book-another-btn").addEventListener("click", function () {
+    resetBooking();
+});
+
+// Reset everything when the modal is closed
+document.getElementById("booking-modal").addEventListener("hidden.bs.modal", function () {
     resetBooking();
 });
 

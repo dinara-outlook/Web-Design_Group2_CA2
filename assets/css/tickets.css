@@ -1,6 +1,14 @@
 /* Tickets page styles */
 
+/* Keep the footer at the bottom when the page content is short */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .tickets-main {
+  flex-grow: 1;
   padding: 2.5rem 0 4rem;
   font-family: Inter, Arial, sans-serif;
 }
@@ -168,7 +176,7 @@
   gap: .75rem;
 }
 
-.film-option {
+.film-picker .movie-card {
   width: 8.75rem;
   background-color: var(--rh-white);
   border: 2px solid var(--rh-slate);
@@ -180,13 +188,13 @@
   text-align: left;
 }
 
-.film-option img {
+.film-picker .movie-card img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.film-option-label {
+.movie-card-label {
   display: block;
   font-size: .875rem;
   font-weight: 700;
@@ -194,9 +202,9 @@
   padding: .65rem .7rem .85rem;
 }
 
-.film-option.is-selected,
-.film-option:hover,
-.film-option:focus {
+.film-picker .movie-card.is-selected,
+.film-picker .movie-card:hover,
+.film-picker .movie-card:focus {
   border-color: var(--rh-orange);
   outline: none;
 }
@@ -351,7 +359,7 @@
 [data-bs-theme='dark'] .booking-fieldset legend,
 [data-bs-theme='dark'] .confirmation-panel h3,
 [data-bs-theme='dark'] .booking-step-label,
-[data-bs-theme='dark'] .film-option-label,
+[data-bs-theme='dark'] .movie-card-label,
 [data-bs-theme='dark'] .quantity-row label {
   color: var(--rh-white);
 }
@@ -366,7 +374,7 @@
   color: var(--rh-white);
 }
 
-[data-bs-theme='dark'] .film-option,
+[data-bs-theme='dark'] .film-picker .movie-card,
 [data-bs-theme='dark'] .choice-btn,
 [data-bs-theme='dark'] .booking-progress-item,
 [data-bs-theme='dark'] .booking-fieldset {

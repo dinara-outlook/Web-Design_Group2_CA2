@@ -1,0 +1,87 @@
+/* Shared film filters — used on movies.html and tickets.html */
+
+.movie-filters {
+  margin-bottom: 1.5rem;
+}
+
+.movie-filters-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.movie-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  min-width: 10rem;
+}
+
+.movie-filter-field label {
+  color: var(--rh-navy);
+  font-family: Inter, Arial, sans-serif;
+  font-size: .875rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.movie-filter-field select {
+  border: 1px solid var(--rh-slate);
+  border-radius: .5rem;
+  color: var(--rh-navy);
+  font-family: Inter, Arial, sans-serif;
+  font-size: .9375rem;
+  padding: .5rem .75rem;
+  background-color: var(--rh-white);
+}
+
+.clear-filters-btn {
+  background-color: transparent;
+  border: 1px solid var(--rh-slate);
+  border-radius: .5rem;
+  color: var(--rh-navy);
+  font-family: Inter, Arial, sans-serif;
+  font-size: .875rem;
+  font-weight: 700;
+  padding: .5rem 1rem;
+}
+
+.clear-filters-btn:hover,
+.clear-filters-btn:focus {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+.movie-filters #no-results {
+  color: var(--rh-slate);
+  font-family: Inter, Arial, sans-serif;
+  font-size: .9375rem;
+  margin: 1rem 0 0;
+}
+
+/* Dark theme */
+[data-bs-theme='dark'] .movie-filter-field label,
+[data-bs-theme='dark'] .clear-filters-btn {
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .movie-filter-field select {
+  background-color: #0b2545;
+  border-color: var(--rh-slate);
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .clear-filters-btn {
+  border-color: var(--rh-slate);
+}
+
+[data-bs-theme='dark'] .movie-filters #no-results {
+  color: var(--rh-cream);
+}
+
+/* On the What's On page, match the section padding */
+.movies-page-filters {
+  padding: 1.5rem 6% 0;
+}
