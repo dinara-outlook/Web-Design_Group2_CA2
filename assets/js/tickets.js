@@ -1,3 +1,8 @@
+/* Author: Dinara Stears
+    Project: CA2 - Reelhouse Cinema
+    Page: Movies
+    Module: Web Design and Client-Side Scripting */
+
 // tickets.js — booking pop-up for the Tickets page
 
 // Film list (matches screenings on movies.html)

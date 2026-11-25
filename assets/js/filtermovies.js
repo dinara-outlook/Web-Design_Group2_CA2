@@ -1,3 +1,8 @@
+/* Author: Dinara Stears
+    Project: CA2 - Reelhouse Cinema
+    Page: Movies
+    Module: Web Design and Client-Side Scripting */
+
 var genreSelect = document.getElementById("filter-genre");
 var classificationSelect = document.getElementById("filter-classification");
 var clearFiltersButton = document.getElementById("clear-filters");
