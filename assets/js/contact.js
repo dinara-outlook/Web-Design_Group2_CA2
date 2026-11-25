@@ -1,4 +1,4 @@
-/* Contact form validation. This project does not send messages to a server. */
+/* Contact form validation */
 'use strict';
 
 const contactForm = document.getElementById('contact-form');
@@ -6,14 +6,23 @@ const contactFormContent = document.getElementById('contact-form-content');
 const contactSuccess = document.getElementById('contact-success');
 const contactSuccessHeading = document.getElementById('contact-success-heading');
 const contactBack = document.getElementById('contact-back');
-const contactFields = [
-  { input: document.getElementById('contact-name'), error: document.getElementById('name-error'), empty: 'Please enter your name.' },
-  { input: document.getElementById('contact-email'), error: document.getElementById('email-error'), empty: 'Please enter your email address.' },
-  { input: document.getElementById('contact-message'), error: document.getElementById('message-error'), empty: 'Please enter a message.' }
+const contactFields = [{
+    input: document.getElementById('contact-name'),
+    error: document.getElementById('name-error'),
+    empty: 'Please enter your name.'
+  },
+  {
+    input: document.getElementById('contact-email'),
+    error: document.getElementById('email-error'),
+    empty: 'Please enter your email address.'
+  },
+  {
+    input: document.getElementById('contact-message'),
+    error: document.getElementById('message-error'),
+    empty: 'Please enter a message.'
+  }
 ];
 
-// Only turn on custom validation and the submit button when the script loads.
-// HTML5 required and email constraints still provide the validity information.
 contactForm.noValidate = true;
 contactForm.querySelector('button[type="submit"]').disabled = false;
 
