@@ -11,16 +11,20 @@ body {
   flex-grow: 1;
   padding: 2.5rem 0 4rem;
   font-family: Inter, Arial, sans-serif;
+  background-image: url("../images/cinema-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .tickets-title {
-  color: var(--rh-navy);
+  color: var(--rh-white);
   font-weight: 700;
   margin-bottom: .75rem;
 }
 
 .tickets-intro {
-  color: var(--rh-slate);
+  color: var(--rh-white);
   max-width: 36rem;
   margin-bottom: 1.75rem;
 }
