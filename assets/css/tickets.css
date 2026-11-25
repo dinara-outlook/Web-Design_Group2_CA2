@@ -1,0 +1,407 @@
+/* Tickets page styles */
+
+.tickets-main {
+  padding: 2.5rem 0 4rem;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.tickets-title {
+  color: var(--rh-navy);
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+
+.tickets-intro {
+  color: var(--rh-slate);
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Start booking and Next buttons */
+.tickets-start-btn,
+.booking-next-btn {
+  background-color: var(--rh-orange);
+  border: none;
+  color: var(--rh-navy);
+  font-weight: 700;
+  padding: .85rem 1.5rem;
+}
+
+.tickets-start-btn:hover,
+.tickets-start-btn:focus,
+.booking-next-btn:hover,
+.booking-next-btn:focus {
+  background-color: var(--rh-slate);
+  color: var(--rh-white);
+}
+
+.booking-back-btn {
+  background-color: transparent;
+  border: 1px solid var(--rh-cream);
+  color: var(--rh-cream);
+  font-weight: 600;
+  padding: .85rem 1.25rem;
+}
+
+.booking-back-btn:hover,
+.booking-back-btn:focus {
+  background-color: var(--rh-slate);
+  border-color: var(--rh-white);
+  color: var(--rh-white);
+}
+
+/* Booking modal */
+.booking-modal {
+  background-color: var(--rh-cream);
+  border: none;
+  border-radius: .75rem;
+  overflow: hidden;
+}
+
+.booking-modal .modal-header {
+  border-bottom: none;
+  padding: 1.5rem 1.75rem .5rem;
+  align-items: flex-start;
+}
+
+.booking-modal-branding {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.booking-modal-logo {
+  height: 3rem;
+  width: auto;
+}
+
+.booking-modal-heading {
+  color: var(--rh-slate);
+  font-size: .9375rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.booking-step-label {
+  color: var(--rh-navy);
+  font-size: .875rem;
+  margin: .25rem 0 0;
+}
+
+.booking-modal .modal-body {
+  padding: 1rem 1.75rem 1.5rem;
+}
+
+.booking-modal .modal-footer {
+  background-color: var(--rh-navy);
+  border-top: 4px solid var(--rh-orange);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.75rem 1.35rem;
+}
+
+/* Step progress list */
+.booking-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.booking-progress-item {
+  background-color: var(--rh-white);
+  border: 1px solid var(--rh-slate);
+  border-radius: .75rem;
+  color: var(--rh-slate);
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .35rem .75rem;
+}
+
+.booking-step-error {
+  background-color: #f8d7da;
+  border: 1px solid #f1aeb5;
+  border-radius: .375rem;
+  color: #842029;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+}
+
+.booking-step h3 {
+  color: var(--rh-navy);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.booking-step h3::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: .125rem;
+  background-color: var(--rh-orange);
+  margin-top: .75rem;
+}
+
+.booking-subheading {
+  color: var(--rh-navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.25rem 0 .75rem;
+}
+
+.booking-hint {
+  color: var(--rh-slate);
+  font-size: .9375rem;
+  margin: .5rem 0;
+}
+
+/* Film picker */
+.film-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.film-option {
+  width: 8.75rem;
+  background-color: var(--rh-white);
+  border: 2px solid var(--rh-slate);
+  border-radius: .5rem;
+  color: var(--rh-navy);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+}
+
+.film-option img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.film-option-label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: .65rem .7rem .85rem;
+}
+
+.film-option.is-selected,
+.film-option:hover,
+.film-option:focus {
+  border-color: var(--rh-orange);
+  outline: none;
+}
+
+/* Date and time buttons */
+.choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.choice-btn {
+  background-color: var(--rh-white);
+  border: 1px solid var(--rh-slate);
+  border-radius: .5rem;
+  color: var(--rh-navy);
+  font-size: .9375rem;
+  font-weight: 700;
+  padding: .7rem 1rem;
+}
+
+.choice-btn:hover,
+.choice-btn:focus {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+.choice-btn.is-selected {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+}
+
+/* Ticket and extras quantity rows */
+.booking-fieldset {
+  border: 1px solid var(--rh-slate);
+  border-radius: .5rem;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem .5rem;
+}
+
+.booking-fieldset legend {
+  color: var(--rh-navy);
+  float: none;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0 .35rem;
+  width: auto;
+}
+
+.quantity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+
+.quantity-row label {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.quantity-row .form-control {
+  max-width: 5.5rem;
+}
+
+/* Footer summary inside the modal */
+.booking-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex: 1 1 18rem;
+}
+
+.booking-summary-details {
+  flex: 1 1 14rem;
+}
+
+.booking-summary-film {
+  color: var(--rh-white);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 .35rem;
+}
+
+.booking-summary-meta {
+  color: var(--rh-cream);
+  font-size: .9375rem;
+  margin: 0;
+}
+
+.booking-summary-sep {
+  margin: 0 .35rem;
+}
+
+.booking-summary-totals {
+  background-color: var(--rh-orange);
+  border-radius: .5rem;
+  color: var(--rh-navy);
+  min-width: 9.5rem;
+  padding: .65rem .9rem;
+  text-align: right;
+}
+
+.booking-summary-tickets,
+.booking-summary-price {
+  margin: 0;
+}
+
+.booking-summary-tickets {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.booking-summary-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.booking-nav-buttons {
+  display: flex;
+  gap: .75rem;
+}
+
+.confirmation-panel {
+  padding: .5rem 0 1rem;
+}
+
+.confirmation-panel h3 {
+  color: var(--rh-navy);
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+
+.confirmation-panel h3::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: .125rem;
+  background-color: var(--rh-orange);
+  margin-top: .75rem;
+}
+
+/* Dark theme */
+[data-bs-theme='dark'] .tickets-title,
+[data-bs-theme='dark'] .booking-step h3,
+[data-bs-theme='dark'] .booking-subheading,
+[data-bs-theme='dark'] .booking-fieldset legend,
+[data-bs-theme='dark'] .confirmation-panel h3,
+[data-bs-theme='dark'] .booking-step-label,
+[data-bs-theme='dark'] .film-option-label,
+[data-bs-theme='dark'] .quantity-row label {
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .tickets-intro,
+[data-bs-theme='dark'] .booking-hint {
+  color: var(--rh-cream);
+}
+
+[data-bs-theme='dark'] .booking-modal {
+  background-color: #123057;
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .film-option,
+[data-bs-theme='dark'] .choice-btn,
+[data-bs-theme='dark'] .booking-progress-item,
+[data-bs-theme='dark'] .booking-fieldset {
+  background-color: #0b2545;
+  border-color: var(--rh-slate);
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .booking-modal .modal-footer {
+  background-color: #07182d;
+}
+
+/* Stack the modal footer on smaller screens */
+@media (max-width: 767.98px) {
+  .tickets-main {
+    padding-top: 1.5rem;
+  }
+
+  .booking-modal .modal-header,
+  .booking-modal .modal-body,
+  .booking-modal .modal-footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .booking-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-nav-buttons {
+    width: 100%;
+  }
+
+  .booking-nav-buttons .btn {
+    flex: 1;
+  }
+}

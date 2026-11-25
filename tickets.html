@@ -2,22 +2,27 @@
 <html lang="en" data-bs-theme="light">
 
 <head>
+    <!-- Adapted from Nuno's code in index.html -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Book cinema tickets at Reelhouse Cinema. Choose a film, tickets and extras.">
     <title>Reelhouse Cinema | Book Tickets</title>
 
     <!-- Apply the saved theme before loading styles. -->
     <script src="assets/js/theme.js"></script>
 
-    <!-- Loads Bootstrap first, then our header customisations. -->
+    <!-- Loads Bootstrap first, then our customisations. -->
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Dinara: My own custom styles for the tickets page. -->
+    <link rel="stylesheet" href="assets/css/tickets.css">
 
     <!-- Bootstrap mobile navigation. -->
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 
 <body>
+    <!-- Common header provided by Nuno in index.html -->
     <header class="site-header">
         <!-- navbar-expand-md shows the full navigation from 768px upwards. -->
         <nav class="navbar navbar-expand-md" aria-label="Main navigation">
@@ -50,7 +55,9 @@
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="movies.html">What’s on</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="tickets.html" aria-current="page">Tickets</a></li>
+                        <!-- Dinara: Added the active class to the tickets page link. -->
+                        <li class="nav-item"><a class="nav-link active" href="tickets.html" aria-current="page">Tickets</a>
+                        </li>
                         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                     </ul>
                 </div>
@@ -58,165 +65,336 @@
         </nav>
     </header>
 
-    <main id="main-content" tabindex="-1">
-        <h1>Book Your Cinema Tickets</h1>
-        <p>Select your film, showtime, tickets, and extras below.</p>
+    <main class="tickets-main" id="main-content" tabindex="-1">
+        <div class="site-container">
+            <h1 class="tickets-title">Book Your Cinema Tickets</h1>
+            <p class="tickets-intro">Choose a film, showtime, tickets and extras in a few simple steps.</p>
 
-        <!-- booking form - totals update as you change the numbers -->
-        <form id="booking-form">
+            <!-- Opens the booking pop-up modal -->
+            <button class="btn tickets-start-btn" type="button" data-bs-toggle="modal"
+                data-bs-target="#booking-modal">
+                Start booking <span aria-hidden="true">&rarr;</span>
+            </button>
+        </div>
 
-            <!-- pick film, date and time -->
-            <div>
-                <h2>1. Choose Film & Showtime</h2>
+        <!-- Booking modal -->
+        <div class="modal fade" id="booking-modal" tabindex="-1" aria-labelledby="booking-modal-title"
+            aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content booking-modal">
 
-                <div>
-                    <label for="movie">Select Film:</label>
-                    <select id="movie" name="movie" required>
-                        <option value="">-- Please choose a film --</option>
-                        <option value="last-lightkeeper">The Last Lightkeeper (12A)</option>
-                        <option value="ballymore">The Great Ballymore Mix-Up (12A)</option>
-                        <option value="seventh-moon">Beyond the Seventh Moon (12A)</option>
-                        <option value="hollow-house">The Hollow House (16)</option>
-                        <option value="finn-forest">Finn and the Floating Forest (G)</option>
-                        <option value="midnight-pursuit">Midnight Pursuit (15A)</option>
-                        <option value="letters-paris">Letters from Paris (PG)</option>
-                        <option value="13th-passenger">The Thirteenth Passenger (15A)</option>
-                        <option value="ash-gold">The Kingdom of Ash and Gold (12A)</option>
-                        <option value="harbour-secrets">Harbour of Secrets (12A)</option>
-                    </select>
-                </div>
+                    <div class="modal-header">
+                        <div class="booking-modal-branding">
+                            <img src="images/reelb-modal.png" alt="Reelhouse Cinema" class="booking-modal-logo">
+                            <div>
+                                <h2 class="booking-modal-heading" id="booking-modal-title">BOOK TICKETS</h2>
+                                <p class="booking-step-label" id="booking-step-label">Step 1 of 5</p>
+                            </div>
+                        </div>
+                        <!-- Closes the modal -->
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
 
-                <div>
-                    <label for="date">Select Date:</label>
-                    <!-- date picker built into the browser -->
-                    <input type="date" id="date" name="date" required>
-                </div>
+                    <div class="modal-body">
+                        <ol class="booking-progress" id="booking-progress">
+                            <li class="booking-progress-item">Film</li>
+                            <li class="booking-progress-item">Date &amp; time</li>
+                            <li class="booking-progress-item">Tickets</li>
+                            <li class="booking-progress-item">Extras</li>
+                            <li class="booking-progress-item">Pay</li>
+                        </ol>
 
-                <div>
-                    <label>Select Showtime:</label>
-                    <!-- radio buttons - only one time can be chosen -->
-                    <div>
-                        <label><input type="radio" name="showtime" value="14:00" required> 14:00</label>
-                        <label><input type="radio" name="showtime" value="17:15"> 17:15</label>
-                        <label><input type="radio" name="showtime" value="20:30"> 20:30</label>
+                        <!-- Error message for the current step (hidden at first) -->
+                        <p class="booking-step-error" id="booking-step-error" hidden></p>
+
+                        <!-- novalidate lets our JavaScript handle validation. -->
+                        <form id="booking-form" novalidate>
+
+                            <!-- Step 1: Choose a film -->
+                            <section class="booking-step" id="step-1">
+                                <h3 id="step-1-heading">1. Choose a film</h3>
+                                <p>Select the film you want to see.</p>
+                                <div class="film-picker" id="film-picker">
+                                    <button type="button" class="film-option" data-film-id="last-lightkeeper">
+                                        <img src="images/posters/last-lightkeeper.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">The Last Lightkeeper (12A)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="ballymore">
+                                        <img src="images/posters/ballymore.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">The Great Ballymore Mix-Up (12A)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="seventh-moon">
+                                        <img src="images/posters/seventh-moon.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">Beyond the Seventh Moon (12A)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="hollow-house">
+                                        <img src="images/posters/hollow-house.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">The Hollow House (16)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="finn-forest">
+                                        <img src="images/posters/finn-forest.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">Finn and the Floating Forest (G)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="midnight-pursuit">
+                                        <img src="images/posters/midnight-pursuit.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">Midnight Pursuit (15A)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="letters-paris">
+                                        <img src="images/posters/letters-paris.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">Letters from Paris (PG)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="13th-passenger">
+                                        <img src="images/posters/13th-passenger.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">The Thirteenth Passenger (15A)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="ash-gold">
+                                        <img src="images/posters/ash-gold.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">The Kingdom of Ash and Gold (12A)</span>
+                                    </button>
+                                    <button type="button" class="film-option" data-film-id="harbour-secrets">
+                                        <img src="images/posters/harbour-secrets.webp" alt="" width="140" height="210">
+                                        <span class="film-option-label">Harbour of Secrets (12A)</span>
+                                    </button>
+                                </div>
+                                <!-- Hidden field stores the chosen film id -->
+                                <input type="hidden" id="movie" name="movie" value="">
+                            </section>
+
+                            <!-- Step 2: Date and time -->
+                            <section class="booking-step" id="step-2" hidden>
+                                <h3 id="step-2-heading">2. Choose date and time</h3>
+                                <p>Dates and times match the screenings for your selected film.</p>
+
+                                <h4 class="booking-subheading">Date</h4>
+                                <p class="booking-hint" id="date-hint">Select a film first.</p>
+                                <div class="choice-buttons" id="date-buttons">
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-24"
+                                        data-day="TUE" hidden>Tue 24 Nov</button>
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-25"
+                                        data-day="WED" hidden>Wed 25 Nov</button>
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-26"
+                                        data-day="THU" hidden>Thu 26 Nov</button>
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-27"
+                                        data-day="FRI" hidden>Fri 27 Nov</button>
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-28"
+                                        data-day="SAT" hidden>Sat 28 Nov</button>
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-29"
+                                        data-day="SUN" hidden>Sun 29 Nov</button>
+                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-30"
+                                        data-day="MON" hidden>Mon 30 Nov</button>
+                                </div>
+                                <!-- Hidden field stores the chosen date -->
+                                <input type="hidden" id="date" name="date" value="">
+
+                                <h4 class="booking-subheading">Showtime</h4>
+                                <p class="booking-hint" id="time-hint">Pick a date first to see available times.</p>
+                                <div class="choice-buttons" id="time-buttons">
+                                    <!-- The movie timetable has a max of 2 showings per film. Ideally this would be dynamic. -->
+                                    <button type="button" class="choice-btn time-choice" id="time-btn-0" data-time=""
+                                        hidden></button>
+                                    <button type="button" class="choice-btn time-choice" id="time-btn-1" data-time=""
+                                        hidden></button>
+                                </div>
+                                <!-- Hidden field stores the chosen show time -->
+                                <input type="hidden" id="showtime" name="showtime" value="">
+                            </section>
+
+                            <!-- Step 3: Ticket types -->
+                            <section class="booking-step" id="step-3" hidden>
+                                <h3 id="step-3-heading">3. Ticket types</h3>
+                                <p>Choose how many tickets you need.</p>
+
+                                <fieldset class="booking-fieldset">
+                                    <legend>Best value deals</legend>
+
+                                    <div class="quantity-row">
+                                        <label for="deal-adult-med">Adult Medium Meal Deal + Ticket (&euro;18.00)</label>
+                                        <input type="number" class="quantity form-control" id="deal-adult-med"
+                                            name="deal-adult-med" value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="deal-adult-midweek">Adult (Mon-Wed) Meal Deal + Ticket
+                                            (&euro;15.00)</label>
+                                        <input type="number" class="quantity form-control" id="deal-adult-midweek"
+                                            name="deal-adult-midweek" value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="deal-student">Student Meal Deal + Ticket (&euro;16.00)</label>
+                                        <input type="number" class="quantity form-control" id="deal-student"
+                                            name="deal-student" value="0" min="0" max="10">
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="booking-fieldset">
+                                    <legend>Ticket only</legend>
+
+                                    <div class="quantity-row">
+                                        <label for="adult">Adult (&euro;10.00)</label>
+                                        <input type="number" class="quantity form-control" id="adult" name="adult"
+                                            value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row" id="child-ticket-row">
+                                        <label for="child">Child (&euro;5.00)</label>
+                                        <input type="number" class="quantity form-control" id="child" name="child"
+                                            value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="student">Student - 10% Discount (&euro;9.00)</label>
+                                        <input type="number" class="quantity form-control" id="student" name="student"
+                                            value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="oap">OAP - 10% Discount (&euro;9.00)</label>
+                                        <input type="number" class="quantity form-control" id="oap" name="oap"
+                                            value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row" id="family-ticket-row">
+                                        <label for="family">Family Booking (2 Adults, 2 Children)
+                                            (&euro;28.00)</label>
+                                        <input type="number" class="quantity form-control" id="family" name="family"
+                                            value="0" min="0" max="5">
+                                    </div>
+                                </fieldset>
+                            </section>
+
+                            <!-- Step 4: Extras (optional) -->
+                            <section class="booking-step" id="step-4" hidden>
+                                <h3 id="step-4-heading">4. Extras</h3>
+                                <p>Add snacks or 3D glasses if you like. This step is optional.</p>
+
+                                <fieldset class="booking-fieldset">
+                                    <legend>Additional purchases</legend>
+
+                                    <div class="quantity-row">
+                                        <label for="glasses-3d">3D Glasses (&euro;4.00)</label>
+                                        <input type="number" class="quantity form-control" id="glasses-3d"
+                                            name="glasses-3d" value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="large-popcorn">Large Popcorn Combo (&euro;12.00)</label>
+                                        <input type="number" class="quantity form-control" id="large-popcorn"
+                                            name="large-popcorn" value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="medium-popcorn">Medium Popcorn Combo (&euro;10.00)</label>
+                                        <input type="number" class="quantity form-control" id="medium-popcorn"
+                                            name="medium-popcorn" value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="nacho-meal">Nacho Meal (&euro;12.00)</label>
+                                        <input type="number" class="quantity form-control" id="nacho-meal"
+                                            name="nacho-meal" value="0" min="0" max="10">
+                                    </div>
+
+                                    <div class="quantity-row">
+                                        <label for="sweet-pack">Large Sweet Pack (&euro;5.00)</label>
+                                        <input type="number" class="quantity form-control" id="sweet-pack"
+                                            name="sweet-pack" value="0" min="0" max="10">
+                                    </div>
+                                </fieldset>
+                            </section>
+
+                            <!-- Step 5: Email and payment -->
+                            <section class="booking-step" id="step-5" hidden>
+                                <h3 id="step-5-heading">5. Email and payment</h3>
+                                <p>Enter your email and payment details.</p>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="email">Email <span
+                                            aria-hidden="true">*</span></label>
+                                    <input class="form-control" type="email" id="email" name="email">
+                                </div>
+
+                                <fieldset class="booking-fieldset">
+                                    <legend>Payment</legend>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="card-name">Cardholder name <span
+                                                aria-hidden="true">*</span></label>
+                                        <input class="form-control" type="text" id="card-name" name="card-name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="card-number">Card number <span
+                                                aria-hidden="true">*</span></label>
+                                        <!-- numeric inputmode shows a number keyboard on phones -->
+                                        <input class="form-control" type="text" id="card-number" name="card-number"
+                                            inputmode="numeric" maxlength="16">
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <label class="form-label" for="card-expiry">Expiry (MM/YY) <span
+                                                    aria-hidden="true">*</span></label>
+                                            <input class="form-control" type="text" id="card-expiry" name="card-expiry"
+                                                 maxlength="5">
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label" for="card-cvv">CVV <span
+                                                    aria-hidden="true">*</span></label>
+                                            <input class="form-control" type="text" id="card-cvv" name="card-cvv"
+                                                inputmode="numeric" maxlength="4">
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </section>
+                        </form>
+
+                        <!-- Shown after a successful booking. -->
+                        <div id="confirmation-panel" class="confirmation-panel" hidden>
+                            <h3 id="confirmation-heading">Booking confirmed</h3>
+                            <!-- These empty paragraphs are filled in by the script -->
+                            <p id="confirmation-thanks"></p>
+                            <p id="confirmation-details"></p>
+                            <p id="confirmation-total"></p>
+                            <button class="btn tickets-start-btn" type="button" id="book-another-btn">
+                                Book another
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer booking-footer" id="booking-footer">
+                        <div class="booking-summary">
+                            <div class="booking-summary-details">
+                                <p class="booking-summary-film" id="summary-film">No film selected</p>
+                                <p class="booking-summary-meta">
+                                    <span id="summary-datetime">Date &amp; time not set</span>
+                                    <span class="booking-summary-sep" aria-hidden="true">·</span>
+                                    Extras: <span id="summary-extras">None</span>
+                                </p>
+                            </div>
+                            <div class="booking-summary-totals">
+                                <p class="booking-summary-tickets">
+                                    Tickets <strong id="total-tickets">0</strong>
+                                </p>
+                                <p class="booking-summary-price">
+                                    Total <strong>&euro;<span id="total-price">0</span></strong>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="booking-nav-buttons">
+                            <!-- Back starts hidden because step 1 has nowhere to go back to -->
+                            <button type="button" class="btn booking-back-btn" id="booking-back-btn" hidden>
+                                Back
+                            </button>
+                            <!-- On the last step, the javascript changes this label to "Confirm booking" -->
+                            <button type="button" class="btn booking-next-btn" id="booking-next-btn">
+                                Next
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- ticket + food deals -->
-            <div>
-                <h2>2. Best Value Deals</h2>
-
-                <div>
-                    <label for="deal-adult-med">Adult Medium Meal Deal + Ticket (&euro;18.00)</label>
-                    <!-- class="quantity" is used by tickets.js to update the total -->
-                    <input type="number" class="quantity" id="deal-adult-med" name="deal-adult-med" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="deal-adult-midweek">Adult (Mon-Wed) Meal Deal + Ticket (&euro;15.00)</label>
-                    <input type="number" class="quantity" id="deal-adult-midweek" name="deal-adult-midweek" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="deal-student">Student Meal Deal + Ticket (&euro;16.00)</label>
-                    <input type="number" class="quantity" id="deal-student" name="deal-student" value="0" min="0" max="10">
-                </div>
-            </div>
-
-            <!-- tickets with no meal deal -->
-            <div>
-                <h2>3. Ticket Only</h2>
-
-                <div>
-                    <label for="adult">Adult (&euro;10.00)</label>
-                    <input type="number" class="quantity" id="adult" name="adult" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="child">Child (&euro;5.00)</label>
-                    <input type="number" class="quantity" id="child" name="child" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="student">Student - 10% Discount (&euro;9.00)</label>
-                    <input type="number" class="quantity" id="student" name="student" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="oap">OAP - 10% Discount (&euro;9.00)</label>
-                    <input type="number" class="quantity" id="oap" name="oap" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="family">Family Booking (2 Adults, 2 Children) (&euro;28.00)</label>
-                    <input type="number" class="quantity" id="family" name="family" value="0" min="0" max="5">
-                </div>
-            </div>
-
-            <!-- extras including food and 3D glasses -->
-            <div>
-                <h2>4. Additional Purchases</h2>
-
-                <div>
-                    <label for="glasses-3d">3D Glasses (&euro;4.00)</label>
-                    <input type="number" class="quantity" id="glasses-3d" name="glasses-3d" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="large-popcorn">Large Popcorn Combo (&euro;12.00)</label>
-                    <input type="number" class="quantity" id="large-popcorn" name="large-popcorn" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="medium-popcorn">Medium Popcorn Combo (&euro;10.00)</label>
-                    <input type="number" class="quantity" id="medium-popcorn" name="medium-popcorn" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="nacho-meal">Nacho Meal (&euro;12.00)</label>
-                    <input type="number" class="quantity" id="nacho-meal" name="nacho-meal" value="0" min="0" max="10">
-                </div>
-
-                <div>
-                    <label for="sweet-pack">Large Sweet Pack (&euro;5.00)</label>
-                    <input type="number" class="quantity" id="sweet-pack" name="sweet-pack" value="0" min="0" max="10">
-                </div>
-            </div>
-
-            <!-- name and email -->
-            <div>
-                <h2>5. Your Details</h2>
-
-                <div>
-                    <label for="full-name">Full Name:</label>
-                    <!-- required means the browser asks for this before submit -->
-                    <input type="text" id="full-name" name="full-name" required>
-                </div>
-
-                <div>
-                    <label for="email">Email Address:</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-            </div>
-
-            <!-- these numbers get updated by javascript -->
-            <div>
-                <h3>Total Tickets: <span id="total-tickets">0</span></h3>
-                <h3>Total Price: &euro;<span id="total-price">00.00</span></h3>
-            </div>
-
-            <div>
-                <button type="submit">Confirm Booking</button>
-                <button type="reset">Clear Form</button>
-            </div>
-        </form>
-
-        <!-- filled in by javascript after a successful booking -->
-        <div id="confirmation-message" hidden></div>
+        </div>
     </main>
 
-    <!-- Footer Setup -->
+    <!-- Common footer provided by Nuno in index.html -->
     <footer class="site-footer">
         <div class="site-container">
             <div class="row footer-grid">
@@ -240,6 +418,7 @@
                     <ul class="footer-links list-unstyled mb-0">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="movies.html">What’s on</a></li>
+                        <!-- Dinara: Mark tickets page as the current page. -->
                         <li><a href="tickets.html" aria-current="page">Tickets</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
@@ -270,8 +449,8 @@
         </div>
     </footer>
 
-    <!-- calculator / booking script -->
-    <script src="tickets.js"></script>
+    <!-- Tickets specific javascript file-->
+    <script src="assets/js/tickets.js"></script>
 </body>
 
 </html>
