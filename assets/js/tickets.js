@@ -1,11 +1,11 @@
 /* Author: Dinara Stears
     Project: CA2 - Reelhouse Cinema
-    Page: Movies
+    Page: Tickets
     Module: Web Design and Client-Side Scripting */
 
-// tickets.js — booking pop-up for the Tickets page
+// tickets.js — booking calculator for the Tickets page
 
-// Film list (matches screenings on movies.html)
+// Film array used by the booking steps (info copied from movies.html)
 var films = [
     {
         id: "last-lightkeeper",
@@ -96,10 +96,10 @@ var confirmationTotal = document.getElementById("confirmation-total");
 var stepErrorBox = document.getElementById("booking-step-error");
 var dateHint = document.getElementById("date-hint");
 var timeHint = document.getElementById("time-hint");
-var stepLabel = document.getElementById("booking-step-label");
 var backButton = document.getElementById("booking-back-btn");
 var nextButton = document.getElementById("booking-next-btn");
 
+// Reads a string input and turns it into a number
 function getQuantity(id) {
     var value = parseInt(document.getElementById(id).value);
     if (isNaN(value)) {
@@ -108,9 +108,10 @@ function getQuantity(id) {
     return value;
 }
 
+// Gets the film object that matches the selected film id from the array
 function getSelectedFilm() {
     for (var i = 0; i < films.length; i++) {
-        if (films[i].id === filmField.value) {
+        if (films[i].id == filmField.value) {
             return films[i];
         }
     }
@@ -126,7 +127,6 @@ function showStepError(message) {
     stepErrorBox.textContent = message;
 }
 
-// Family booking counts as 4 people.
 function countTickets() {
     var adultMealDeal = getQuantity("deal-adult-med");
     var midweekMealDeal = getQuantity("deal-adult-midweek");
@@ -138,7 +138,7 @@ function countTickets() {
     var family = getQuantity("family");
 
     return adultMealDeal + midweekMealDeal + studentMealDeal +
-        adult + child + student + senior + (family * 4);
+        adult + child + student + senior + (family * 4); // Family counts as 4 people
 }
 
 function countExtras() {
@@ -202,9 +202,10 @@ function updateSummary() {
         summaryFilm.textContent = film.title;
     }
 
-    if (dateField.value !== "" && timeField.value !== "") {
+    // only show date and time if both are set
+    if (dateField.value != "" && timeField.value != "") {
         summaryDateAndTime.textContent = dateField.value + " at " + timeField.value;
-    } else if (dateField.value !== "") {
+    } else if (dateField.value != "") {
         summaryDateAndTime.textContent = dateField.value;
     } else {
         summaryDateAndTime.textContent = "Date & time not set";
@@ -212,7 +213,7 @@ function updateSummary() {
 
     if (summaryExtras) {
         var extrasCount = countExtras();
-        if (extrasCount === 0) {
+        if (extrasCount == 0) {
             summaryExtras.textContent = "None";
         } else {
             summaryExtras.textContent = extrasCount;
@@ -232,7 +233,7 @@ function selectFilm(filmId) {
     var filmButtons = document.getElementsByClassName("movie-card");
     for (var i = 0; i < filmButtons.length; i++) {
         var button = filmButtons[i];
-        if (button.getAttribute("data-film-id") === filmId) {
+        if (button.getAttribute("data-film-id") == filmId) {
             button.classList.add("is-selected");
         } else {
             button.classList.remove("is-selected");
@@ -256,6 +257,7 @@ for (var i = 0; i < filmButtons.length; i++) {
 
 // Step 2: Date and time
 
+// Only show date buttons for weekdays this film actually plays
 function updateDateChoices() {
     var film = getSelectedFilm();
     var dateButtons = document.getElementsByClassName("date-choice");
@@ -270,16 +272,16 @@ function updateDateChoices() {
 
         if (film) {
             for (var d = 0; d < film.days.length; d++) {
-                if (film.days[d] === weekday) {
+                if (film.days[d] == weekday) {
                     filmPlaysOnThisDay = true;
                 }
             }
         }
 
-        if (filmPlaysOnThisDay === true) {
+        if (filmPlaysOnThisDay == true) {
             button.hidden = false;
 
-            if (dateField.value === button.getAttribute("data-date")) {
+            if (dateField.value == button.getAttribute("data-date")) {
                 button.classList.add("is-selected");
             }
         }
@@ -298,7 +300,7 @@ function selectDate(dateValue) {
 
     var dateButtons = document.getElementsByClassName("date-choice");
     for (var i = 0; i < dateButtons.length; i++) {
-        if (dateButtons[i].getAttribute("data-date") === dateValue) {
+        if (dateButtons[i].getAttribute("data-date") == dateValue) {
             dateButtons[i].classList.add("is-selected");
         } else {
             dateButtons[i].classList.remove("is-selected");
@@ -311,6 +313,7 @@ function selectDate(dateValue) {
     clearStepError();
 }
 
+// Clear and hide all time buttons until a date is chosen
 function hideTimeChoices() {
     timeHint.textContent = "Pick a date first to see available times.";
     timeHint.hidden = false;
@@ -324,11 +327,12 @@ function hideTimeChoices() {
     }
 }
 
+// Fill the time buttons from the selected film's showtimes
 function updateTimeChoices() {
     var film = getSelectedFilm();
     var timeButtons = document.getElementsByClassName("time-choice");
 
-    if (!film || dateField.value === "") {
+    if (!film || dateField.value == "") {
         hideTimeChoices();
         return;
     }
@@ -341,13 +345,14 @@ function updateTimeChoices() {
         timeButtons[i].setAttribute("data-time", "");
         timeButtons[i].textContent = "";
 
+        // Only show as many buttons as this film has times.
         if (i < film.times.length) {
             var time = film.times[i];
             timeButtons[i].setAttribute("data-time", time);
             timeButtons[i].textContent = time;
             timeButtons[i].hidden = false;
 
-            if (timeField.value === time) {
+            if (timeField.value == time) {
                 timeButtons[i].classList.add("is-selected");
             }
         }
@@ -359,7 +364,7 @@ function selectTime(timeValue) {
 
     var timeButtons = document.getElementsByClassName("time-choice");
     for (var i = 0; i < timeButtons.length; i++) {
-        if (timeButtons[i].getAttribute("data-time") === timeValue) {
+        if (timeButtons[i].getAttribute("data-time") == timeValue) {
             timeButtons[i].classList.add("is-selected");
         } else {
             timeButtons[i].classList.remove("is-selected");
@@ -386,12 +391,13 @@ for (var i = 0; i < timeButtons.length; i++) {
 
 // Moving between steps
 
+// Show one step panel and hide the others
 function showStep(stepNumber) {
     currentStep = stepNumber;
 
     for (var i = 1; i <= totalSteps; i++) {
         var stepPanel = document.getElementById("step-" + i);
-        if (i === stepNumber) {
+        if (i == stepNumber) {
             stepPanel.hidden = false;
         } else {
             stepPanel.hidden = true;
@@ -402,30 +408,30 @@ function showStep(stepNumber) {
     bookingForm.hidden = false;
     bookingFooter.hidden = false;
 
-    stepLabel.textContent = "Step " + stepNumber + " of " + totalSteps;
-
-    if (stepNumber === 1) {
+    // Back is hidden on the first step; Next becomes Confirm on the last step
+    if (stepNumber == 1) {
         backButton.hidden = true;
     } else {
         backButton.hidden = false;
     }
 
-    if (stepNumber === totalSteps) {
+    if (stepNumber == totalSteps) {
         nextButton.textContent = "Confirm booking";
     } else {
         nextButton.textContent = "Next";
     }
 
-    if (stepNumber === 2) {
+    // Refresh date/time choices when the user reaches that step.
+    if (stepNumber == 2) {
         updateDateChoices();
-        if (dateField.value !== "") {
+        if (dateField.value != "") {
             updateTimeChoices();
         } else {
             hideTimeChoices();
         }
     }
 
-    if (stepNumber === 3) {
+    if (stepNumber == 3) {
         updateTotal();
     }
 
@@ -436,7 +442,7 @@ function showConfirmation() {
     var film = getSelectedFilm();
     var email = document.getElementById("email").value;
 
-    if (email !== "") {
+    if (email != "") {
         confirmationThanks.textContent = "Thank you, " + email + ".";
     } else {
         confirmationThanks.textContent = "Thank you.";
@@ -452,14 +458,13 @@ function showConfirmation() {
     bookingForm.hidden = true;
     bookingFooter.hidden = true;
     confirmationBox.hidden = false;
-    stepLabel.textContent = "Confirmed";
     clearStepError();
 }
 
 // Step validation
 
 function validateFilm() {
-    if (filmField.value === "") {
+    if (filmField.value == "") {
         showStepError("Please select a film to continue.");
         return false;
     }
@@ -467,11 +472,11 @@ function validateFilm() {
 }
 
 function validateDateAndTime() {
-    if (dateField.value === "") {
+    if (dateField.value == "") {
         showStepError("Please select a date.");
         return false;
     }
-    if (timeField.value === "") {
+    if (timeField.value == "") {
         showStepError("Please select a showtime.");
         return false;
     }
@@ -480,7 +485,7 @@ function validateDateAndTime() {
 
 function validateTickets() {
     var ticketCount = countTickets();
-    if (ticketCount === 0) {
+    if (ticketCount == 0) {
         showStepError("Please choose at least one ticket.");
         return false;
     }
@@ -510,46 +515,46 @@ function validateEmailAndPayment() {
     var cardExpiry = document.getElementById("card-expiry").value.trim();
     var cardSecurityCode = document.getElementById("card-cvv").value.trim();
 
-    if (email === "") {
+    if (email == "") {
         showStepError("Please enter your email.");
         return false;
     }
-    if (isValidEmail(email) === false) {
+    if (isValidEmail(email) == false) {
         showStepError("Please enter a valid email address (for example name@example.com).");
         return false;
     }
 
-    if (cardName === "") {
+    if (cardName == "") {
         showStepError("Please enter the cardholder name.");
         return false;
     }
 
     // Allow optional spaces between digit groups
     var cardDigits = cardNumber.replace(/\s/g, "");
-    if (cardDigits === "") {
+    if (cardDigits == "") {
         showStepError("Please enter the card number.");
         return false;
     }
     cardDigitsPattern = /^\d{16}$/;
-    if (cardDigitsPattern.test(cardDigits) === false) {
+    if (cardDigitsPattern.test(cardDigits) == false) {
         showStepError("Please enter a card number with 16 digits.");
         return false;
     }
 
-    if (cardExpiry === "") {
+    if (cardExpiry == "") {
         showStepError("Please enter the card expiry date.");
         return false;
     }
-    if (isValidExpiry(cardExpiry) === false) {
+    if (isValidExpiry(cardExpiry) == false) {
         showStepError("Please enter expiry as MM/YY (for example 03/28).");
         return false;
     }
 
-    if (cardSecurityCode === "") {
+    if (cardSecurityCode == "") {
         showStepError("Please enter the CVV security code.");
         return false;
     }
-    if (/^\d{3}$/.test(cardSecurityCode) === false) {
+    if (/^\d{3}$/.test(cardSecurityCode) == false) {
         showStepError("Please enter a CVV with 3 digits.");
         return false;
     }
@@ -558,19 +563,19 @@ function validateEmailAndPayment() {
 }
 
 function validateCurrentStep() {
-    if (currentStep === 1) {
+    if (currentStep == 1) {
         return validateFilm();
     }
-    if (currentStep === 2) {
+    if (currentStep == 2) {
         return validateDateAndTime();
     }
-    if (currentStep === 3) {
+    if (currentStep == 3) {
         return validateTickets();
     }
-    if (currentStep === 4) {
+    if (currentStep == 4) {
         return validateExtras();
     }
-    if (currentStep === 5) {
+    if (currentStep == 5) {
         return validateEmailAndPayment();
     }
     return true;
@@ -590,10 +595,10 @@ function resetBooking() {
     // Clear genre and age rating filters
     var genreSelect = document.getElementById("filter-genre");
     var classificationSelect = document.getElementById("filter-classification");
-    if (genreSelect !== null) {
+    if (genreSelect != null) {
         genreSelect.value = "";
     }
-    if (classificationSelect !== null) {
+    if (classificationSelect != null) {
         classificationSelect.value = "";
     }
     filterMovies();
@@ -604,8 +609,9 @@ function resetBooking() {
     showStep(1);
 }
 
+// Next only advances if the current step is valid; last step shows confirmation
 function goNextStep() {
-    if (validateCurrentStep() === false) {
+    if (validateCurrentStep() == false) {
         return;
     }
 
@@ -647,15 +653,76 @@ document.getElementById("book-another-btn").addEventListener("click", function (
     resetBooking();
 });
 
-// Reset everything when the modal is closed
-document.getElementById("booking-modal").addEventListener("hidden.bs.modal", function () {
-    resetBooking();
-});
-
 bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
 });
 
+// Film carousel: scroll the film picker left or right
+var filmPicker = document.getElementById("film-picker");
+var filmCarouselPrev = document.getElementById("film-carousel-prev");
+var filmCarouselNext = document.getElementById("film-carousel-next");
+// About one movie card width (card + gap)
+var filmCarouselScrollBy = 160;
+
+// Turn the left/right arrows off when you cannot scroll any further.
+function updateFilmCarouselButtons() {
+    if (filmPicker == null || filmCarouselPrev == null || filmCarouselNext == null) {
+        return;
+    }
+
+    // Small buffer (2px) so tiny scroll rounding differences still count as the end.
+    var atStart = filmPicker.scrollLeft <= 2;
+    var atEnd = filmPicker.scrollLeft + filmPicker.clientWidth >= filmPicker.scrollWidth - 2;
+
+    filmCarouselPrev.disabled = atStart;
+    filmCarouselNext.disabled = atEnd;
+}
+
+if (filmCarouselPrev != null) {
+    filmCarouselPrev.addEventListener("click", function () {
+        filmPicker.scrollLeft = filmPicker.scrollLeft - filmCarouselScrollBy;
+        updateFilmCarouselButtons();
+    });
+}
+
+if (filmCarouselNext != null) {
+    filmCarouselNext.addEventListener("click", function () {
+        filmPicker.scrollLeft = filmPicker.scrollLeft + filmCarouselScrollBy;
+        updateFilmCarouselButtons();
+    });
+}
+
+if (filmPicker != null) {
+    filmPicker.addEventListener("scroll", function () {
+        updateFilmCarouselButtons();
+    });
+}
+
+// After filters hide/show cards, the scroll width changes
+var filterGenre = document.getElementById("filter-genre");
+var filterClassification = document.getElementById("filter-classification");
+var clearFiltersBtn = document.getElementById("clear-filters");
+
+// setTimeout lets the shared filter script hide/show cards first
+if (filterGenre != null) {
+    filterGenre.addEventListener("change", function () {
+        setTimeout(updateFilmCarouselButtons, 0);
+    });
+}
+
+if (filterClassification != null) {
+    filterClassification.addEventListener("change", function () {
+        setTimeout(updateFilmCarouselButtons, 0);
+    });
+}
+
+if (clearFiltersBtn != null) {
+    clearFiltersBtn.addEventListener("click", function () {
+        setTimeout(updateFilmCarouselButtons, 0);
+    });
+}
+
 // Start on step 1
 updateTotal();
 showStep(1);
+updateFilmCarouselButtons();

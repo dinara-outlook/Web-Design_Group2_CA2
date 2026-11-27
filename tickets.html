@@ -1,6 +1,6 @@
 <!--Author: Dinara Stears
     Project: CA2 - Reelhouse Cinema
-    Page: Movies
+    Page: Tickets
     Module: Web Design and Client-Side Scripting-->
 
 <!doctype html>
@@ -13,56 +13,53 @@
     <meta name="description" content="Book cinema tickets at Reelhouse Cinema. Choose a film, tickets and extras.">
     <title>Reelhouse Cinema | Book Tickets</title>
 
-    <!-- Apply the saved theme before loading styles. -->
+    <!-- FAVICON - Author: Austin -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+
+    <!-- Apply the saved theme before loading styles -->
     <script src="assets/js/theme.js"></script>
 
-    <!-- Loads Bootstrap first, then our customisations. -->
+    <!-- Loads Bootstrap first, then our customisations -->
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <!-- Bootstrap Icons used in the shared movies-style footer -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Dinara: My own custom styles for the tickets page. -->
+    <!-- Shared Movies footer layout -->
+    <link rel="stylesheet" href="assets/css/reelhouse-footer.css">
+    <!-- Dinara: My own custom styles for the tickets page -->
     <link rel="stylesheet" href="assets/css/tickets.css">
-    <!-- Shared film filter styles (also used on movies.html). -->
+    <!-- Shared film filter styles -->
     <link rel="stylesheet" href="assets/css/movie-filters.css">
 
-    <!-- Bootstrap mobile navigation. -->
+    <!-- Bootstrap mobile navigation -->
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 
 <body>
-    <!-- Common header provided by Nuno in index.html -->
+    <!-- SHARED HEADER AND NAVIGATION: Original code by Nuno; logo paths and active link adapted by AJ -->
     <header class="site-header">
-        <!-- navbar-expand-md shows the full navigation from 768px upwards. -->
         <nav class="navbar navbar-expand-md" aria-label="Main navigation">
-            <div class="site-container header-container">
-
-                <!-- CSS displays the logo that matches the selected theme. -->
+            <div class="header-container">
                 <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
-                    <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
-                        height="56">
-                    <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
-                        height="56">
+                    <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180" height="56">
+                    <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180" height="56">
                 </a>
-
                 <div class="header-controls d-flex align-items-center">
                     <button class="theme-toggle header-button" type="button" aria-label="Switch to dark mode"
                         title="Switch to dark mode">
                         <img class="theme-moon" src="assets/icons/moon.svg" alt="" width="22" height="22">
                         <img class="theme-sun" src="assets/icons/sun.svg" alt="" width="22" height="22">
                     </button>
-
-                    <!-- The target ID must match the navigation container below. -->
                     <button class="navbar-toggler header-button" type="button" data-bs-toggle="collapse"
                         data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false"
                         aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
                 </div>
-
                 <div class="collapse navbar-collapse" id="main-navigation">
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="movies.html">What’s on</a></li>
-                        <!-- Dinara: Added the active class to the tickets page link. -->
                         <li class="nav-item"><a class="nav-link active" href="tickets.html" aria-current="page">Tickets</a>
                         </li>
                         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
@@ -74,35 +71,9 @@
 
     <main class="tickets-main" id="main-content" tabindex="-1">
         <div class="site-container">
-            <h1 class="tickets-title">Book Your Cinema Tickets</h1>
-            <p class="tickets-intro">Choose a film, showtime, tickets and extras in a few simple steps.</p>
-
-            <!-- Opens the booking pop-up modal -->
-            <button class="btn tickets-start-btn" type="button" data-bs-toggle="modal"
-                data-bs-target="#booking-modal">
-                Start booking <span aria-hidden="true">&rarr;</span>
-            </button>
-        </div>
-
-        <!-- Booking modal -->
-        <div class="modal fade" id="booking-modal" tabindex="-1" aria-labelledby="booking-modal-title"
-            aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content booking-modal">
-
-                    <div class="modal-header">
-                        <div class="booking-modal-branding">
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="booking-modal-logo">
-                            <div>
-                                <h2 class="booking-modal-heading" id="booking-modal-title">BOOK TICKETS</h2>
-                                <p class="booking-step-label" id="booking-step-label">Step 1 of 5</p>
-                            </div>
-                        </div>
-                        <!-- Closes the modal -->
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-
-                    <div class="modal-body">
+                        <!-- Booking flow -->
+            <div class="booking-panel" id="booking-panel" aria-label="Book tickets">
+                <div class="booking-panel-body">
                         <ol class="booking-progress" id="booking-progress">
                             <li class="booking-progress-item">Film</li>
                             <li class="booking-progress-item">Date &amp; time</li>
@@ -114,7 +85,7 @@
                         <!-- Error message for the current step (hidden at first) -->
                         <p class="booking-step-error" id="booking-step-error" hidden></p>
 
-                        <!-- novalidate lets our JavaScript handle validation. -->
+                        <!-- novalidate lets our JavaScript handle validation -->
                         <form id="booking-form" novalidate>
 
                             <!-- Step 1: Choose a film -->
@@ -156,57 +127,75 @@
                                     <p id="no-results" hidden>No films match these filters.</p>
                                 </div>
 
-                                <div class="film-picker" id="film-picker">
+                                <!-- Horizontal film carousel: arrow buttons scroll the movie cards -->
+                                <div class="film-carousel">
+                                    <button type="button" class="film-carousel-btn" id="film-carousel-prev"
+                                        aria-label="Show previous films">&lsaquo;</button>
+                                    <div class="film-picker" id="film-picker" tabindex="0"
+                                        aria-label="Film posters, scroll sideways to see more">
                                     <button type="button" class="movie-card" data-film-id="last-lightkeeper"
                                         data-genre="mystery" data-classification="12A">
-                                        <img src="assets/images/posters/last-lightkeeper.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/last-lightkeeper.webp"
+                                            alt="The Last Lightkeeper film poster" width="140" height="210">
                                         <span class="movie-card-label">The Last Lightkeeper (12A)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="ballymore"
                                         data-genre="comedy" data-classification="12A">
-                                        <img src="assets/images/posters/ballymore.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/ballymore.webp"
+                                            alt="The Great Ballymore Mix-Up film poster" width="140" height="210">
                                         <span class="movie-card-label">The Great Ballymore Mix-Up (12A)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="seventh-moon"
                                         data-genre="sci-fi" data-classification="12A">
-                                        <img src="assets/images/posters/seventh-moon.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/seventh-moon.webp"
+                                            alt="Beyond the Seventh Moon film poster" width="140" height="210">
                                         <span class="movie-card-label">Beyond the Seventh Moon (12A)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="hollow-house"
                                         data-genre="horror" data-classification="16">
-                                        <img src="assets/images/posters/hollow-house.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/hollow-house.webp"
+                                            alt="The Hollow House film poster" width="140" height="210">
                                         <span class="movie-card-label">The Hollow House (16)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="finn-forest"
                                         data-genre="animation" data-classification="G">
-                                        <img src="assets/images/posters/finn-forest.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/finn-forest.webp"
+                                            alt="Finn and the Floating Forest film poster" width="140" height="210">
                                         <span class="movie-card-label">Finn and the Floating Forest (G)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="midnight-pursuit"
                                         data-genre="action" data-classification="15A">
-                                        <img src="assets/images/posters/midnight-pursuit.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/midnight-pursuit.webp"
+                                            alt="Midnight Pursuit film poster" width="140" height="210">
                                         <span class="movie-card-label">Midnight Pursuit (15A)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="letters-paris"
                                         data-genre="romance" data-classification="PG">
-                                        <img src="assets/images/posters/letters-paris.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/letters-paris.webp"
+                                            alt="Letters from Paris film poster" width="140" height="210">
                                         <span class="movie-card-label">Letters from Paris (PG)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="13th-passenger"
                                         data-genre="thriller" data-classification="15A">
-                                        <img src="assets/images/posters/13th-passenger.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/13th-passenger.webp"
+                                            alt="The Thirteenth Passenger film poster" width="140" height="210">
                                         <span class="movie-card-label">The Thirteenth Passenger (15A)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="ash-gold"
                                         data-genre="fantasy" data-classification="12A">
-                                        <img src="assets/images/posters/ash-gold.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/ash-gold.webp"
+                                            alt="The Kingdom of Ash and Gold film poster" width="140" height="210">
                                         <span class="movie-card-label">The Kingdom of Ash and Gold (12A)</span>
                                     </button>
                                     <button type="button" class="movie-card" data-film-id="harbour-secrets"
                                         data-genre="mystery" data-classification="12A">
-                                        <img src="assets/images/posters/harbour-secrets.webp" alt="" width="140" height="210">
+                                        <img src="assets/images/posters/harbour-secrets.webp"
+                                            alt="Harbour of Secrets film poster" width="140" height="210">
                                         <span class="movie-card-label">Harbour of Secrets (12A)</span>
                                     </button>
+                                    </div>
+                                    <button type="button" class="film-carousel-btn" id="film-carousel-next"
+                                        aria-label="Show next films">&rsaquo;</button>
                                 </div>
                                 <!-- Hidden field stores the chosen film id -->
                                 <input type="hidden" id="movie" name="movie" value="">
@@ -241,7 +230,7 @@
                                 <h4 class="booking-subheading">Showtime</h4>
                                 <p class="booking-hint" id="time-hint">Pick a date first to see available times.</p>
                                 <div class="choice-buttons" id="time-buttons">
-                                    <!-- The movie timetable has a max of 2 showings per film. Ideally this would be dynamic. -->
+                                    <!-- The movie timetable has a max of 2 showings per film. Ideally this would be dynamic -->
                                     <button type="button" class="choice-btn time-choice" id="time-btn-0" data-time=""
                                         hidden></button>
                                     <button type="button" class="choice-btn time-choice" id="time-btn-1" data-time=""
@@ -398,7 +387,7 @@
                             </section>
                         </form>
 
-                        <!-- Shown after a successful booking. -->
+                        <!-- Shown after a successful booking -->
                         <div id="confirmation-panel" class="confirmation-panel" hidden>
                             <h3 id="confirmation-heading">Booking confirmed</h3>
                             <!-- These empty paragraphs are filled in by the script -->
@@ -411,92 +400,95 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer booking-footer" id="booking-footer">
-                        <div class="booking-summary">
-                            <div class="booking-summary-details">
-                                <p class="booking-summary-film" id="summary-film">No film selected</p>
-                                <p class="booking-summary-meta">
-                                    <span id="summary-datetime">Date &amp; time not set</span>
-                                    <span class="booking-summary-sep" aria-hidden="true">·</span>
-                                    Extras: <span id="summary-extras">None</span>
-                                </p>
-                            </div>
-                            <div class="booking-summary-totals">
-                                <p class="booking-summary-tickets">
-                                    Tickets <strong id="total-tickets">0</strong>
-                                </p>
-                                <p class="booking-summary-price">
-                                    Total <strong>&euro;<span id="total-price">0</span></strong>
-                                </p>
-                            </div>
+                <div class="booking-panel-footer booking-footer" id="booking-footer">
+                    <div class="booking-summary">
+                        <div class="booking-summary-details">
+                            <p class="booking-summary-film" id="summary-film">No film selected</p>
+                            <p class="booking-summary-meta">
+                                <span id="summary-datetime">Date &amp; time not set</span>
+                                <span class="booking-summary-sep" aria-hidden="true">·</span>
+                                Extras: <span id="summary-extras">None</span>
+                            </p>
                         </div>
-                        <div class="booking-nav-buttons">
-                            <!-- Back starts hidden because step 1 has nowhere to go back to -->
-                            <button type="button" class="btn booking-back-btn" id="booking-back-btn" hidden>
-                                Back
-                            </button>
-                            <!-- On the last step, the javascript changes this label to "Confirm booking" -->
-                            <button type="button" class="btn booking-next-btn" id="booking-next-btn">
-                                Next
-                            </button>
+                        <div class="booking-summary-totals">
+                            <p class="booking-summary-tickets">
+                                Tickets <strong id="total-tickets">0</strong>
+                            </p>
+                            <p class="booking-summary-price">
+                                Total <strong>&euro;<span id="total-price">0</span></strong>
+                            </p>
                         </div>
+                    </div>
+                    <div class="booking-nav-buttons">
+                        <!-- Back starts hidden because step 1 has nowhere to go back to -->
+                        <button type="button" class="btn booking-back-btn" id="booking-back-btn" hidden>
+                            Back
+                        </button>
+                        <!-- On the last step, the javascript changes this label to "Confirm booking" -->
+                        <button type="button" class="btn booking-next-btn" id="booking-next-btn">
+                            Next
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- Common footer provided by Nuno in index.html -->
+    <!-- REELHOUSE FOOTER: Four-column design based on AUSTIN's original mockup and Nuno's code -->
     <footer class="site-footer">
-        <div class="site-container">
-            <div class="row footer-grid">
-                <!-- On mobile, visit details and page links share the first row. -->
-                <section class="col-6 col-md-5 order-md-1 footer-brand" aria-labelledby="footer-visit-heading">
-                    <a href="index.html" aria-label="Reelhouse Cinema home">
-                        <img class="logo logo-light" src="assets/images/reelhouse-logo-light.png" alt="" width="180"
-                            height="56">
-                        <img class="logo logo-dark" src="assets/images/reelhouse-logo-dark.png" alt="" width="180"
-                            height="56">
+        <div class="footer-container">
+            <div class="reelhouse-footer-grid">
+                <section class="reelhouse-footer-column footer-brand" aria-label="Reelhouse Cinema">
+                    <a class="reelhouse-footer-logo" href="index.html" aria-label="Reelhouse Cinema home">
+                        <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180" height="56">
+                        <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180" height="56">
                     </a>
-                    <h2 class="footer-heading" id="footer-visit-heading">Visit Reelhouse</h2>
-                    <address>Main Street<br>Dublin 1</address>
-                    <a class="footer-accessibility" href="contact.html">Accessibility enquiries <span
-                            aria-hidden="true">↗</span></a>
+                    <!-- NO SOCIAL ACCOUNTS ARE LIVE: ICONS ARE VISUAL ONLY, NOT DEAD LINKS -->
+                    <div class="reelhouse-footer-social" role="img" aria-label="Facebook, Instagram and X">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                    </div>
                 </section>
-
-                <!-- Move aria-current to the matching link when copying to another page. -->
-                <nav class="col-6 col-md-3 order-md-3 footer-explore" aria-labelledby="footer-explore-heading">
+                <nav class="reelhouse-footer-column footer-explore" aria-labelledby="footer-explore-heading">
                     <h2 class="footer-heading" id="footer-explore-heading">Explore</h2>
-                    <ul class="footer-links list-unstyled mb-0">
+                    <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="movies.html">What’s on</a></li>
-                        <!-- Dinara: Mark tickets page as the current page. -->
+                        <li><a href="movies.html">What's on</a></li>
                         <li><a href="tickets.html" aria-current="page">Tickets</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
-
-                <section class="col-12 col-md-4 order-md-2 footer-hours" aria-labelledby="footer-hours-heading">
+                <section class="reelhouse-footer-column footer-contact" aria-labelledby="footer-contact-heading">
+                    <h2 class="footer-heading" id="footer-contact-heading">Contact</h2>
+                    <address><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Main Street<br>Dublin 1</span>
+                    </address>
+                    <a class="footer-accessibility" href="contact.html"><i class="bi bi-universal-access"
+                            aria-hidden="true"></i><span>Accessibility enquiries</span></a>
+                </section>
+                <section class="reelhouse-footer-column footer-hours" aria-labelledby="footer-hours-heading">
                     <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
-                    <dl class="opening-hours">
-                        <div>
-                            <dt>Mon – Fri</dt>
-                            <dd>10:00 – 22:00</dd>
-                        </div>
-                        <div>
-                            <dt>Sat</dt>
-                            <dd>09:00 – 23:00</dd>
-                        </div>
-                        <div>
-                            <dt>Sun</dt>
-                            <dd>09:00 – 22:00</dd>
-                        </div>
-                    </dl>
+                    <div class="hours-content">
+                        <i class="bi bi-clock hours-icon" aria-hidden="true"></i>
+                        <dl class="opening-hours">
+                            <div>
+                                <dt>Mon - Fri</dt>
+                                <dd>10:00 - 22:00</dd>
+                            </div>
+                            <div>
+                                <dt>Sat</dt>
+                                <dd>09:00 - 23:00</dd>
+                            </div>
+                            <div>
+                                <dt>Sun</dt>
+                                <dd>09:00 - 22:00</dd>
+                            </div>
+                        </dl>
+                    </div>
                 </section>
             </div>
-
             <div class="footer-bottom">
-                <p>© 2026 Reelhouse Cinema</p>
+                <p>© 2026 Reelhouse Cinema · Student project</p>
             </div>
         </div>
     </footer>
