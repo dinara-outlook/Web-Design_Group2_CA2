@@ -1,9 +1,32 @@
 /* Author: Dinara Stears
     Project: CA2 - Reelhouse Cinema
-    Page: Movies
+    Page: Tickets
     Module: Web Design and Client-Side Scripting */
 
 /* Tickets page styles */
+
+/* Match movies.html header width (logo and nav edge alignment). */
+.site-header .navbar {
+  width: 100%;
+}
+
+.site-header .header-container {
+  width: 88%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-header .navbar-brand {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+@media (max-width: 767px) {
+  .site-header .header-container {
+    width: calc(100% - 40px);
+  }
+}
 
 /* Keep the footer at the bottom when the page content is short */
 body {
@@ -14,27 +37,31 @@ body {
 
 .tickets-main {
   flex-grow: 1;
-  padding: 2.5rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  /* Same horizontal inset as movies.html (.movies uses 6% / 20px). */
+  padding: 20px 6% 50px;
   font-family: Inter, Arial, sans-serif;
-  background-image: url("../images/cinema-banner.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 
-.tickets-title {
-  color: var(--rh-white);
-  font-weight: 700;
-  margin-bottom: .75rem;
+@media (max-width: 767px) {
+  .tickets-main {
+    padding: 20px;
+  }
 }
 
-.tickets-intro {
-  color: var(--rh-white);
-  max-width: 36rem;
-  margin-bottom: 1.75rem;
+/* Booking panel fills the padded main area. */
+.tickets-main .site-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Start booking and Next buttons */
+/* Book another and Next buttons */
 .tickets-start-btn,
 .booking-next-btn {
   background-color: var(--rh-orange);
@@ -67,49 +94,24 @@ body {
   color: var(--rh-white);
 }
 
-/* Booking modal */
-.booking-modal {
+.booking-panel {
   background-color: var(--rh-cream);
   border: none;
-  border-radius: .75rem;
+  border-radius: 0;
   overflow: hidden;
-}
-
-.booking-modal .modal-header {
-  border-bottom: none;
-  padding: 1.5rem 1.75rem .5rem;
-  align-items: flex-start;
-}
-
-.booking-modal-branding {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.booking-modal-logo {
-  height: 3rem;
-  width: auto;
-}
-
-.booking-modal-heading {
-  color: var(--rh-slate);
-  font-size: .9375rem;
-  font-weight: 700;
   margin: 0;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
-.booking-step-label {
-  color: var(--rh-navy);
-  font-size: .875rem;
-  margin: .25rem 0 0;
+.booking-panel-body {
+  padding: 1.5rem 1.75rem 1.5rem;
+  flex-grow: 1;
 }
 
-.booking-modal .modal-body {
-  padding: 1rem 1.75rem 1.5rem;
-}
-
-.booking-modal .modal-footer {
+.booking-panel-footer {
   background-color: var(--rh-navy);
   border-top: 4px solid var(--rh-orange);
   display: flex;
@@ -178,14 +180,54 @@ body {
   margin: .5rem 0;
 }
 
-/* Film picker */
+/* Film carousel */
+.film-carousel {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.film-carousel-btn {
+  flex: 0 0 auto;
+  background-color: var(--rh-navy);
+  border: none;
+  border-radius: .5rem;
+  color: var(--rh-white);
+  cursor: pointer;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 3rem;
+  min-width: 2.5rem;
+  padding: .35rem .55rem;
+}
+
+.film-carousel-btn:hover,
+.film-carousel-btn:focus {
+  background-color: var(--rh-orange);
+  color: var(--rh-navy);
+  outline: none;
+}
+
+.film-carousel-btn:disabled {
+  background-color: var(--rh-slate);
+  color: var(--rh-cream);
+  cursor: default;
+  opacity: .5;
+}
+
 .film-picker {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: .75rem;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: .35rem;
 }
 
 .film-picker .movie-card {
+  flex: 0 0 8.75rem;
   width: 8.75rem;
   background-color: var(--rh-white);
   border: 2px solid var(--rh-slate);
@@ -211,11 +253,24 @@ body {
   padding: .65rem .7rem .85rem;
 }
 
-.film-picker .movie-card.is-selected,
 .film-picker .movie-card:hover,
 .film-picker .movie-card:focus {
+  background-color: #ffd4a3;
   border-color: var(--rh-orange);
   outline: none;
+}
+
+.film-picker .movie-card.is-selected {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+.film-picker .movie-card.is-selected:hover,
+.film-picker .movie-card.is-selected:focus {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
 }
 
 /* Date and time buttons */
@@ -237,7 +292,7 @@ body {
 
 .choice-btn:hover,
 .choice-btn:focus {
-  background-color: var(--rh-orange);
+  background-color: #ffd4a3;
   border-color: var(--rh-orange);
   color: var(--rh-navy);
 }
@@ -245,6 +300,14 @@ body {
 .choice-btn.is-selected {
   background-color: var(--rh-orange);
   border-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+.choice-btn.is-selected:hover,
+.choice-btn.is-selected:focus {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
 }
 
 /* Ticket and extras quantity rows */
@@ -282,7 +345,7 @@ body {
   max-width: 5.5rem;
 }
 
-/* Footer summary inside the modal */
+/* Footer summary inside the booking panel */
 .booking-summary {
   display: flex;
   flex-wrap: wrap;
@@ -362,23 +425,20 @@ body {
 }
 
 /* Dark theme */
-[data-bs-theme='dark'] .tickets-title,
 [data-bs-theme='dark'] .booking-step h3,
 [data-bs-theme='dark'] .booking-subheading,
 [data-bs-theme='dark'] .booking-fieldset legend,
 [data-bs-theme='dark'] .confirmation-panel h3,
-[data-bs-theme='dark'] .booking-step-label,
 [data-bs-theme='dark'] .movie-card-label,
 [data-bs-theme='dark'] .quantity-row label {
   color: var(--rh-white);
 }
 
-[data-bs-theme='dark'] .tickets-intro,
 [data-bs-theme='dark'] .booking-hint {
   color: var(--rh-cream);
 }
 
-[data-bs-theme='dark'] .booking-modal {
+[data-bs-theme='dark'] .booking-panel {
   background-color: #123057;
   color: var(--rh-white);
 }
@@ -392,21 +452,65 @@ body {
   color: var(--rh-white);
 }
 
-[data-bs-theme='dark'] .booking-modal .modal-footer {
+[data-bs-theme='dark'] .choice-btn:hover,
+[data-bs-theme='dark'] .choice-btn:focus {
+  background-color: #c45f00;
+  border-color: var(--rh-orange);
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .choice-btn.is-selected,
+[data-bs-theme='dark'] .choice-btn.is-selected:hover,
+[data-bs-theme='dark'] .choice-btn.is-selected:focus {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+[data-bs-theme='dark'] .film-picker .movie-card:hover,
+[data-bs-theme='dark'] .film-picker .movie-card:focus {
+  background-color: #c45f00;
+  border-color: var(--rh-orange);
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .film-picker .movie-card.is-selected,
+[data-bs-theme='dark'] .film-picker .movie-card.is-selected:hover,
+[data-bs-theme='dark'] .film-picker .movie-card.is-selected:focus {
+  background-color: var(--rh-orange);
+  border-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+[data-bs-theme='dark'] .film-picker .movie-card.is-selected .movie-card-label {
+  color: var(--rh-navy);
+}
+
+[data-bs-theme='dark'] .film-carousel-btn {
+  background-color: #07182d;
+  color: var(--rh-white);
+}
+
+[data-bs-theme='dark'] .film-carousel-btn:hover,
+[data-bs-theme='dark'] .film-carousel-btn:focus {
+  background-color: var(--rh-orange);
+  color: var(--rh-navy);
+}
+
+[data-bs-theme='dark'] .booking-panel-footer {
   background-color: #07182d;
 }
 
-/* Stack the modal footer on smaller screens */
+/* Compact booking footer on smaller screens */
 @media (max-width: 767.98px) {
-  .tickets-main {
-    padding-top: 1.5rem;
-  }
-
-  .booking-modal .modal-header,
-  .booking-modal .modal-body,
-  .booking-modal .modal-footer {
+  .booking-panel-body {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  .booking-panel-footer {
+    padding: .75rem 1rem;
+    gap: .65rem;
   }
 
   .booking-footer {
@@ -414,11 +518,54 @@ body {
     align-items: stretch;
   }
 
+  /* Keep film title and totals on one row */
+  .booking-summary {
+    flex-wrap: nowrap;
+    gap: .65rem;
+    flex: 1 1 auto;
+  }
+
+  .booking-summary-details {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .booking-summary-film {
+    font-size: .95rem;
+    margin-bottom: .1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .booking-summary-meta {
+    font-size: .75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .booking-summary-totals {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: .4rem .6rem;
+  }
+
+  .booking-summary-tickets {
+    font-size: .75rem;
+  }
+
+  .booking-summary-price {
+    font-size: 1.05rem;
+  }
+
   .booking-nav-buttons {
     width: 100%;
+    gap: .5rem;
   }
 
   .booking-nav-buttons .btn {
     flex: 1;
+    padding: .55rem 1rem;
   }
 }
