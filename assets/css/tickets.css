@@ -227,6 +227,10 @@ body {
 }
 
 .film-picker .movie-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
   flex: 0 0 8.75rem;
   width: 8.75rem;
   background-color: var(--rh-white);
@@ -243,6 +247,9 @@ body {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .movie-card-label {
@@ -250,6 +257,7 @@ body {
   font-size: .875rem;
   font-weight: 700;
   line-height: 1.3;
+  margin-top: auto;
   padding: .65rem .7rem .85rem;
 }
 
