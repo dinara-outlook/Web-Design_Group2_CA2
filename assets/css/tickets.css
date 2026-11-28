@@ -68,7 +68,7 @@ body {
   border: none;
   color: var(--rh-navy);
   font-weight: 700;
-  padding: .85rem 1.5rem;
+  padding: .75rem 1.25rem;
 }
 
 .tickets-start-btn:hover,
@@ -84,7 +84,7 @@ body {
   border: 1px solid var(--rh-cream);
   color: var(--rh-cream);
   font-weight: 600;
-  padding: .85rem 1.25rem;
+  padding: .75rem 1.25rem;
 }
 
 .booking-back-btn:hover,
@@ -119,7 +119,7 @@ body {
   gap: 1rem;
   justify-content: space-between;
   align-items: center;
-  padding: 1.15rem 1.75rem 1.35rem;
+  padding: 1.25rem 1.75rem 1.25rem;
 }
 
 /* Step progress list */
@@ -139,13 +139,13 @@ body {
   color: var(--rh-slate);
   font-size: .75rem;
   font-weight: 600;
-  padding: .35rem .75rem;
+  padding: .25rem .75rem;
 }
 
 .booking-step-error {
   background-color: #f8d7da;
   border: 1px solid #f1aeb5;
-  border-radius: .375rem;
+  border-radius: .25rem;
   color: #842029;
   margin-bottom: 1rem;
   padding: .75rem 1rem;
@@ -153,30 +153,21 @@ body {
 
 .booking-step h3 {
   color: var(--rh-navy);
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: .5rem;
 }
 
-.booking-step h3::after {
-  content: "";
-  display: block;
-  width: 4rem;
-  height: .125rem;
-  background-color: var(--rh-orange);
-  margin-top: .75rem;
-}
-
 .booking-subheading {
   color: var(--rh-navy);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   margin: 1.25rem 0 .75rem;
 }
 
 .booking-hint {
   color: var(--rh-slate);
-  font-size: .9375rem;
+  font-size: 1rem;
   margin: .5rem 0;
 }
 
@@ -199,7 +190,7 @@ body {
   line-height: 1;
   min-height: 3rem;
   min-width: 2.5rem;
-  padding: .35rem .55rem;
+  padding: .25rem .5rem;
 }
 
 .film-carousel-btn:hover,
@@ -222,8 +213,7 @@ body {
   gap: .75rem;
   flex: 1 1 auto;
   overflow-x: auto;
-  scroll-behavior: smooth;
-  padding-bottom: .35rem;
+  padding-bottom: .25rem;
 }
 
 .film-picker .movie-card {
@@ -247,18 +237,17 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 3;
   object-fit: cover;
   flex-shrink: 0;
 }
 
 .movie-card-label {
   display: block;
-  font-size: .875rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
   margin-top: auto;
-  padding: .65rem .7rem .85rem;
+  padding: .75rem;
 }
 
 .film-picker .movie-card:hover,
@@ -293,9 +282,9 @@ body {
   border: 1px solid var(--rh-slate);
   border-radius: .5rem;
   color: var(--rh-navy);
-  font-size: .9375rem;
+  font-size: 1rem;
   font-weight: 700;
-  padding: .7rem 1rem;
+  padding: .75rem 1rem;
 }
 
 .choice-btn:hover,
@@ -323,7 +312,7 @@ body {
   border: 1px solid var(--rh-slate);
   border-radius: .5rem;
   margin: 0 0 1.25rem;
-  padding: 1rem 1.1rem .5rem;
+  padding: 1rem 1rem .5rem;
 }
 
 .booking-fieldset legend {
@@ -331,7 +320,7 @@ body {
   float: none;
   font-size: 1rem;
   font-weight: 700;
-  padding: 0 .35rem;
+  padding: 0 .25rem;
   width: auto;
 }
 
@@ -341,7 +330,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
-  margin-bottom: .85rem;
+  margin-bottom: .75rem;
 }
 
 .quantity-row label {
@@ -364,32 +353,32 @@ body {
 }
 
 .booking-summary-details {
-  flex: 1 1 14rem;
+  flex: 1 1 12rem;
 }
 
 .booking-summary-film {
   color: var(--rh-white);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  margin: 0 0 .35rem;
+  margin: 0 0 .25rem;
 }
 
 .booking-summary-meta {
   color: var(--rh-cream);
-  font-size: .9375rem;
+  font-size: 1rem;
   margin: 0;
 }
 
 .booking-summary-sep {
-  margin: 0 .35rem;
+  margin: 0 .25rem;
 }
 
 .booking-summary-totals {
   background-color: var(--rh-orange);
   border-radius: .5rem;
   color: var(--rh-navy);
-  min-width: 9.5rem;
-  padding: .65rem .9rem;
+  min-width: 8.75rem;
+  padding: .75rem 1rem;
   text-align: right;
 }
 
@@ -399,12 +388,12 @@ body {
 }
 
 .booking-summary-tickets {
-  font-size: .875rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .booking-summary-price {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -427,7 +416,7 @@ body {
   content: "";
   display: block;
   width: 4rem;
-  height: .125rem;
+  height: .25rem;
   background-color: var(--rh-orange);
   margin-top: .75rem;
 }
@@ -518,7 +507,7 @@ body {
 
   .booking-panel-footer {
     padding: .75rem 1rem;
-    gap: .65rem;
+    gap: .75rem;
   }
 
   .booking-footer {
@@ -529,7 +518,7 @@ body {
   /* Keep film title and totals on one row */
   .booking-summary {
     flex-wrap: nowrap;
-    gap: .65rem;
+    gap: .75rem;
     flex: 1 1 auto;
   }
 
@@ -539,11 +528,10 @@ body {
   }
 
   .booking-summary-film {
-    font-size: .95rem;
-    margin-bottom: .1rem;
+    font-size: 1rem;
+    margin-bottom: .25rem;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .booking-summary-meta {
@@ -556,7 +544,7 @@ body {
   .booking-summary-totals {
     flex: 0 0 auto;
     min-width: 0;
-    padding: .4rem .6rem;
+    padding: .5rem .75rem;
   }
 
   .booking-summary-tickets {
@@ -564,7 +552,7 @@ body {
   }
 
   .booking-summary-price {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .booking-nav-buttons {
@@ -574,6 +562,6 @@ body {
 
   .booking-nav-buttons .btn {
     flex: 1;
-    padding: .55rem 1rem;
+    padding: .75rem 1rem;
   }
 }
