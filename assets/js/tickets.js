@@ -10,70 +10,60 @@ var films = [
     {
         id: "last-lightkeeper",
         title: "The Last Lightkeeper (12A)",
-        poster: "assets/images/posters/last-lightkeeper.webp",
         days: ["FRI", "SAT", "SUN", "TUE"],
         times: ["14:00", "19:15"]
     },
     {
         id: "ballymore",
         title: "The Great Ballymore Mix-Up (12A)",
-        poster: "assets/images/posters/ballymore.webp",
         days: ["FRI", "SAT", "SUN", "WED"],
         times: ["12:30", "17:15"]
     },
     {
         id: "seventh-moon",
         title: "Beyond the Seventh Moon (12A)",
-        poster: "assets/images/posters/seventh-moon.webp",
         days: ["FRI", "SAT", "MON", "THU"],
         times: ["14:15", "19:30"]
     },
     {
         id: "hollow-house",
         title: "The Hollow House (16)",
-        poster: "assets/images/posters/hollow-house.webp",
         days: ["FRI", "SAT", "SUN"],
         times: ["15:15", "19:45"]
     },
     {
         id: "finn-forest",
         title: "Finn and the Floating Forest (G)",
-        poster: "assets/images/posters/finn-forest.webp",
         days: ["SAT", "SUN", "WED"],
         times: ["12:00"]
     },
     {
         id: "midnight-pursuit",
         title: "Midnight Pursuit (15A)",
-        poster: "assets/images/posters/midnight-pursuit.webp",
         days: ["FRI", "SAT", "MON", "TUE"],
         times: ["14:45", "19:30"]
     },
     {
         id: "letters-paris",
         title: "Letters from Paris (PG)",
-        poster: "assets/images/posters/letters-paris.webp",
         days: ["SUN", "TUE", "THU"],
         times: ["12:00"]
     },
     {
         id: "13th-passenger",
         title: "The Thirteenth Passenger (15A)",
-        poster: "assets/images/posters/13th-passenger.webp",
         days: ["FRI", "SAT", "SUN", "THU"],
         times: ["13:00", "17:30"]
     },
     {
         id: "ash-gold",
         title: "The Kingdom of Ash and Gold (12A)",
-        poster: "assets/images/posters/ash-gold.webp",
         days: ["SAT", "SUN", "MON", "WED"],
         times: ["16:30"]
     },
     {
         id: "harbour-secrets",
         title: "Harbour of Secrets (12A)",
-        poster: "assets/images/posters/harbour-secrets.webp",
         days: ["MON", "TUE", "WED", "THU"],
         times: ["17:00"]
     }
