@@ -5,25 +5,6 @@
     Module: Web Design and Client-Side Scripting
 */
 
-/* REELHOUSE MOVIES HERO AND PAGE-SPECIFIC HEADER ALIGNMENT */
-
-/* MATCH THE LEFT EDGE OF THE MOVIE POSTER GRID (6% ON DESKTOP) */
-.site-header .navbar {
-    width: 100%;
-}
-
-.site-header .header-container {
-    width: 88%;
-    max-width: none;
-    margin-inline: auto;
-}
-
-/* KEEP THE BRAND AT THE LEFT, WITH NAVIGATION AND CONTROLS TO THE RIGHT */
-.site-header .navbar-brand {
-    margin-right: auto;
-    margin-left: 0;
-}
-
 /* MOVIES HERO BANNER */
 .movies-hero {
     position: relative;
@@ -66,11 +47,6 @@
 
 /* RESPONSIVE MOBILE LAYOUT */
 @media (max-width: 767px) {
-
-    /* MOBILE HEADER ALIGNMENT */
-    .site-header .header-container {
-        width: calc(100% - 40px);
-    }
 
     /* MOBILE HERO BANNER AND GRADIENT OVERLAY */
     .movies-hero {

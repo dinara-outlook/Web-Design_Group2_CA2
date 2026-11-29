@@ -1,3 +1,8 @@
+/* Author: Nuno Nunes
+    Project: CA2 - Reelhouse Cinema
+    Page: Contact
+    Module: Web Design and Client-Side Scripting */
+
 /* Contact page layout and colours */
 .contact-main {
   --contact-panel: var(--rh-white);
@@ -7,7 +12,7 @@
   --contact-border: var(--rh-slate);
   padding-block: 2.5rem 4rem;
   color: var(--contact-text);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
 }
 
 [data-bs-theme='dark'] .contact-main {

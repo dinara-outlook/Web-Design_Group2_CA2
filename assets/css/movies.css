@@ -10,7 +10,6 @@ body {
     margin: 0;
     background-color: #FAF7F2;
     color: #0B2545;
-    font-family: Arial, sans-serif;
 }
 
 /* MOVIES: PAGE HEADING */
@@ -82,18 +81,17 @@ body {
 
 /* MOVIES: FILM DETAILS BUTTON */
 .movie-button {
-    background-color: #0B2545;
-    color: #FFFFFF;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-}
-
-.movie-button:hover {
-    background-color: #FF7A00;
-    color: #0B2545;
+    --bs-btn-color: var(--rh-navy);
+    --bs-btn-bg: var(--rh-orange);
+    --bs-btn-border-color: var(--rh-orange);
+    --bs-btn-hover-color: var(--rh-navy);
+    --bs-btn-hover-bg: var(--rh-orange);
+    --bs-btn-hover-border-color: var(--rh-navy);
+    font-family: var(--rh-font-family);
+    font-size: .875rem;
+    font-weight: 700;
+    padding: .7rem 1rem;
+    border-radius: .75rem;
 }
 
 /* MOVIES: TABLET LAYOUT */
@@ -130,11 +128,6 @@ body {
 
     .movie-card p {
         font-size: 12px;
-    }
-
-    .movie-button {
-        font-size: 11px;
-        padding: 8px 10px;
     }
 
 }
@@ -305,21 +298,30 @@ body {
 .modal-book-button {
     display: block;
     width: 100%;
-    background-color: #FF7A00;
-    color: #0B2545;
+    background-color: var(--rh-orange);
+    border: 1px solid var(--rh-orange);
+    color: var(--rh-navy);
     text-align: center;
     text-decoration: none;
+    font-family: var(--rh-font-family);
     font-size: 21px;
     font-weight: bold;
     letter-spacing: 1px;
     padding: 20px;
-    border-radius: 8px;
+    border-radius: .75rem;
 }
 
 /* MOVIES: BOOK TICKETS ROLLOVER */
 .modal-book-button:hover {
-    background-color: #4E6A86;
-    color: #FFFFFF;
+    background-color: var(--rh-orange);
+    border-color: var(--rh-navy);
+    color: var(--rh-navy);
+}
+
+.movie-button:focus-visible,
+.modal-book-button:focus-visible {
+    outline: 3px solid var(--rh-orange);
+    outline-offset: 3px;
 }
 
 /* MOVIES: MOBILE MODAL LAYOUT */
@@ -488,16 +490,6 @@ body {
     color: #FFFFFF;
 }
 
-[data-bs-theme="dark"] .movie-button {
-    background-color: #FF7A00;
-    color: #0B2545;
-}
-
-[data-bs-theme="dark"] .movie-button:hover {
-    background-color: #FFFFFF;
-    color: #0B2545;
-}
-
 [data-bs-theme="dark"] .movie-modal {
     background-color: #0B2545;
     color: #FFFFFF;
@@ -537,39 +529,7 @@ body {
     filter: none;
 }
 
-/* MOVIES: DARK MODE BOOK TICKETS BUTTON */
-[data-bs-theme="dark"] .movie-modal .modal-book-button {
-    background-color: #FFFFFF;
-    color: #0B2545;
-}
-
-/* MOVIES: DARK MODE BOOK TICKETS ROLLOVER */
-[data-bs-theme="dark"] .movie-modal .modal-book-button:hover {
-    background-color: #FF7A00;
-    color: #0B2545;
-}
-
-/* MOVIES: HERO AND HEADER STYLING */
-/* REELHOUSE MOVIES HERO AND PAGE-SPECIFIC HEADER ALIGNMENT — AJ. */
-
-/* MATCH THE LEFT EDGE OF THE MOVIE POSTER GRID (6% ON DESKTOP). */
-.site-header .navbar {
-    width: 100%;
-}
-
-.site-header .header-container {
-    width: 88%;
-    max-width: none;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* KEEP THE BRAND AT THE LEFT, WITH NAVIGATION AND CONTROLS TO THE RIGHT. */
-.site-header .navbar-brand {
-    margin-right: auto;
-    margin-left: 0;
-}
-
+/* MOVIES HERO BANNER */
 .movies-hero {
     position: relative;
     display: flex;
@@ -607,10 +567,6 @@ body {
 }
 
 @media (max-width: 767px) {
-    .site-header .header-container {
-        width: calc(100% - 40px);
-    }
-
     .movies-hero {
         height: 150px;
         padding: 18px 20px;
@@ -628,219 +584,5 @@ body {
 
     .movies-hero p {
         font-size: 16px;
-    }
-}
-
-.site-footer {
-    --footer-bg: #FFFFFF;
-    --footer-text: #0B2545;
-    --footer-muted: #4E6A86;
-    --footer-accent: #0B2545;
-    --reel-orange: #FF7A00;
-    background: var(--footer-bg);
-    color: var(--footer-text);
-    border-top: 2px solid var(--reel-orange);
-    padding: 2.2rem 0 0;
-}
-
-[data-bs-theme='dark'] .site-footer {
-    --footer-bg: #000000;
-    --footer-text: #FFFFFF;
-    --footer-muted: #FAF7F2;
-    --footer-accent: #FF7A00;
-}
-
-/* MATCH THE HEADER'S 88% WIDTH ON THIS MOVIES PAGE: SAME LEFT/RIGHT EDGE. */
-.site-footer .footer-container {
-    width: 88%;
-    max-width: none;
-    margin-inline: auto;
-}
-
-.site-footer .reelhouse-footer-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.25fr);
-    gap: 0;
-    align-items: stretch;
-}
-
-.site-footer .reelhouse-footer-column {
-    min-width: 0;
-    padding: .2rem clamp(1.1rem, 2.5vw, 2.8rem) .75rem;
-    border-left: 2px solid var(--reel-orange);
-    order: initial;
-    /* OVERRIDE SHARED FOOTER-BRAND/EXPLORE/HOURS ORDER */
-}
-
-.site-footer .reelhouse-footer-column:first-child {
-    border-left: 0;
-    padding-left: 0;
-}
-
-.site-footer .reelhouse-footer-column:last-child {
-    padding-right: 0;
-}
-
-.site-footer .reelhouse-footer-logo {
-    display: inline-block;
-    vertical-align: top;
-}
-
-.site-footer .reelhouse-footer-logo .logo {
-    display: block;
-    width: clamp(180px, 15vw, 230px);
-    max-width: 100%;
-    height: auto;
-    margin: 0 0 1.1rem;
-    object-fit: contain;
-    object-position: left center;
-}
-
-.site-footer .reelhouse-footer-logo .logo-dark {
-    display: none;
-}
-
-[data-bs-theme='dark'] .site-footer .reelhouse-footer-logo .logo-light {
-    display: none;
-}
-
-[data-bs-theme='dark'] .site-footer .reelhouse-footer-logo .logo-dark {
-    display: block;
-}
-
-/* LOGO IMAGE ALREADY INCLUDES GREAT FILMS • GOOD TIMES: DON'T REPEAT IT. */
-.site-footer .reelhouse-footer-social {
-    display: flex;
-    align-items: center;
-    gap: 1.3rem;
-    color: var(--footer-text);
-    font-size: 1.8rem;
-    line-height: 1;
-}
-
-.site-footer .footer-heading {
-    margin: 0 0 1.15rem;
-    color: var(--footer-accent);
-    font-size: 1.18rem;
-    font-weight: 700;
-}
-
-.site-footer .footer-links {
-    gap: .65rem;
-}
-
-.site-footer .footer-links a {
-    font-size: 1rem;
-}
-
-.site-footer .footer-contact address,
-.site-footer .footer-contact .footer-accessibility {
-    display: flex;
-    align-items: flex-start;
-    gap: .8rem;
-    margin: 0 0 1.1rem;
-    color: var(--footer-text);
-    font-size: .96rem;
-    font-style: normal;
-}
-
-.site-footer .footer-contact .footer-accessibility {
-    font-weight: 500;
-}
-
-.site-footer .footer-contact i,
-.site-footer .footer-hours .hours-icon {
-    flex: 0 0 auto;
-    color: var(--reel-orange);
-    font-size: 1.35rem;
-    line-height: 1.25;
-}
-
-.site-footer .hours-content {
-    display: flex;
-    align-items: flex-start;
-    gap: .8rem;
-}
-
-.site-footer .opening-hours {
-    width: max-content;
-    max-width: 100%;
-    color: var(--footer-text);
-}
-
-.site-footer .opening-hours div {
-    display: grid;
-    grid-template-columns: 5.5rem max-content;
-    column-gap: .75rem;
-    align-items: baseline;
-    padding-bottom: .65rem;
-}
-
-.site-footer .opening-hours dt {
-    white-space: nowrap;
-}
-
-.site-footer .opening-hours dd {
-    white-space: nowrap;
-}
-
-.site-footer .footer-bottom {
-    margin-top: 1.75rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--footer-border);
-    text-align: center;
-}
-
-[data-bs-theme='dark'] .site-footer .footer-bottom {
-    border-color: #4E6A86;
-}
-
-@media (max-width: 1050px) {
-    .site-footer .reelhouse-footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 2rem;
-    }
-
-    .site-footer .reelhouse-footer-column:nth-child(3) {
-        border-left: 0;
-        padding-left: 0;
-    }
-}
-
-@media (max-width: 767px) {
-    .site-footer .footer-container {
-        width: calc(100% - 40px);
-    }
-}
-
-@media (max-width: 540px) {
-    .site-footer .reelhouse-footer-grid {
-        grid-template-columns: 1fr;
-        row-gap: 1.2rem;
-    }
-
-    .site-footer .reelhouse-footer-column,
-    .site-footer .reelhouse-footer-column:first-child,
-    .site-footer .reelhouse-footer-column:nth-child(3) {
-        border-left: 0;
-        border-top: 2px solid var(--reel-orange);
-        padding: 1.2rem 0 0;
-    }
-
-    .site-footer .reelhouse-footer-column:first-child {
-        border-top: 0;
-        padding-top: 0;
-    }
-
-    .site-footer .footer-bottom {
-        text-align: left;
-    }
-}
-
-/* KEEP DAY/TIME PAIRS TOGETHER ON NARROW SCREENS. */
-@media (max-width: 380px) {
-    .site-footer .opening-hours div {
-        grid-template-columns: 4.5rem max-content;
-        column-gap: .4rem;
     }
 }

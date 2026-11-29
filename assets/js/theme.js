@@ -1,24 +1,31 @@
-/* Header behaviour: theme preference  */
+/* Author: Nuno Nunes
+    Project: CA2 - Reelhouse Cinema
+    Dark/light theme switcher
+    Module: Web Design and Client-Side Scripting */
 
-// Use the system preference unless the visitor has saved a theme choice.
+// Choose the device's preferred theme as the starting point.
 let theme = 'light';
 if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
   theme = 'dark';
 }
+
+// Use the visitor's saved choice if available.
 try {
   const savedTheme = localStorage.getItem('reelhouse-theme');
   if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
 } catch (error) {
-  // The header can still work when the browser blocks local storage.
+  // Keep the device preference if saved storage is unavailable.
 }
 
+// Apply the theme before the page is displayed.
 document.documentElement.dataset.bsTheme = theme;
 document.documentElement.classList.add('js');
 
-// Wait until the header HTML is ready.
+// Set up the theme button after the page loads.
 document.addEventListener('DOMContentLoaded', function () {
   const themeButton = document.querySelector('.theme-toggle');
-  // Describe what clicking the theme button will do for screen reader users.
+
+  // Describe the theme the button will switch to.
   function updateThemeLabel() {
     let label = 'Switch to dark mode';
     if (document.documentElement.dataset.bsTheme === 'dark') {
@@ -28,22 +35,30 @@ document.addEventListener('DOMContentLoaded', function () {
     themeButton.setAttribute('title', label);
   }
 
+  // Set the initial button label.
   updateThemeLabel();
 
+  // Switch themes when the button is clicked.
   themeButton.addEventListener('click', function () {
-    // Enable colour fading only after a click, so the first page load stays instant.
+    // Animate the colour change.
     document.documentElement.classList.add('theme-transition');
+
+    // Choose the opposite theme.
     if (document.documentElement.dataset.bsTheme === 'dark') {
       theme = 'light';
     } else {
       theme = 'dark';
     }
+
+    // Apply the theme and update the button label.
     document.documentElement.dataset.bsTheme = theme;
     updateThemeLabel();
+
+    // Save the choice for the next visit.
     try {
       localStorage.setItem('reelhouse-theme', theme);
     } catch (error) {
-      // Switching still works for this visit if saving is unavailable.
+      // The theme still works for this visit.
     }
   });
 });
