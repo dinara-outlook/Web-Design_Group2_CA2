@@ -1,3 +1,8 @@
+/* Author: Nuno Nunes
+    Project: CA2 - Reelhouse Cinema
+    Page: Contact - Form Validation
+    Module: Web Design and Client-Side Scripting */
+
 /* Contact form validation */
 'use strict';
 

@@ -1,3 +1,8 @@
+/* Author: Nuno Nunes
+    Project: CA2 - Reelhouse Cinema
+    Dark/light theme switcher
+    Module: Web Design and Client-Side Scripting */
+
 /* Header behaviour: theme preference  */
 
 // Use the system preference unless the visitor has saved a theme choice.
