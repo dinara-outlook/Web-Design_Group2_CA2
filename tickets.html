@@ -25,7 +25,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <!-- Shared Movies footer layout -->
-    <link rel="stylesheet" href="assets/css/reelhouse-footer.css">
     <!-- Dinara: My own custom styles for the tickets page -->
     <link rel="stylesheet" href="assets/css/tickets.css">
     <!-- Shared film filter styles -->
@@ -39,7 +38,7 @@
     <!-- SHARED HEADER AND NAVIGATION: Original code by Nuno; logo paths and active link adapted by AJ -->
     <header class="site-header">
         <nav class="navbar navbar-expand-md" aria-label="Main navigation">
-            <div class="header-container">
+            <div class="site-container header-container">
                 <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
                     <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180" height="56">
                     <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180" height="56">
@@ -72,8 +71,9 @@
     <main class="tickets-main" id="main-content" tabindex="-1">
         <div class="site-container">
                         <!-- Booking flow -->
-            <div class="booking-panel" id="booking-panel" aria-label="Book tickets">
+            <section class="booking-panel" id="booking-panel" aria-labelledby="tickets-heading">
                 <div class="booking-panel-body">
+                        <h1 id="tickets-heading">Book tickets</h1>
                         <ol class="booking-progress" id="booking-progress">
                             <li class="booking-progress-item">Film</li>
                             <li class="booking-progress-item">Date &amp; time</li>
@@ -90,11 +90,11 @@
 
                             <!-- Step 1: Choose a film -->
                             <section class="booking-step" id="step-1">
-                                <h3 id="step-1-heading">1. Choose a film</h3>
+                                <h2 id="step-1-heading">1. Choose a film</h2>
                                 <p>Select the film you want to see.</p>
 
                                 <!-- Same filters as movies.html -->
-                                <div class="movie-filters" aria-label="Filter films">
+                                <div class="movie-filters" role="group" aria-label="Filter films">
                                     <div class="movie-filters-controls">
                                         <div class="movie-filter-field">
                                             <label for="filter-genre">Genre</label>
@@ -131,7 +131,7 @@
                                 <div class="film-carousel">
                                     <button type="button" class="film-carousel-btn" id="film-carousel-prev"
                                         aria-label="Show previous films">&lsaquo;</button>
-                                    <div class="film-picker" id="film-picker" tabindex="0"
+                                    <div class="film-picker" id="film-picker" role="region" tabindex="0"
                                         aria-label="Film posters, scroll sideways to see more">
                                     <button type="button" class="movie-card" data-film-id="last-lightkeeper"
                                         data-genre="mystery" data-classification="12A">
@@ -203,31 +203,18 @@
 
                             <!-- Step 2: Date and time -->
                             <section class="booking-step" id="step-2" hidden>
-                                <h3 id="step-2-heading">2. Choose date and time</h3>
+                                <h2 id="step-2-heading">2. Choose date and time</h2>
                                 <p>Dates and times match the screenings for your selected film.</p>
 
-                                <h4 class="booking-subheading">Date</h4>
+                                <h3 class="booking-subheading">Date</h3>
                                 <p class="booking-hint" id="date-hint">Select a film first.</p>
                                 <div class="choice-buttons" id="date-buttons">
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-24"
-                                        data-day="TUE" hidden>Tue 24 Nov</button>
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-25"
-                                        data-day="WED" hidden>Wed 25 Nov</button>
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-26"
-                                        data-day="THU" hidden>Thu 26 Nov</button>
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-27"
-                                        data-day="FRI" hidden>Fri 27 Nov</button>
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-28"
-                                        data-day="SAT" hidden>Sat 28 Nov</button>
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-29"
-                                        data-day="SUN" hidden>Sun 29 Nov</button>
-                                    <button type="button" class="choice-btn date-choice" data-date="2026-11-30"
-                                        data-day="MON" hidden>Mon 30 Nov</button>
+                                    <!-- Date buttons are added by tickets.js (today + next 6 days) -->
                                 </div>
                                 <!-- Hidden field stores the chosen date -->
                                 <input type="hidden" id="date" name="date" value="">
 
-                                <h4 class="booking-subheading">Showtime</h4>
+                                <h3 class="booking-subheading">Showtime</h3>
                                 <p class="booking-hint" id="time-hint">Pick a date first to see available times.</p>
                                 <div class="choice-buttons" id="time-buttons">
                                     <!-- The movie timetable has a max of 2 showings per film. Ideally this would be dynamic -->
@@ -242,7 +229,7 @@
 
                             <!-- Step 3: Ticket types -->
                             <section class="booking-step" id="step-3" hidden>
-                                <h3 id="step-3-heading">3. Ticket types</h3>
+                                <h2 id="step-3-heading">3. Ticket types</h2>
                                 <p>Choose how many tickets you need.</p>
 
                                 <fieldset class="booking-fieldset">
@@ -306,7 +293,7 @@
 
                             <!-- Step 4: Extras (optional) -->
                             <section class="booking-step" id="step-4" hidden>
-                                <h3 id="step-4-heading">4. Extras</h3>
+                                <h2 id="step-4-heading">4. Extras</h2>
                                 <p>Add snacks or 3D glasses if you like. This step is optional.</p>
 
                                 <fieldset class="booking-fieldset">
@@ -346,7 +333,7 @@
 
                             <!-- Step 5: Email and payment -->
                             <section class="booking-step" id="step-5" hidden>
-                                <h3 id="step-5-heading">5. Email and payment</h3>
+                                <h2 id="step-5-heading">5. Email and payment</h2>
                                 <p>Enter your email and payment details.</p>
 
                                 <div class="mb-3">
@@ -389,7 +376,7 @@
 
                         <!-- Shown after a successful booking -->
                         <div id="confirmation-panel" class="confirmation-panel" hidden>
-                            <h3 id="confirmation-heading">Booking confirmed</h3>
+                            <h2 id="confirmation-heading">Booking confirmed</h2>
                             <!-- These empty paragraphs are filled in by the script -->
                             <p id="confirmation-thanks"></p>
                             <p id="confirmation-details"></p>
@@ -430,7 +417,7 @@
                         </button>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     </main>
 
@@ -440,10 +427,12 @@
             <div class="reelhouse-footer-grid">
                 <section class="reelhouse-footer-column footer-brand" aria-label="Reelhouse Cinema">
                     <a class="reelhouse-footer-logo" href="index.html" aria-label="Reelhouse Cinema home">
-                        <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180" height="56">
-                        <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180" height="56">
+                        <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180"
+                            height="56">
+                        <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180"
+                            height="56">
                     </a>
-                    <!-- NO SOCIAL ACCOUNTS ARE LIVE: ICONS ARE VISUAL ONLY, NOT DEAD LINKS -->
+                    <!-- Social icons are decorative until the cinema has active social accounts. -->
                     <div class="reelhouse-footer-social" role="img" aria-label="Facebook, Instagram and X">
                         <i class="bi bi-facebook" aria-hidden="true"></i>
                         <i class="bi bi-instagram" aria-hidden="true"></i>
@@ -461,10 +450,14 @@
                 </nav>
                 <section class="reelhouse-footer-column footer-contact" aria-labelledby="footer-contact-heading">
                     <h2 class="footer-heading" id="footer-contact-heading">Contact</h2>
-                    <address><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Main Street<br>Dublin 1</span>
+                    <address>
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                        <span>Main Street<br>Dublin 1</span>
                     </address>
-                    <a class="footer-accessibility" href="contact.html"><i class="bi bi-universal-access"
-                            aria-hidden="true"></i><span>Accessibility enquiries</span></a>
+                    <a class="footer-accessibility" href="contact.html">
+                        <i class="bi bi-universal-access" aria-hidden="true"></i>
+                        <span>Accessibility enquiries</span>
+                    </a>
                 </section>
                 <section class="reelhouse-footer-column footer-hours" aria-labelledby="footer-hours-heading">
                     <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
@@ -472,16 +465,16 @@
                         <i class="bi bi-clock hours-icon" aria-hidden="true"></i>
                         <dl class="opening-hours">
                             <div>
-                                <dt>Mon - Fri</dt>
-                                <dd>10:00 - 22:00</dd>
+                                <dt>Mon – Fri</dt>
+                                <dd>10:00 – 22:00</dd>
                             </div>
                             <div>
                                 <dt>Sat</dt>
-                                <dd>09:00 - 23:00</dd>
+                                <dd>09:00 – 23:00</dd>
                             </div>
                             <div>
                                 <dt>Sun</dt>
-                                <dd>09:00 - 22:00</dd>
+                                <dd>09:00 – 22:00</dd>
                             </div>
                         </dl>
                     </div>

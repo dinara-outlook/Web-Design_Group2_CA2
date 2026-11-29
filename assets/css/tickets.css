@@ -5,29 +5,6 @@
 
 /* Tickets page styles */
 
-/* Match movies.html header width (logo and nav edge alignment). */
-.site-header .navbar {
-  width: 100%;
-}
-
-.site-header .header-container {
-  width: 88%;
-  max-width: none;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.site-header .navbar-brand {
-  margin-right: auto;
-  margin-left: 0;
-}
-
-@media (max-width: 767px) {
-  .site-header .header-container {
-    width: calc(100% - 40px);
-  }
-}
-
 /* Keep the footer at the bottom when the page content is short */
 body {
   min-height: 100vh;
@@ -41,13 +18,7 @@ body {
   flex-direction: column;
   /* Same horizontal inset as movies.html (.movies uses 6% / 20px). */
   padding: 20px 6% 50px;
-  font-family: Inter, Arial, sans-serif;
-}
-
-@media (max-width: 767px) {
-  .tickets-main {
-    padding: 20px;
-  }
+  font-family: var(--rh-font-family);
 }
 
 /* Booking panel fills the padded main area. */
@@ -151,7 +122,14 @@ body {
   padding: .75rem 1rem;
 }
 
-.booking-step h3 {
+#tickets-heading {
+  color: var(--rh-navy);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.booking-step h2 {
   color: var(--rh-navy);
   font-size: 1.5rem;
   font-weight: 700;
@@ -406,13 +384,13 @@ body {
   padding: .5rem 0 1rem;
 }
 
-.confirmation-panel h3 {
+.confirmation-panel h2 {
   color: var(--rh-navy);
   font-weight: 700;
   margin-bottom: .75rem;
 }
 
-.confirmation-panel h3::after {
+.confirmation-panel h2::after {
   content: "";
   display: block;
   width: 4rem;
@@ -422,10 +400,11 @@ body {
 }
 
 /* Dark theme */
-[data-bs-theme='dark'] .booking-step h3,
+[data-bs-theme='dark'] #tickets-heading,
+[data-bs-theme='dark'] .booking-step h2,
 [data-bs-theme='dark'] .booking-subheading,
 [data-bs-theme='dark'] .booking-fieldset legend,
-[data-bs-theme='dark'] .confirmation-panel h3,
+[data-bs-theme='dark'] .confirmation-panel h2,
 [data-bs-theme='dark'] .movie-card-label,
 [data-bs-theme='dark'] .quantity-row label {
   color: var(--rh-white);
@@ -498,8 +477,12 @@ body {
   background-color: #07182d;
 }
 
-/* Compact booking footer on smaller screens */
-@media (max-width: 767.98px) {
+/* Smaller screens: page padding and compact booking footer */
+@media (max-width: 767px) {
+  .tickets-main {
+    padding: 20px;
+  }
+
   .booking-panel-body {
     padding-left: 1rem;
     padding-right: 1rem;
@@ -530,7 +513,7 @@ body {
   .booking-summary-film {
     font-size: 1rem;
     margin-bottom: .25rem;
-    white-space: nowrap;
+    white-space: wrap;
     overflow: hidden;
   }
 
