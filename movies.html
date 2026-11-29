@@ -50,7 +50,7 @@
     <!-- SHARED HEADER AND NAVIGATION: Original code by Nuno; logo paths and active link adapted by AJ -->
     <header class="site-header">
         <nav class="navbar navbar-expand-md" aria-label="Main navigation">
-            <div class="header-container">
+            <div class="site-container header-container">
                 <a class="navbar-brand" href="index.html" aria-label="Reelhouse Cinema home">
                     <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180" height="56">
                     <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180" height="56">
@@ -336,7 +336,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -422,7 +422,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -509,7 +509,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -596,7 +596,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -683,7 +683,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -765,7 +765,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -848,7 +848,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -930,7 +930,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -1015,7 +1015,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -1098,7 +1098,7 @@
                     <div class="modal-header">
                         <div class="modal-branding">
 
-                            <img src="assets/images/reelb-modal.png" alt="Reelhouse Cinema" class="modal-brand-logo">
+                            <img src="assets/images/reelb-logo.png" alt="Reelhouse Cinema" class="modal-brand-logo">
 
                             <h2 class="modal-heading">FILM DETAILS</h2>
 
@@ -1178,10 +1178,12 @@
             <div class="reelhouse-footer-grid">
                 <section class="reelhouse-footer-column footer-brand" aria-label="Reelhouse Cinema">
                     <a class="reelhouse-footer-logo" href="index.html" aria-label="Reelhouse Cinema home">
-                        <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180" height="56">
-                        <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180" height="56">
+                        <img class="logo logo-light" src="assets/images/reelb-logo.png" alt="" width="180"
+                            height="56">
+                        <img class="logo logo-dark" src="assets/images/reelw-logo.png" alt="" width="180"
+                            height="56">
                     </a>
-                    <!-- NO SOCIAL ACCOUNTS ARE LIVE: ICONS ARE VISUAL ONLY, NOT DEAD LINKS. -->
+                    <!-- Social icons are decorative until the cinema has active social accounts. -->
                     <div class="reelhouse-footer-social" role="img" aria-label="Facebook, Instagram and X">
                         <i class="bi bi-facebook" aria-hidden="true"></i>
                         <i class="bi bi-instagram" aria-hidden="true"></i>
@@ -1199,10 +1201,14 @@
                 </nav>
                 <section class="reelhouse-footer-column footer-contact" aria-labelledby="footer-contact-heading">
                     <h2 class="footer-heading" id="footer-contact-heading">Contact</h2>
-                    <address><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Main Street<br>Dublin 1</span>
+                    <address>
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                        <span>Main Street<br>Dublin 1</span>
                     </address>
-                    <a class="footer-accessibility" href="contact.html"><i class="bi bi-universal-access"
-                            aria-hidden="true"></i><span>Accessibility enquiries</span></a>
+                    <a class="footer-accessibility" href="contact.html">
+                        <i class="bi bi-universal-access" aria-hidden="true"></i>
+                        <span>Accessibility enquiries</span>
+                    </a>
                 </section>
                 <section class="reelhouse-footer-column footer-hours" aria-labelledby="footer-hours-heading">
                     <h2 class="footer-heading" id="footer-hours-heading">Opening hours</h2>
@@ -1210,16 +1216,16 @@
                         <i class="bi bi-clock hours-icon" aria-hidden="true"></i>
                         <dl class="opening-hours">
                             <div>
-                                <dt>Mon - Fri</dt>
-                                <dd>10:00 - 22:00</dd>
+                                <dt>Mon – Fri</dt>
+                                <dd>10:00 – 22:00</dd>
                             </div>
                             <div>
                                 <dt>Sat</dt>
-                                <dd>09:00 - 23:00</dd>
+                                <dd>09:00 – 23:00</dd>
                             </div>
                             <div>
                                 <dt>Sun</dt>
-                                <dd>09:00 - 22:00</dd>
+                                <dd>09:00 – 22:00</dd>
                             </div>
                         </dl>
                     </div>

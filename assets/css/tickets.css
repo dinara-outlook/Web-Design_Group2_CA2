@@ -5,29 +5,6 @@
 
 /* Tickets page styles */
 
-/* Match movies.html header width (logo and nav edge alignment). */
-.site-header .navbar {
-  width: 100%;
-}
-
-.site-header .header-container {
-  width: 88%;
-  max-width: none;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.site-header .navbar-brand {
-  margin-right: auto;
-  margin-left: 0;
-}
-
-@media (max-width: 767px) {
-  .site-header .header-container {
-    width: calc(100% - 40px);
-  }
-}
-
 /* Keep the footer at the bottom when the page content is short */
 body {
   min-height: 100vh;
