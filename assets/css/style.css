@@ -5,9 +5,7 @@
 
 /* Shared styles CSS for all pages*/
 
-/*Font Setup
-  Inter regular is used for footer text;
-  medium for navigation; bold for headings. */
+/* Inter is shared across the site: regular text, medium navigation, bold headings. */
 
 @font-face {
   font-family: Inter;
@@ -36,6 +34,9 @@
 /* Dark and Light Themes colors */
 :root,
 [data-bs-theme='light'] {
+  --rh-font-family: Inter, Arial, sans-serif;
+  --bs-font-sans-serif: var(--rh-font-family);
+  --bs-body-font-family: var(--rh-font-family);
   --rh-navy: #0b2545;
   --rh-orange: #ff7a00;
   --rh-cream: #faf7f2;
@@ -52,6 +53,11 @@
   --bs-body-color: var(--rh-white);
   --bs-secondary-color: var(--rh-cream);
   --bs-border-color: var(--rh-slate);
+}
+
+/* Use the shared font stack as the default throughout the site. */
+body {
+  font-family: var(--rh-font-family);
 }
 
 /* Gentle fading effect when swapping themes */
@@ -82,7 +88,7 @@
   --header-border: var(--rh-slate);
   --header-accent: var(--rh-navy);
   --header-hover: var(--rh-cream);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
   font-weight: 500;
 }
 
@@ -258,7 +264,7 @@ html:not(.js) .site-header .navbar-toggler {
   border-top: 2px solid var(--rh-orange);
   color: var(--footer-text);
   background: var(--footer-bg);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
   font-size: .875rem;
   font-weight: 400;
   line-height: 1.5;

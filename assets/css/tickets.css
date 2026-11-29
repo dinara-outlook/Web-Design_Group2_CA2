@@ -18,7 +18,7 @@ body {
   flex-direction: column;
   /* Same horizontal inset as movies.html (.movies uses 6% / 20px). */
   padding: 20px 6% 50px;
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
 }
 
 @media (max-width: 767px) {

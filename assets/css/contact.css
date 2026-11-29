@@ -12,7 +12,7 @@
   --contact-border: var(--rh-slate);
   padding-block: 2.5rem 4rem;
   color: var(--contact-text);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
 }
 
 [data-bs-theme='dark'] .contact-main {

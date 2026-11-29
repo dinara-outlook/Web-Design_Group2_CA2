@@ -10,7 +10,6 @@ body {
     margin: 0;
     background-color: #FAF7F2;
     color: #0B2545;
-    font-family: Arial, sans-serif;
 }
 
 /* MOVIES: PAGE HEADING */
@@ -82,18 +81,17 @@ body {
 
 /* MOVIES: FILM DETAILS BUTTON */
 .movie-button {
-    background-color: #0B2545;
-    color: #FFFFFF;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-}
-
-.movie-button:hover {
-    background-color: #FF7A00;
-    color: #0B2545;
+    --bs-btn-color: var(--rh-navy);
+    --bs-btn-bg: var(--rh-orange);
+    --bs-btn-border-color: var(--rh-orange);
+    --bs-btn-hover-color: var(--rh-navy);
+    --bs-btn-hover-bg: var(--rh-orange);
+    --bs-btn-hover-border-color: var(--rh-navy);
+    font-family: var(--rh-font-family);
+    font-size: .875rem;
+    font-weight: 700;
+    padding: .7rem 1rem;
+    border-radius: .75rem;
 }
 
 /* MOVIES: TABLET LAYOUT */
@@ -130,11 +128,6 @@ body {
 
     .movie-card p {
         font-size: 12px;
-    }
-
-    .movie-button {
-        font-size: 11px;
-        padding: 8px 10px;
     }
 
 }
@@ -305,21 +298,30 @@ body {
 .modal-book-button {
     display: block;
     width: 100%;
-    background-color: #FF7A00;
-    color: #0B2545;
+    background-color: var(--rh-orange);
+    border: 1px solid var(--rh-orange);
+    color: var(--rh-navy);
     text-align: center;
     text-decoration: none;
+    font-family: var(--rh-font-family);
     font-size: 21px;
     font-weight: bold;
     letter-spacing: 1px;
     padding: 20px;
-    border-radius: 8px;
+    border-radius: .75rem;
 }
 
 /* MOVIES: BOOK TICKETS ROLLOVER */
 .modal-book-button:hover {
-    background-color: #4E6A86;
-    color: #FFFFFF;
+    background-color: var(--rh-orange);
+    border-color: var(--rh-navy);
+    color: var(--rh-navy);
+}
+
+.movie-button:focus-visible,
+.modal-book-button:focus-visible {
+    outline: 3px solid var(--rh-orange);
+    outline-offset: 3px;
 }
 
 /* MOVIES: MOBILE MODAL LAYOUT */
@@ -488,16 +490,6 @@ body {
     color: #FFFFFF;
 }
 
-[data-bs-theme="dark"] .movie-button {
-    background-color: #FF7A00;
-    color: #0B2545;
-}
-
-[data-bs-theme="dark"] .movie-button:hover {
-    background-color: #FFFFFF;
-    color: #0B2545;
-}
-
 [data-bs-theme="dark"] .movie-modal {
     background-color: #0B2545;
     color: #FFFFFF;
@@ -535,18 +527,6 @@ body {
 [data-bs-theme="dark"] .movie-modal .modal-brand-logo {
     content: url("../images/reelw-logo.png");
     filter: none;
-}
-
-/* MOVIES: DARK MODE BOOK TICKETS BUTTON */
-[data-bs-theme="dark"] .movie-modal .modal-book-button {
-    background-color: #FFFFFF;
-    color: #0B2545;
-}
-
-/* MOVIES: DARK MODE BOOK TICKETS ROLLOVER */
-[data-bs-theme="dark"] .movie-modal .modal-book-button:hover {
-    background-color: #FF7A00;
-    color: #0B2545;
 }
 
 /* MOVIES HERO BANNER */

@@ -10,7 +10,7 @@
   --home-muted: var(--rh-slate);
   --home-link: var(--rh-navy);
   padding-block: 1.625rem 3rem;
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
 }
 
 [data-bs-theme='dark'] .home-main {

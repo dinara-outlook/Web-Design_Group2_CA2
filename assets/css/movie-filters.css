@@ -25,7 +25,7 @@
 
 .movie-filter-field label {
   color: var(--rh-navy);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
   font-size: .875rem;
   font-weight: 700;
   margin: 0;
@@ -35,7 +35,7 @@
   border: 1px solid var(--rh-slate);
   border-radius: .5rem;
   color: var(--rh-navy);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
   font-size: .9375rem;
   padding: .5rem .75rem;
   background-color: var(--rh-white);
@@ -46,7 +46,7 @@
   border: 1px solid var(--rh-slate);
   border-radius: .5rem;
   color: var(--rh-navy);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
   font-size: .875rem;
   font-weight: 700;
   padding: .5rem 1rem;
@@ -61,7 +61,7 @@
 
 .movie-filters #no-results {
   color: var(--rh-slate);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--rh-font-family);
   font-size: .9375rem;
   margin: 1rem 0 0;
 }
