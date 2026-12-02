@@ -1,9 +1,14 @@
-/* Author: Nuno Nunes
-    Project: CA2 - Reelhouse Cinema
-    Page: Contact
-    Module: Web Design and Client-Side Scripting */
+/*
+ * Author: Nuno Nunes
+ * Project: CA2 - Reelhouse Cinema
+ * Page: Home
+ * Module: Web Design and Client-Side Scripting
+ */
 
-/* Home page styles. Bootstrap handles the responsive rows and columns. */
+/*
+ * Home page layout and theme colours
+ */
+/* Bootstrap grid classes in the HTML control the responsive rows and columns. */
 .home-main {
   --home-panel: var(--rh-white);
   --home-text: var(--rh-navy);
@@ -20,7 +25,10 @@
   --home-link: var(--rh-orange);
 }
 
-/* The banner is a white surface in light mode and a raised panel in dark. */
+/*
+ * Hero banner
+ */
+/* Use a white background in light mode and a navy panel in dark mode. */
 .home-hero {
   padding: .75rem;
   border-radius: 1.25rem;
@@ -93,7 +101,10 @@
   outline-offset: 3px;
 }
 
-/* Bootstrap controls the number of films per row. */
+/*
+ * Now Showing section and film cards
+ */
+/* Bootstrap grid classes in the HTML control the number of films per row. */
 .now-showing {
   margin-top: 2.5rem;
 }
@@ -163,6 +174,10 @@
   text-decoration: underline;
 }
 
+/*
+ * Hero media queries
+ */
+/* Adjust hero spacing, heading and image sizes for larger screens. */
 @media (min-width: 768px) {
   .hero-copy {
     padding: 1.75rem 1.25rem;
@@ -184,7 +199,10 @@
   }
 }
 
-/* Keep the existing theme fade for Home's colours too. */
+/*
+ * Theme transitions
+ */
+/* Only animate theme changes when reduced motion is not requested. */
 @media (prefers-reduced-motion: no-preference) {
 
   html.theme-transition .home-hero,

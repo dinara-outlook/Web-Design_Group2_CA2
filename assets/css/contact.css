@@ -1,9 +1,13 @@
-/* Author: Nuno Nunes
-    Project: CA2 - Reelhouse Cinema
-    Page: Contact
-    Module: Web Design and Client-Side Scripting */
+/*
+ * Author: Nuno Nunes
+ * Project: CA2 - Reelhouse Cinema
+ * Page: Contact
+ * Module: Web Design and Client-Side Scripting
+ */
 
-/* Contact page layout and colours */
+/*
+ * Contact page layout and theme colours
+ */
 .contact-main {
   --contact-panel: var(--rh-white);
   --contact-input: var(--rh-cream);
@@ -36,6 +40,9 @@
   margin-bottom: 1.5rem;
 }
 
+/*
+ * Contact panels and headings
+ */
 .contact-panel {
   padding: 1.5rem;
   border: 1px solid var(--contact-border);
@@ -58,6 +65,9 @@
   font-size: .875rem;
 }
 
+/*
+ * Form labels, inputs and focus styles
+ */
 .contact-panel .form-label {
   font-weight: 500;
 }
@@ -80,7 +90,10 @@
   opacity: 1;
 }
 
-/* Clear errors remain visible and readable in both themes. */
+/*
+ * Error borders and messages
+ */
+/* Use different error colours to keep messages readable in both themes. */
 .contact-panel .form-control.is-invalid {
   border-color: #a92c32;
 }
@@ -97,6 +110,9 @@
   color: #ffadac;
 }
 
+/*
+ * Confirmation message and return button
+ */
 .contact-success {
   --contact-success-text: #176348;
   min-height: 13.5rem;
@@ -149,6 +165,10 @@
   font-weight: 700;
 }
 
+/*
+ * Theme transitions
+ */
+/* Only animate theme changes when reduced motion is not requested. */
 @media (prefers-reduced-motion: no-preference) {
 
   html.theme-transition .contact-main,

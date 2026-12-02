@@ -1,12 +1,14 @@
-/* Author: Nuno Nunes
-    Project: CA2 - Reelhouse Cinema
-    Shared Style for all pages
-    Module: Web Design and Client-Side Scripting */
+/*
+ * Author: Nuno Nunes
+ * Project: CA2 - Reelhouse Cinema
+ * Page: All pages
+ * Module: Web Design and Client-Side Scripting
+ */
 
-/* Shared styles CSS for all pages*/
-
+/*
+ * Shared fonts
+ */
 /* Inter is shared across the site: regular text, medium navigation, bold headings. */
-
 @font-face {
   font-family: Inter;
   font-style: normal;
@@ -31,7 +33,9 @@
   src: url('../fonts/inter-700.ttf') format('truetype');
 }
 
-/* Dark and Light Themes colors */
+/*
+ * Light and dark theme colours
+ */
 :root,
 [data-bs-theme='light'] {
   --rh-font-family: Inter, Arial, sans-serif;
@@ -60,8 +64,10 @@ body {
   font-family: var(--rh-font-family);
 }
 
-/* Gentle fading effect when swapping themes */
-
+/*
+ * Theme transitions
+ */
+/* Only animate theme changes when reduced motion is not requested. */
 @media (prefers-reduced-motion: no-preference) {
 
   html.theme-transition body,
@@ -78,6 +84,9 @@ body {
   }
 }
 
+/*
+ * Shared header and navigation
+ */
 /* Light mode uses a white header, navy text and cream controls. */
 .site-header,
 .skip-link {
@@ -199,7 +208,7 @@ body {
   display: block;
 }
 
-/* Nav mobile toggler icon size */
+/* Set the mobile navigation toggler icon size. */
 .site-header .navbar-toggler-icon {
   width: 1.375rem;
   height: 1.375rem;
@@ -221,7 +230,7 @@ body {
 }
 
 .site-header .navbar-nav .nav-link.active {
-  /* Rounded orange selection with navy text */
+  /* Use an orange background and navy text for the active link. */
   color: var(--rh-navy);
   background: var(--rh-orange);
   border-radius: .75rem;
@@ -253,7 +262,9 @@ html:not(.js) .site-header .navbar-toggler {
 
 }
 
-/* Footer Setup */
+/*
+ * Shared footer
+ */
 .site-footer {
   --footer-bg: var(--rh-white);
   --footer-text: var(--rh-navy);
@@ -508,6 +519,9 @@ html:not(.js) .site-header .navbar-toggler {
   text-align: center;
 }
 
+/*
+ * Footer media queries
+ */
 @media (max-width: 1050px) {
   .site-footer .reelhouse-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -552,9 +566,8 @@ html:not(.js) .site-header .navbar-toggler {
 }
 
 /*
- *      MEDIA QUERIES
+ * Navigation media queries
  */
-
 /* Show navigation on the header row. */
 @media (min-width: 768px) {
   .site-container {
