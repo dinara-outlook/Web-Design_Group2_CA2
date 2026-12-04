@@ -818,6 +818,8 @@ filterGenre.addEventListener("change", updateFilmCarouselButtons);
 filterClassification.addEventListener("change", updateFilmCarouselButtons);
 clearFiltersBtn.addEventListener("click", updateFilmCarouselButtons);
 
+window.onresize = updateFilmCarouselButtons;
+
 buildDateButtons();
 updateTotal();
 showStep(1); // Start on step 1
